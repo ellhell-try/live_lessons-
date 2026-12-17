@@ -1104,19 +1104,12 @@ table.tbl.big th{font-size:var(--fs-example)}
 </main>
 
 <!-- ========== Side panel (non-modal): Teacher materials + Lesson Notes ========== -->
-<aside class="side" id="side" hidden aria-label="Timer and notes">
+<aside class="side" id="side" hidden aria-label="Notes">
   <div class="side-head">
-    <div class="side-tabs" role="tablist">
-      <button type="button" role="tab" data-tab="teacher" aria-selected="true">Timer</button>
-      <button type="button" role="tab" data-tab="notes" aria-selected="false">Notes</button>
-    </div>
     <button class="btn sm" id="sideClose" type="button">Close</button>
   </div>
   <div class="side-body">
-    <div class="side-pane" data-pane="teacher">
-      <div class="timer" role="group" aria-label="Stage timer"><output id="timerOut" aria-live="off">05:00</output><button class="btn sm primary" id="timerGo" type="button">Start</button><button class="btn sm" id="timerReset" type="button">Reset</button><span class="meta" style="margin:0">stage timer</span></div>
-    </div>
-    <div class="side-pane" data-pane="notes" hidden>
+    <div class="side-pane" data-pane="notes">
       <h2>Lesson Notes</h2>
       <p class="meta" id="noteNum"></p>
       <label for="noteText" style="font-size:var(--fs-label);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800">New Vocabulary</label>
@@ -1132,7 +1125,6 @@ table.tbl.big th{font-size:var(--fs-example)}
 <footer class="bottom">
   <button class="btn" id="prevBtn" type="button" aria-label="Previous slide">← <span class="lbl">Previous</span></button>
   <button class="btn primary" id="nextBtn" type="button" aria-label="Next slide"><span class="lbl">Next</span> →</button>
-  <button class="btn" id="teacherBtn" type="button" aria-expanded="false" aria-controls="side">Timer</button>
   <button class="btn" id="notesBtn" type="button" aria-expanded="false" aria-controls="side">Notes</button>
   <span class="counter" id="counter">1 / 27</span>
   <div class="progress" aria-hidden="true"><i id="bar"></i></div>
@@ -1477,18 +1469,18 @@ function show(i,noSave){
 }
 
 /* ========== Side panel: Teacher + Notes ========== */
-var sideTab="teacher";
+var sideTab="notes";
 function openSide(tab){
   sideTab=tab||sideTab;
   $("#side").hidden=false;
-  $("#teacherBtn").setAttribute("aria-expanded",String(sideTab==="teacher"));
+  
   $("#notesBtn").setAttribute("aria-expanded",String(sideTab==="notes"));
   $$(".side-tabs button").forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.tab===sideTab));});
   $$(".side-pane").forEach(function(p){p.hidden=(p.dataset.pane!==sideTab);});
   updateSide();
 }
 function closeSide(){
-  $("#side").hidden=true;$("#teacherBtn").setAttribute("aria-expanded","false");$("#notesBtn").setAttribute("aria-expanded","false");
+  $("#side").hidden=true;$("#notesBtn").setAttribute("aria-expanded","false");
 }
 function updateSide(){
   if($("#side").hidden) return;
@@ -1517,13 +1509,7 @@ function buildTeacherStatic(){return;
 }
 
 /* Stage timer (start / pause / reset) */
-const timer={left:300,running:false,iv:null,
-  set:function(sec){this.left=sec;this.draw();},
-  draw:function(){var m=Math.floor(this.left/60),s=this.left%60;$("#timerOut").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;},
-  start:function(){var t=this;if(t.running||t.left<=0)return;t.running=true;$("#timerGo").textContent="Pause";t.iv=setInterval(function(){t.left--;t.draw();if(t.left<=0){t.pause();toast("Time is up for this stage");}},1000);},
-  pause:function(){this.running=false;clearInterval(this.iv);$("#timerGo").textContent="Start";},
-  reset:function(){this.pause();var n=stageOf(slides[cur]);this.set((n?STAGES[n-1].min:5)*60);}
-};
+const timer={running:false,set:function(){},draw:function(){},reset:function(){},start:function(){},pause:function(){}};
 
 /* Download All Notes (.txt) */
 function allNotesText(){
@@ -1857,14 +1843,10 @@ function init(){
   });
   $("#zoomLayer").addEventListener("click",function(e){if(e.target===this)this.hidden=true;});
   /* side panel */
-  $("#teacherBtn").addEventListener("click",function(){if(!$("#side").hidden&&sideTab==="teacher")closeSide();else openSide("teacher");});
   $("#notesBtn").addEventListener("click",function(){if(!$("#side").hidden&&sideTab==="notes")closeSide();else openSide("notes");});
-  $$(".side-tabs button").forEach(function(b){b.addEventListener("click",function(){openSide(b.dataset.tab);});});
   $("#sideClose").addEventListener("click",closeSide);
   $("#noteText").addEventListener("input",function(){store.notes[slides[cur].id]=this.value;saveStore();$("#noteStatus").textContent=storeOK?"Saved":"Not saved: browser storage is unavailable";});
   $("#noteDownload").addEventListener("click",downloadNotes);
-  $("#timerGo").addEventListener("click",function(){timer.running?timer.pause():timer.start();});
-  $("#timerReset").addEventListener("click",function(){timer.reset();});
   /* fullscreen */
   var fsB=$("#fsBtn");
   if(!document.documentElement.requestFullscreen){fsB.hidden=true;}

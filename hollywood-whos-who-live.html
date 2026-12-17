@@ -363,6 +363,9 @@ h1.title::after{content:"★";position:absolute;right:0;bottom:-.62em;font-size:
 .slide[data-id="s01-title"]{background:radial-gradient(ellipse at 15% 110%,rgba(238,143,164,.35),transparent 55%),radial-gradient(ellipse at 90% -10%,rgba(169,146,212,.28),transparent 50%),radial-gradient(ellipse at 50% 120%,rgba(247,185,142,.28),transparent 60%)}
 .plaque{width:clamp(96px,9vw,160px);height:auto;display:block;margin:0 0 14px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
 .collage .ph .zoomable{box-shadow:0 0 0 6px #15121a,0 0 0 8px var(--gold)}
+
+.share-btn{font:inherit;font-weight:700;font-size:13px;letter-spacing:.06em;color:#2a1424;background:rgba(255,255,255,.35);border:1.5px solid #2a1424;border-radius:999px;padding:5px 14px;cursor:pointer;white-space:nowrap;min-height:32px}
+.share-btn:hover,.share-btn:focus-visible{background:#fff;outline:2px solid #2a1424;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -374,6 +377,7 @@ h1.title::after{content:"★";position:absolute;right:0;bottom:-.62em;font-size:
 <!-- ========== Header ========== -->
 <header class="top">
   <span class="lesson-name">Hollywood: Who’s Who?</span>
+  <button class="share-btn" id="shareBtn" type="button" aria-label="Поделиться ссылкой">Поделиться</button>
   <button class="icon-btn" id="menuBtn" aria-label="Slide menu" aria-expanded="false" aria-controls="slideMenu">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
@@ -1511,6 +1515,23 @@ document.addEventListener("click", e=>{
 load();
 renderSort(); renderMatch();
 go(Math.min(state.slide||0, slides.length-1));
+</script>
+
+<script>
+(function(){
+  var URL_='https://ellhell-try.github.io/live_lessons-/hollywood-whos-who-live.html', b=document.getElementById('shareBtn'); if(!b) return;
+  var label=b.textContent, t;
+  function done(){b.textContent='Скопировано ✓'; clearTimeout(t); t=setTimeout(function(){b.textContent=label},2000);}
+  function fallback(){
+    var a=document.createElement('textarea'); a.value=URL_; a.style.cssText='position:fixed;opacity:0'; document.body.appendChild(a); a.select();
+    try{document.execCommand('copy'); done();}catch(e){window.prompt('Скопируйте ссылку:',URL_);} a.remove();
+  }
+  b.addEventListener('click',function(){
+    if(navigator.share){navigator.share({title:document.title,url:URL_}).catch(function(e){if(e&&e.name!=='AbortError')fallback();});}
+    else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(URL_).then(done,fallback);}
+    else fallback();
+  });
+})();
 </script>
 </body>
 </html>

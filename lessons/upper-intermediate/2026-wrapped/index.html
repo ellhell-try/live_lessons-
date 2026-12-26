@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Wrapped · The Year I Became Me · English Lab</title>
+<!--
+  Material metadata (internal, never shown on screen)
+  ID: lesson-ui-2026-wrapped
+  Version: 1.0
+  Title: 2026 Wrapped - The Year I Became Me
+  CEFR: Upper-Intermediate (internal only)
+  Duration: 50 min (internal only)
+  Type: Speaking & Discussion + Listening, interactive year-end lesson
+  Listening source: ELLLO - Mike's New Year's Resolution (link only, no audio is copied)
+  Images: original inline SVG, fonts fall back to system serif/sans (no external requests)
+-->
+<meta name="material-id" content="lesson-ui-2026-wrapped">
+<meta name="material-version" content="1.0">
+<meta name="material-cefr" content="B2">
+<meta name="material-duration" content="50">
+<meta name="material-type" content="Speaking & Discussion + Listening">
+<style>
+/* ========== Design tokens: midnight indigo, hot coral, lime + gold (a "Wrapped" feel) ========== */
+:root{
+  --bg:#12092b; --bg2:#1b1040; --card:#241657; --card2:#2f1d6e; --line:#3d2a85; --line-strong:#6a53c9;
+  --ink:#fff7ee; --ink-soft:#e2d9ff; --muted:#aa9fdc;
+  --accent:#c6ff5a; --accent-solid:#c6ff5a; --accent-dark:#a6e03a; --on-accent:#1a1040;
+  --pink:#ff5fa2; --gold:#ffc94a; --cyan:#5fe3ff;
+  --ok:#7dffb0; --ok-bg:#16583a; --bad:#ff8c9a; --bad-bg:#5a1f33;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  /* 12 text roles */
+  --fs-display:clamp(44px,7vw,120px);
+  --fs-h1:clamp(30px,3vw,56px);
+  --fs-lead:clamp(19px,1.6vw,30px);
+  --fs-body:clamp(18px,1.5vw,29px);
+  --fs-sentence:clamp(19px,1.55vw,30px);
+  --fs-option:clamp(18px,1.35vw,26px);
+  --fs-example:clamp(16px,1.15vw,22px);
+  --fs-prompt:clamp(15px,1.05vw,19px);
+  --fs-label:clamp(13px,.85vw,16px);
+  --fs-btn:clamp(15px,.95vw,18px);
+  --fs-menu:clamp(15px,.95vw,18px);
+  --fs-counter:clamp(14px,.9vw,17px);
+  --header-h:58px; --footer-h:68px; --side-w:min(420px,38vw);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+input,textarea,select{font:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* ========== Header (lesson name + menu, right-aligned) ========== */
+header.top{height:var(--header-h);flex:none;display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:0 20px;border-bottom:1px solid var(--line);position:relative;z-index:30;background:linear-gradient(90deg,var(--bg),var(--bg2))}
+.lesson-name{font-family:var(--serif);font-style:italic;font-size:var(--fs-menu);color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line-strong);background:var(--card);display:grid;place-items:center;flex:none;color:var(--ink)}
+.icon-btn svg{width:22px;height:22px}
+#slideMenu{position:absolute;right:16px;top:calc(var(--header-h) - 4px);width:min(420px,calc(100vw - 32px));max-height:calc(100vh - var(--header-h) - var(--footer-h) - 10px);overflow:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:14px;padding:8px;margin:0;list-style:none;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+#slideMenu button{width:100%;text-align:left;display:flex;gap:12px;padding:10px 12px;min-height:44px;border:0;background:none;border-radius:9px;font-size:var(--fs-menu);align-items:center}
+#slideMenu button:hover{background:var(--card2)}
+#slideMenu button[aria-current="true"]{background:var(--accent-solid);color:var(--on-accent);font-weight:800}
+#slideMenu .n{min-width:1.8em;color:var(--muted);font-weight:700}
+#slideMenu button[aria-current="true"] .n{color:var(--on-accent)}
+#storeWarn{background:#4a3a12;border-bottom:1px solid var(--gold);padding:6px 16px;font-size:var(--fs-label);color:#ffe7a8}
+
+/* ========== Workspace: slide + non-modal Notes panel ========== */
+.workspace{flex:1;display:flex;min-height:0}
+main.stage{flex:1;min-width:0;overflow:auto;position:relative;
+  background:radial-gradient(900px 480px at 100% 0,#ff5fa233,transparent 70%),radial-gradient(800px 420px at 0 100%,#5fe3ff22,transparent 70%),var(--bg)}
+aside.side{width:var(--side-w);flex:none;border-left:1px solid var(--line-strong);background:var(--bg2);display:flex;flex-direction:column;min-height:0}
+.side-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px 8px;flex:none;border-bottom:1px solid var(--line)}
+.side-head h2{font-family:var(--serif);font-size:clamp(18px,1.4vw,26px);margin:0}
+.side-head .rt{display:flex;align-items:center;gap:10px}
+.side-head .num{font-size:var(--fs-label);font-weight:800;color:var(--accent);white-space:nowrap}
+.side-body{flex:1;overflow:auto;padding:14px 16px 24px;display:flex;flex-direction:column;gap:8px}
+.side label{font-size:var(--fs-label);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800}
+.side textarea{width:100%;flex:1;min-height:260px;resize:vertical;border:1px solid var(--line-strong);border-radius:12px;padding:12px;font-size:var(--fs-example);background:var(--card);color:var(--ink);line-height:1.4}
+.side .status{font-size:var(--fs-label);color:var(--muted);min-height:1.3em;margin:0}
+
+/* ========== Slides ========== */
+.slide{display:none;min-height:100%;padding:clamp(16px,2vw,40px) clamp(18px,4vw,80px) 28px;animation:fade .35s ease}
+.slide.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.kicker{font-size:var(--fs-label);text-transform:uppercase;letter-spacing:.14em;color:var(--accent);font-weight:800;margin:0 0 6px}
+h1.title{font-family:var(--serif);font-weight:700;font-size:var(--fs-h1);line-height:1.12;margin:0 0 8px}
+h1.title em{color:var(--pink);font-style:italic}
+.lead{font-size:var(--fs-lead);color:var(--ink-soft);margin:0 0 clamp(10px,1.4vw,22px);line-height:1.35;max-width:70ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,36px);align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,1.5vw,26px);min-width:0;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+.panel h3{font-family:var(--serif);font-size:clamp(20px,1.7vw,32px);margin:0 0 10px;color:var(--gold)}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-size:var(--fs-example);font-weight:700;padding:7px 16px;border:1px solid var(--line-strong);border-radius:99px;background:var(--card);color:var(--ink-soft)}
+.btn{font-size:var(--fs-btn);font-weight:700;padding:10px 18px;min-height:44px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--card);color:var(--ink);transition:background .15s,transform .1s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:var(--card2)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent-solid);border-color:var(--accent-solid);color:var(--on-accent)}
+.btn.primary:hover{background:var(--accent-dark)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:var(--fs-label)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.note-small{font-size:var(--fs-example);color:var(--ink-soft);margin:10px 0 0;line-height:1.35}
+.score{font-weight:800;color:var(--accent);font-size:var(--fs-btn)}
+
+/* Teacher's Prompts: tiny pale arrow, muted text, line-height 1.2 */
+details.tp{margin:8px 0 0}
+details.tp>summary{list-style:none;cursor:pointer;width:34px;height:28px;display:grid;place-items:center;color:#9a93b8;font-size:14px;border-radius:8px}
+details.tp>summary::-webkit-details-marker{display:none}
+details.tp>summary::before{content:"\25BE"}
+details.tp[open]>summary::before{content:"\25B4"}
+details.tp>summary:hover{background:#ffffff14}
+details.tp .tp-body{color:#b9b2d6;font-size:var(--fs-prompt);line-height:1.2;margin:2px 0 0 4px}
+details.tp .tp-body div{margin:0;padding:0}
+
+/* ========== Cover ========== */
+.cover{min-height:calc(100vh - var(--header-h) - var(--footer-h) - 40px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(16px,3vw,60px);align-items:center}
+.cover .big{font-family:var(--serif);font-weight:700;font-size:var(--fs-display);line-height:.95;margin:0;letter-spacing:-.02em}
+.cover .big span{color:var(--pink);font-style:italic}
+.cover .sub{font-size:var(--fs-lead);color:var(--ink-soft);margin:14px 0 18px}
+.pic{display:block;border:0;padding:0;background:none;border-radius:20px;overflow:hidden;cursor:zoom-in;box-shadow:0 10px 36px rgba(0,0,0,.5);min-width:0}
+.pic img{display:block;width:100%;height:auto;max-height:68vh;object-fit:cover}
+.with-pic{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(14px,2.4vw,44px);align-items:start}
+.with-pic .pic{position:sticky;top:0}
+#zoomBox{position:fixed;inset:0;z-index:100;background:rgba(10,5,30,.92);display:grid;place-items:center;padding:20px;cursor:zoom-out}
+#zoomBox img{max-width:100%;max-height:100%;border-radius:12px}
+
+/* ========== This or That ========== */
+.tot-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}
+.tot-opt{min-height:clamp(52px,5vw,84px);border-radius:18px;border:2px solid var(--line-strong);background:linear-gradient(135deg,var(--card),var(--card2));font-family:var(--serif);font-size:clamp(20px,2vw,38px);font-weight:700;transition:transform .15s,background .2s,border-color .2s;padding:10px}
+.tot-opt:hover{transform:translateY(-2px);border-color:var(--accent)}
+.tot-opt[aria-pressed="true"]{background:var(--accent-solid);color:var(--on-accent);border-color:var(--accent-solid);transform:scale(1.02)}
+.tot-opt[aria-pressed="false"].dim{opacity:.45}
+.tot-q{font-size:var(--fs-sentence);color:var(--gold);font-weight:700;margin:2px 0 14px;min-height:0}
+.tot-q:empty{display:none}
+
+/* ========== Thought cards ========== */
+.thoughts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.thought{background:var(--card);border:1.5px solid var(--line-strong);border-radius:16px;padding:14px 16px;text-align:left;font-size:var(--fs-sentence);font-family:var(--serif);font-style:italic;min-height:84px;transition:background .2s,border-color .2s}
+.thought:hover{border-color:var(--pink)}
+.thought[aria-expanded="true"]{background:var(--card2);border-color:var(--pink)}
+.thought .probe{display:block;font-family:var(--sans);font-style:normal;font-weight:800;color:var(--accent);font-size:var(--fs-example);margin-top:8px}
+
+/* ========== Listening ========== */
+.elllo{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 14px}
+.frame-wrap{margin:10px 0;border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:#000}
+.frame-wrap iframe{display:block;width:100%;height:min(60vh,520px);border:0;background:#fff}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:12px}
+.q p{margin:0 0 8px;font-size:var(--fs-sentence);font-weight:700}
+.q .opts{display:grid;gap:8px}
+.opt{min-height:48px;text-align:left;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--bg2);font-size:var(--fs-option)}
+.opt:hover{border-color:var(--accent)}
+.opt[aria-pressed="true"]{border-color:var(--gold);background:var(--card2)}
+.opt.right{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:800}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.qlist{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.qlist li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--pink);border-radius:14px;padding:14px 18px;font-size:var(--fs-sentence)}
+.qlist.opinion li{border-left-color:var(--cyan)}
+
+/* ========== Awards ========== */
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+.award{perspective:900px;min-height:clamp(150px,15vw,230px);border:0;background:none;padding:0}
+.award .face{position:relative;width:100%;height:100%;min-height:inherit;transition:transform .5s;transform-style:preserve-3d;display:block}
+.award[aria-pressed="true"] .face{transform:rotateY(180deg)}
+.award .f,.award .b{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;text-align:center}
+.award .f{background:linear-gradient(160deg,#3a2490,#6a2a8c);border:2px solid var(--gold)}
+.award .f svg{width:clamp(40px,4vw,70px);height:auto}
+.award .f b{font-family:var(--serif);font-size:clamp(20px,1.8vw,34px);color:var(--gold)}
+.award .b{background:var(--gold);color:#2a1a00;transform:rotateY(180deg);font-size:var(--fs-sentence);font-weight:800}
+.own-award{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.own-award input,.field{flex:1;min-width:200px;padding:10px 12px;border:1.5px solid var(--line-strong);border-radius:12px;background:var(--card);color:var(--ink);font-size:var(--fs-example);min-height:44px}
+
+/* ========== Matching ========== */
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(10px,2vw,30px)}
+.match .col{display:grid;gap:8px;align-content:start}
+.mbtn{min-height:48px;text-align:left;padding:9px 14px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--card);font-size:var(--fs-option);line-height:1.25;transition:background .2s,border-color .2s}
+.mbtn:hover:not(:disabled){border-color:var(--accent)}
+.mbtn.sel{border-color:var(--gold);background:var(--card2);box-shadow:0 0 0 2px var(--gold) inset}
+.mbtn.done{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.mbtn.shake{animation:shake .35s;border-color:var(--bad);background:var(--bad-bg)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mbtn .l{font-weight:800;color:var(--gold);margin-right:6px}
+.mbtn.done .l{color:var(--ok)}
+
+/* ========== Reveal list ========== */
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+ol.rows{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:r}
+ol.rows li{counter-increment:r;display:flex;gap:12px;align-items:baseline;font-size:var(--fs-sentence);line-height:1.5;padding:4px 0;border-bottom:1px solid var(--line)}
+ol.rows li::before{content:counter(r) ".";color:var(--gold);font-weight:800;min-width:1.6em}
+.gap{min-width:7.5em;display:inline-block;border:0;border-bottom:3px dashed var(--accent);background:none;padding:0 6px;font-size:inherit;font-weight:800;color:transparent;min-height:1.4em;vertical-align:baseline;line-height:1.2}
+.gap::after{content:"\00a0";}
+.gap[aria-expanded="true"]{color:var(--ok);border-bottom-style:solid;border-color:var(--ok)}
+.gap[aria-expanded="true"]::after{content:""}
+
+/* ========== Resolutions ========== */
+.res-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px}
+.res-row p{margin:0;font-size:var(--fs-sentence);font-weight:700}
+.seg{display:flex;gap:6px}
+.seg button{min-height:44px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line-strong);background:var(--bg2);font-size:var(--fs-label);font-weight:800}
+.seg button[aria-pressed="true"].yes{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.seg button[aria-pressed="true"].no{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.flip{width:100%;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:14px;border:1.5px solid var(--line-strong);background:var(--card);overflow:hidden;margin-bottom:8px;padding:0;min-height:56px}
+.flip span{padding:12px 16px;font-size:var(--fs-sentence)}
+.flip .gen{font-style:italic;color:var(--ink-soft)}
+.flip .real{color:transparent;background:repeating-linear-gradient(135deg,#ffffff0d 0 10px,#ffffff05 10px 20px);font-weight:800}
+.flip[aria-expanded="true"] .real{color:var(--ok);background:var(--ok-bg)}
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.goal-col h3{margin-bottom:6px}
+.goal-col .chips{margin-bottom:10px}
+.pick{min-height:44px;font-size:var(--fs-example);padding:7px 14px;border-radius:99px;border:1.5px solid var(--line-strong);background:var(--bg2);text-align:left}
+.pick[aria-pressed="true"]{background:var(--accent-solid);color:var(--on-accent);border-color:var(--accent-solid);font-weight:800}
+.goal-col .field{width:100%;margin-top:8px;display:block}
+.goal-col label{display:block;margin-top:10px;font-size:var(--fs-label);color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+
+/* ========== Final ========== */
+.starters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.starters div{background:var(--card);border-left:5px solid var(--accent);border-radius:12px;padding:12px 16px;font-size:var(--fs-sentence);font-family:var(--serif);font-style:italic}
+.timer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.timer .t{font-variant-numeric:tabular-nums;font-family:var(--serif);font-size:clamp(28px,3vw,52px);color:var(--gold);min-width:3.2em}
+.finale{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3vw,56px);color:var(--accent);margin:16px 0 0}
+
+/* ========== Vocabulary bank / key ========== */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:8px 18px}
+.vi{display:flex;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:var(--fs-example)}
+.vi b{color:var(--accent)} .vi span{color:var(--ink-soft);text-align:right}
+.key h3{margin:14px 0 4px}
+.key p{margin:0;font-size:var(--fs-example);color:var(--ink-soft);line-height:1.45}
+
+/* ========== Footer ========== */
+footer.bar{height:var(--footer-h);flex:none;display:flex;align-items:center;gap:10px;padding:0 20px;border-top:1px solid var(--line);background:var(--bg2);position:relative;z-index:30}
+.progress{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden;min-width:40px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--accent));transition:width .3s}
+#counter{font-size:var(--fs-counter);font-weight:800;color:var(--ink-soft);min-width:4.5em;text-align:center;white-space:nowrap}
+footer .spacer{width:10px}
+#startOver{margin-left:6px;border-color:var(--bad);color:var(--bad)}
+
+@media (max-width:900px){
+  .workspace{flex-direction:column}
+  aside.side{width:100%;height:42%;border-left:0;border-top:1px solid var(--line-strong)}
+  .with-pic{grid-template-columns:1fr}
+  .with-pic .pic{position:static}
+  .grid2,.cover,.match,.goals,.thoughts,.starters{grid-template-columns:1fr}
+  .tot-row{grid-template-columns:1fr 1fr}
+  .flip{grid-template-columns:1fr}
+  .res-row{grid-template-columns:1fr}
+  footer.bar{padding:0 10px;gap:6px}
+  footer .btn{padding:8px 10px}
+  footer .hide-sm{display:none}
+  .lesson-name{font-size:14px}
+}
+</style>
+</head>
+<body>
+<!-- ========== Header ========== -->
+<header class="top">
+  <div class="lesson-name">2026 Wrapped · The Year I Became Me</div>
+  <button class="icon-btn" id="menuBtn" aria-label="Slide menu" aria-expanded="false" aria-controls="slideMenu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <ul id="slideMenu" hidden></ul>
+</header>
+<div id="storeWarn" hidden>Browser storage is unavailable: your notes and choices will not be saved after you close this page.</div>
+
+<div class="workspace">
+<main class="stage" id="stage">
+
+<!-- ===== 1. Cover ===== -->
+<section class="slide" data-id="cover" data-title="2026 Wrapped">
+  <div class="cover">
+    <div>
+      <p class="kicker">English Lab · A year-end lesson</p>
+      <h1 class="big">2026<br><span>Wrapped</span></h1>
+      <p class="sub">The Year I Became Me</p>
+      <div class="chips"><span class="chip">Look back</span><span class="chip">Celebrate</span><span class="chip">Listen</span><span class="chip">Set goals</span></div>
+    </div>
+    <button class="pic zoomable" type="button" aria-label="Zoom image"><img src="assets/images/cover-sparklers-2026.webp" alt="Golden sparklers forming the number 2026 against glowing night lights"></button>
+  </div>
+</section>
+
+<!-- ===== 2. Mission ===== -->
+<section class="slide" data-id="mission" data-title="Today's mission">
+  <p class="kicker">Today's mission</p>
+  <h1 class="title">Look back · Celebrate · <em>Listen</em> · Set goals</h1>
+  <p class="lead">An interactive year-in-review lesson with storytelling, listening, vocabulary games and a personal vision for 2027.</p>
+  <div class="grid2">
+    <div class="panel"><h3>What we'll do</h3>
+      <div class="qlist"><li>Choose, tell and remember</li><li>Listen to Mike's New Year's resolution</li><li>Hand out the 2026 Awards</li><li>Play with words and make realistic goals</li></div>
+    </div>
+    <div class="panel"><h3>Welcome to the final episode of 2026!</h3>
+      <p class="note-small" style="font-size:var(--fs-sentence)">Today we're looking back at your year, celebrating your achievements, remembering the plot twists and discovering what kind of person you became.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. This or That ===== -->
+<section class="slide" data-id="this-or-that" data-title="Welcome to 2026 · This or That?">
+  <div class="with-pic"><div>
+  <p class="kicker">Welcome to 2026 · Game 1</p>
+  <h1 class="title">This or <em>That?</em></h1>
+  <p class="lead">Click the card that is closer to you. Then answer the question that appears.</p>
+  <div id="totBox"></div>
+  <details class="tp"><summary aria-label="Follow-up questions"></summary><div class="tp-body">
+    <div>Why did you choose this?</div><div>Has your answer changed over the past year?</div><div>Would you have made the same choice in January 2026?</div></div></details>
+</div><button class="pic zoomable" type="button" aria-label="Zoom image"><img src="assets/images/this-or-that-choice.webp" alt="A hand holds a cardboard sign saying CHOICE in front of colourful chalk arrows pointing in different directions" loading="lazy"></button></div>
+</section>
+
+<!-- ===== 4. Complete the thought ===== -->
+<section class="slide" data-id="complete-thought" data-title="Round 1 · The Year in Review">
+  <p class="kicker">Round 1 · The Year in Review</p>
+  <h1 class="title">Complete the <em>thought</em></h1>
+  <p class="lead">Finish the sentence and explain your answer. Click a card for an extra question.</p>
+  <div class="thoughts" id="thoughtBox"></div>
+  <details class="tp"><summary aria-label="Follow-up questions"></summary><div class="tp-body">
+    <div>What happened next?</div><div>How did you feel about it?</div><div>Would you do it again?</div><div>What did you learn from that experience?</div></div></details>
+</section>
+
+<!-- ===== 5. Listening: before ===== -->
+<section class="slide" data-id="listen-before" data-title="Round 2 · Before listening">
+  <p class="kicker">Round 2 · Listening Challenge</p>
+  <h1 class="title">Before you <em>listen</em></h1>
+  <p class="lead">Mike's New Year's Resolution</p>
+  <ol class="qlist"><li>Do you usually make New Year's resolutions?</li><li>Why do people make resolutions?</li><li>Why do some people fail to keep them?</li></ol>
+</section>
+
+<!-- ===== 6. Listening: first listening ===== -->
+<section class="slide" data-id="listen-first" data-title="Round 2 · First listening">
+  <p class="kicker">Round 2 · First listening</p>
+  <h1 class="title">Listen and choose the <em>correct answer</em></h1>
+  <div class="elllo">
+    <a class="btn primary" href="https://elllo.org/video/0801/V847MikeResolution.htm" target="_blank" rel="noopener" id="ellloLink">▶ Open on ELLLO: Mike's New Year's Resolution</a>
+    <button class="btn" id="ellloEmbed" aria-expanded="false">Show on this page</button>
+  </div>
+  <div class="frame-wrap" id="ellloFrame" hidden></div>
+  <p class="note-small" id="ellloNote" hidden>If the page does not appear here, use the button above: it opens ELLLO in a new tab.</p>
+  <div id="quizBox"></div>
+  <div class="toolbar"><button class="btn primary" id="quizCheck">Check Answers</button><button class="btn" id="quizShow">Reveal All</button><button class="btn" id="quizHide">Hide Answers</button><button class="btn" id="quizReset">Reset Exercise</button><span class="score" id="quizScore"></span></div>
+</section>
+
+<!-- ===== 7. Listening: check understanding ===== -->
+<section class="slide" data-id="listen-check" data-title="Round 2 · Check your understanding">
+  <p class="kicker">Round 2 · Second listening</p>
+  <h1 class="title">Check your <em>understanding</em></h1>
+  <p class="lead">Listen again and answer.</p>
+  <ol class="qlist"><li>Why does Mike prefer realistic resolutions?</li><li>Does he tell other people about his goals?</li><li>What is his attitude towards making promises?</li></ol>
+  <p class="note-small">Don't try to catch every word. Listen for the main idea and the key information.</p>
+</section>
+
+<!-- ===== 8. Listening: opinion ===== -->
+<section class="slide" data-id="listen-opinion" data-title="Round 2 · Your opinion">
+  <p class="kicker">Round 2 · Your opinion</p>
+  <h1 class="title">Do you <em>agree</em> with Mike?</h1>
+  <ol class="qlist opinion"><li>Do you agree with Mike?</li><li>Is it better to tell people about your goals or keep them private?</li><li>What makes a resolution realistic?</li></ol>
+</section>
+
+<!-- ===== 9. Awards ===== -->
+<section class="slide" data-id="awards" data-title="Round 3 · The 2026 Awards">
+  <div class="with-pic"><div>
+  <p class="kicker">Round 3 · The 2026 Awards</p>
+  <h1 class="title">And the winner <em>is…</em></h1>
+  <p class="lead">Click an award to see the question. Choose your winner and explain why.</p>
+  <div class="awards" id="awardBox"></div>
+  <div class="own-award"><label for="ownAward" class="chip">Bonus: your own award</label><input id="ownAward" class="field" placeholder="e.g. The Best Comeback Award" data-save="ownAward"></div>
+  <div class="chips" style="margin-top:14px"><span class="chip">I'd give this award to…</span><span class="chip">The reason why is…</span><span class="chip">Looking back, I realize…</span><span class="chip">It was worth it because…</span><span class="chip">If I could change one thing…</span></div>
+  <details class="tp"><summary aria-label="Ideas"></summary><div class="tp-body"><div>The Best Comeback Award</div><div>The Most Unexpected Adventure Award</div></div></details>
+</div><button class="pic zoomable" type="button" aria-label="Zoom image"><img src="assets/images/awards-red-carpet.webp" alt="A smiling man holds a golden award statuette on a red carpet surrounded by cameras and photographers" loading="lazy"></button></div>
+</section>
+
+<!-- ===== 10. Match 1 ===== -->
+<section class="slide" data-id="match-1" data-title="Vocabulary · Goals & Habits">
+  <p class="kicker">Vocabulary Challenge · Match the pairs</p>
+  <h1 class="title">Goals &amp; <em>Habits</em></h1>
+  <p class="lead">Click an expression, then its definition.</p>
+  <div class="match" id="match1"></div>
+  <div class="toolbar"><button class="btn" data-reset="match1">Reset Exercise</button><span class="score" id="score-match1"></span></div>
+</section>
+
+<!-- ===== 11. Match 2 ===== -->
+<section class="slide" data-id="match-2" data-title="Vocabulary · Rules & Responsibilities">
+  <p class="kicker">Vocabulary Challenge · Match the pairs</p>
+  <h1 class="title">Rules &amp; <em>Responsibilities</em></h1>
+  <div class="match" id="match2"></div>
+  <div class="toolbar"><button class="btn" data-reset="match2">Reset Exercise</button><span class="score" id="score-match2"></span></div>
+</section>
+
+<!-- ===== 12. Bonus ===== -->
+<section class="slide" data-id="bonus" data-title="Vocabulary · Use it in context">
+  <p class="kicker">Vocabulary Challenge · Bonus round</p>
+  <h1 class="title">Use it in <em>context</em></h1>
+  <p class="lead">Choose the correct expression. Click a gap to reveal its answer.</p>
+  <div class="bank" id="bonusBank"></div>
+  <ol class="rows" id="bonusRows"></ol>
+  <div class="toolbar"><button class="btn" id="bonusAll">Reveal All</button><button class="btn" id="bonusHide">Hide Answers</button><button class="btn" id="bonusReset">Reset Exercise</button></div>
+</section>
+
+<!-- ===== 13. Bonus speaking ===== -->
+<section class="slide" data-id="bonus-speaking" data-title="Vocabulary · Speaking challenge">
+  <p class="kicker">Vocabulary Challenge · Speaking</p>
+  <h1 class="title">Three expressions, <em>one workplace</em></h1>
+  <p class="lead">Choose any three expressions and explain how they could be used in a real workplace situation.</p>
+  <div class="starters"><div>In my workplace, employees must…</div><div>A manager is responsible for…</div><div>If someone violates the rules…</div><div>Before starting this job, employees should…</div></div>
+</section>
+
+<!-- ===== 14. Resolution or not ===== -->
+<section class="slide" data-id="res-or-not" data-title="Round 4 · Resolution or not?">
+  <div class="with-pic"><div>
+  <p class="kicker">Round 4 · New Year's Resolutions</p>
+  <h1 class="title">Resolution <em>or not?</em></h1>
+  <p class="lead">Is each resolution realistic? Decide and explain why.</p>
+  <div id="resBox"></div>
+</div><button class="pic zoomable" type="button" aria-label="Zoom image"><img src="assets/images/resolutions-cartoon.webp" alt="Cartoon of a young person sitting by a giant New Year's Resolutions notebook while fireworks light up the night sky" loading="lazy"></button></div>
+</section>
+
+<!-- ===== 15. Make it realistic ===== -->
+<section class="slide" data-id="make-realistic" data-title="Round 4 · Make it realistic">
+  <p class="kicker">Round 4 · New Year's Resolutions</p>
+  <h1 class="title">Make it <em>realistic</em></h1>
+  <p class="lead">Turn general promises into specific actions. Click a row to see an example.</p>
+  <div id="flipBox"></div>
+  <div class="grid2" style="margin-top:10px">
+    <div><label class="chip" for="own1">Your turn: "I'll be healthier."</label><input class="field" id="own1" style="width:100%;margin-top:8px" placeholder="Your realistic version" data-save="own1"></div>
+    <div><label class="chip" for="own2">Your turn: "I'll be more organised."</label><input class="field" id="own2" style="width:100%;margin-top:8px" placeholder="Your realistic version" data-save="own2"></div>
+  </div>
+</section>
+
+<!-- ===== 16. Personal resolutions ===== -->
+<section class="slide" data-id="personal" data-title="Round 4 · Personal resolutions">
+  <p class="kicker">Round 4 · New Year's Resolutions</p>
+  <h1 class="title">My three <em>resolutions</em></h1>
+  <p class="lead">Pick an idea or write your own. For each goal, name one obstacle and one way to overcome it.</p>
+  <div class="goals" id="goalBox"></div>
+</section>
+
+<!-- ===== 17. Dear 2027 ===== -->
+<section class="slide" data-id="dear-2027" data-title="Final Round · Dear 2027 Me">
+  <div class="with-pic"><div>
+  <p class="kicker">Final Round · Dear 2027 Me</p>
+  <h1 class="title">Dear 2027 <em>me…</em></h1>
+  <p class="lead">Imagine it's December 2027. The year has already ended. Describe what you have managed to achieve and write a mental letter to your future self.</p>
+  <div class="starters">
+    <div>By the end of 2027, I will have…</div><div>I hope I'll be able to…</div><div>I want to become better at…</div>
+    <div>I promise myself that…</div><div>I don't want to repeat…</div><div>The most important thing for me will be…</div>
+  </div>
+  <div class="timer" aria-label="Speaking timer"><span class="t" id="tmr">00:00</span><button class="btn primary" id="tmrGo">Start</button><button class="btn" id="tmrReset">Reset</button></div>
+  <p class="note-small">Speak continuously. Don't stop: keep your letter going.</p>
+</div><button class="pic zoomable" type="button" aria-label="Zoom image"><img src="assets/images/goals-2027-notebook.webp" alt="Notebook titled 2027 Goals next to a January 2027 calendar, a pen and glasses" loading="lazy"></button></div>
+</section>
+
+<!-- ===== 18. Reflection ===== -->
+<section class="slide" data-id="reflection" data-title="Final Round · Reflection">
+  <p class="kicker">Final Round · Reflection</p>
+  <h1 class="title">Take it, <em>leave it</em></h1>
+  <ol class="qlist"><li>What are you taking from 2026 into 2027?</li><li>What are you leaving behind?</li></ol>
+  <p class="finale">2026 was the year I learned…</p>
+</section>
+
+<!-- ===== 19. Vocabulary bank ===== -->
+<section class="slide" data-id="vocab-bank" data-title="Vocabulary Bank">
+  <p class="kicker">Vocabulary Bank</p>
+  <h1 class="title">Words to <em>keep</em></h1>
+  <div class="vgrid" id="vocabBox"></div>
+</section>
+
+<!-- ===== 20. Answer key ===== -->
+<section class="slide" data-id="answer-key" data-title="Teacher's Answer Key">
+  <p class="kicker">Teacher's Answer Key</p>
+  <h1 class="title">Answer <em>key</em></h1>
+  <button class="btn" id="keyToggle" aria-expanded="false" aria-controls="keyBody">Show answer key</button>
+  <div class="key" id="keyBody" hidden>
+    <h3>Listening Quiz</h3><p>1 — b) that he knows he can keep; 2 — b) break; 3 — b) keeps his mouth shut.</p>
+    <h3>Match the Pairs</h3><p>Round 1: 1–B, 2–C, 3–D, 4–A.<br>Round 2: 5–I, 6–H, 7–K, 8–E, 9–F, 10–L, 11–G, 12–J.</p>
+    <h3>Bonus Round — Suggested Answers</h3><p>1 comply with; 2 obtain authorization; 3 be held accountable; 4 handle a complaint; 5 report a safety hazard; 6 undergo training; 7 be responsible for; 8 violate.</p>
+    <p style="margin-top:8px">Usage note: "violate company policy" is a natural collocation.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== Lesson Notes (non-modal right panel) ===== -->
+<aside class="side" id="notesPanel" hidden aria-label="Lesson Notes">
+  <div class="side-head"><h2>Lesson Notes</h2><div class="rt"><span class="num" id="notesNum">Slide 1</span><button class="btn sm" id="notesClose">Close</button></div></div>
+  <div class="side-body">
+    <label for="notesText">New Vocabulary</label>
+    <textarea id="notesText" placeholder=""></textarea>
+    <p class="status" id="notesStatus"></p>
+    <button class="btn sm" id="notesDownload">Download All Notes (.txt)</button>
+  </div>
+</aside>
+</div>
+
+<!-- ========== Footer ========== -->
+<footer class="bar">
+  <button class="btn" id="prev">← <span class="hide-sm">Previous</span></button>
+  <button class="btn primary" id="next"><span class="hide-sm">Next</span> →</button>
+  <button class="btn" id="notesBtn" aria-expanded="false" aria-controls="notesPanel">Notes</button>
+  <span id="counter">1 / 1</span>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="btn" id="fsBtn" aria-label="Fullscreen">⛶</button>
+  <button class="btn" id="startOver">Start Over</button>
+</footer>
+
+<script>
+/* ========== Storage (versioned, per-material) ========== */
+var KEY = "lesson-ui-2026-wrapped:v1";
+var memStore = null, storeOK = true;
+var S = {v:1, slide:0, notes:{}, tot:{}, quiz:{}, res:{}, goals:{}, saves:{}};
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ var d = JSON.parse(raw); if(d && d.v === 1){ for(var k in S){ if(d[k] !== undefined) S[k] = d[k]; } } }
+  }catch(e){ storeOK = false; document.getElementById("storeWarn").hidden = false; }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ storeOK = false; document.getElementById("storeWarn").hidden = false; } }
+load();
+
+var $ = function(s,r){ return (r||document).querySelector(s); };
+var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+function el(tag, attrs, html){ var e=document.createElement(tag); for(var k in (attrs||{})){ if(k==="class") e.className=attrs[k]; else e.setAttribute(k,attrs[k]); } if(html!==undefined) e.innerHTML=html; return e; }
+
+/* ========== Exercise data ========== */
+var TOT = [["Money","Free time"],["Adventure","Stability"],["Career","Personal life"],["Travel","Stay at home"]];
+var TOT_Q = ["Why did you choose this?","Has your answer changed over the past year?","Would you have made the same choice in January 2026?","Why did you choose this?"];
+var THOUGHTS = ["This year, I finally…","I never expected that…","The best decision I made was…","One thing I regret is…","I used to think…, but now…","The most memorable moment was…"];
+var PROBES = ["Tell me more!","What happened before that?","What would you do differently?","What happened next?","How did you feel about it?"];
+var QUIZ = [
+  {q:"Mike makes resolutions…", o:["that are hard to keep","that he knows he can keep"], a:1},
+  {q:"Mike doesn't like to … New Year's resolutions.", o:["make","break"], a:1},
+  {q:"If Mike has a goal he can keep, he…", o:["announces it","keeps his mouth shut"], a:1}
+];
+var AWARDS = [["Best Decision","What was your best decision?"],["Biggest Achievement","What are you proud of?"],["Biggest Plot Twist","What surprised you?"],["Best Experience","What would you repeat?"],["Biggest Lesson","What did you learn?"]];
+var M1 = [["Give up","Stop doing something"],["Fall behind","Fail to make expected progress"],["Work towards","Make progress in achieving a goal"],["Stick to","Continue doing something"]];
+var M2 = [["Comply with","Follow a rule, law or instruction"],["Be held accountable","Be required to explain or accept responsibility for your actions"],["Violate","Do something that breaks a rule or law"],["Obtain authorization","Get official permission"],["Handle a complaint","Deal with a customer's problem or dissatisfaction"],["Report a safety hazard","Inform someone about something that could cause an accident or injury"],["Undergo training","Complete instruction to learn how to do something safely or correctly"],["Be responsible for","Be in charge of something or have a duty to do it"]];
+var BONUS = [
+  ["All employees must "," the company's safety regulations.","comply with"],
+  ["You need to "," before using this equipment.","obtain authorization"],
+  ["If you break the rules, you may "," for your actions.","be held accountable"],
+  ["Staff members must know how to "," professionally.","handle a complaint"],
+  ["If you notice a dangerous situation, you should "," immediately.","report a safety hazard"],
+  ["New employees have to "," before starting work.","undergo training"],
+  ["It's your job to "," customer safety.","be responsible for"],
+  ["Anyone who deliberately breaks the rules may "," company policy.","violate"]
+];
+var RES = ["I will go to the gym every single day.","I will save 20% of my monthly income.","I will spend less time on social media.","I will learn 20 new English words every week.","I will travel to a new country.","I will stop procrastinating forever."];
+var FLIP = [["I'll get fit.","I'll exercise three times a week."],["I'll improve my English.","I'll listen to English podcasts for 15 minutes every day."],["I'll save money.","I'll save 10% of my monthly income."],["I'll read more.","I'll read 10 pages every evening."]];
+var GOALS = [
+  ["Health",["Walk 8,000 steps a day","Sleep before midnight on weekdays","Cook at home four times a week"]],
+  ["Career or education",["Finish one online course","Speak English at work every week","Ask for feedback every month"]],
+  ["Personal life",["Call a friend every Sunday","Try one new hobby","Spend one phone-free evening a week"]]
+];
+var VOCAB = [["make a resolution","дать себе обещание"],["stick to a resolution","придерживаться обещания"],["break a habit","избавиться от привычки"],["pick up a habit","приобрести привычку"],["set realistic goals","ставить реалистичные цели"],["give something up","отказаться от чего-либо"],["work towards a goal","работать над достижением цели"],["fall behind","отставать"],["stay motivated","сохранять мотивацию"],["keep a promise","сдержать обещание"],["comply with","соблюдать / следовать (правилу, требованию)"],["be held accountable","нести ответственность / отвечать за свои действия"],["violate","нарушать (правило, закон)"],["obtain authorization","получить официальное разрешение"],["handle a complaint","рассмотреть / обработать жалобу"],["report a safety hazard","сообщить об угрозе безопасности"],["undergo training","пройти обучение"],["be responsible for","быть ответственным за"]];
+
+/* ========== Slides + navigation ========== */
+var slides = $$(".slide"), cur = 0;
+var menu = $("#slideMenu"), menuBtn = $("#menuBtn");
+slides.forEach(function(s,i){
+  var li = el("li"); var b = el("button",{type:"button","data-i":i},'<span class="n">'+(i+1)+'</span><span>'+s.getAttribute("data-title")+'</span>');
+  b.addEventListener("click",function(){ go(i); toggleMenu(false); }); li.appendChild(b); menu.appendChild(li);
+});
+function toggleMenu(open){
+  if(open===undefined) open = menu.hidden;
+  menu.hidden = !open; menuBtn.setAttribute("aria-expanded", String(open));
+  if(open){ var c = $('[aria-current="true"]',menu); if(c) c.scrollIntoView({block:"nearest"}); }
+}
+menuBtn.addEventListener("click",function(){ toggleMenu(); });
+function go(i){
+  if(i<0||i>=slides.length) return;
+  saveNote();
+  cur = i;
+  slides.forEach(function(s,k){ s.classList.toggle("active", k===i); });
+  $$("#slideMenu button").forEach(function(b){ if(+b.getAttribute("data-i")===i) b.setAttribute("aria-current","true"); else b.removeAttribute("aria-current"); });
+  $("#counter").textContent = (i+1)+" / "+slides.length;
+  $("#bar").style.width = ((i+1)/slides.length*100)+"%";
+  $("#prev").disabled = i===0; $("#next").disabled = i===slides.length-1;
+  $("#stage").scrollTop = 0;
+  S.slide = i; save(); showNote();
+}
+$("#prev").addEventListener("click",function(){ go(cur-1); });
+$("#next").addEventListener("click",function(){ go(cur+1); });
+
+/* ========== Notes ========== */
+var notesPanel = $("#notesPanel"), notesText = $("#notesText");
+function slideId(i){ return slides[i].getAttribute("data-id"); }
+function showNote(){ $("#notesNum").textContent = "Slide "+(cur+1); notesText.value = S.notes[slideId(cur)] || ""; $("#notesStatus").textContent = ""; }
+function saveNote(){ if(!notesText) return; var id = slideId(cur); var v = notesText.value; if(v){ S.notes[id] = v; } else { delete S.notes[id]; } save(); }
+var noteTimer;
+notesText.addEventListener("input",function(){ clearTimeout(noteTimer); noteTimer = setTimeout(function(){ saveNote(); $("#notesStatus").textContent = storeOK ? "Saved" : "Not saved (storage unavailable)"; },250); });
+function toggleNotes(open){
+  if(open===undefined) open = notesPanel.hidden;
+  notesPanel.hidden = !open; $("#notesBtn").setAttribute("aria-expanded", String(open)); if(open) showNote();
+}
+$("#notesBtn").addEventListener("click",function(){ toggleNotes(); });
+$("#notesClose").addEventListener("click",function(){ toggleNotes(false); $("#notesBtn").focus(); });
+$("#notesDownload").addEventListener("click",function(){
+  saveNote();
+  var out = "2026 Wrapped · Lesson Notes\n\n";
+  slides.forEach(function(s,i){ var t = S.notes[s.getAttribute("data-id")]; if(t) out += "Slide "+(i+1)+" — "+s.getAttribute("data-title")+"\n"+t+"\n\n"; });
+  var blob = new Blob([out],{type:"text/plain;charset=utf-8"}); var a = el("a",{href:URL.createObjectURL(blob),download:"2026-wrapped-notes.txt"});
+  document.body.appendChild(a); a.click(); a.remove();
+});
+
+/* ========== Fullscreen, Start Over, keyboard ========== */
+$("#fsBtn").addEventListener("click",function(){
+  if(!document.fullscreenEnabled){ alert("Fullscreen is not supported in this browser."); return; }
+  if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+});
+if(!document.fullscreenEnabled) $("#fsBtn").hidden = true;
+$("#startOver").addEventListener("click",function(){
+  if(!confirm("Start over? Notes and your choices in this lesson will be cleared.")) return;
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  S = {v:1, slide:0, notes:{}, tot:{}, quiz:{}, res:{}, goals:{}, saves:{}};
+  location.reload();
+});
+document.addEventListener("keydown",function(e){
+  var t = e.target, tag = t && t.tagName;
+  var typing = tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||(t&&t.isContentEditable);
+  if(e.key==="Escape"){ if(!menu.hidden){ toggleMenu(false); menuBtn.focus(); } return; }
+  if(typing||e.ctrlKey||e.metaKey||e.altKey) return;
+  if(e.key==="ArrowRight"){ go(cur+1); }
+  else if(e.key==="ArrowLeft"){ go(cur-1); }
+  else if(e.key==="Home"){ go(0); }
+  else if(e.key==="End"){ go(slides.length-1); }
+  else if(e.key==="f"||e.key==="F"){ $("#fsBtn").click(); }
+});
+document.addEventListener("click",function(e){ if(!menu.hidden && !menu.contains(e.target) && !menuBtn.contains(e.target)) toggleMenu(false); });
+
+/* ========== Teacher's Prompts: independent, closed by default (state not saved) ========== */
+
+/* ========== Game 1: This or That ========== */
+(function(){
+  var box = $("#totBox");
+  TOT.forEach(function(pair,i){
+    var row = el("div",{class:"tot-row"});
+    var q = el("div",{class:"tot-q"});
+    pair.forEach(function(label,k){
+      var b = el("button",{type:"button",class:"tot-opt","aria-pressed":"false","data-row":i,"data-k":k},label);
+      b.addEventListener("click",function(){
+        var cur = S.tot[i]; var next = (cur===k) ? undefined : k;
+        if(next===undefined) delete S.tot[i]; else S.tot[i] = next; save(); paint();
+      });
+      row.appendChild(b);
+    });
+    box.appendChild(row); box.appendChild(q);
+    row._q = q; row._i = i;
+  });
+  function paint(){
+    $$(".tot-row",box).forEach(function(row){
+      var i = row._i, ch = S.tot[i];
+      $$(".tot-opt",row).forEach(function(b,k){ b.setAttribute("aria-pressed", String(ch===k)); b.classList.toggle("dim", ch!==undefined && ch!==k); });
+      row._q.textContent = ch===undefined ? "" : TOT_Q[i];
+    });
+  }
+  paint();
+})();
+
+/* ========== Game 2: Complete the Thought ========== */
+(function(){
+  var box = $("#thoughtBox"), n = 0;
+  THOUGHTS.forEach(function(t,i){
+    var b = el("button",{type:"button",class:"thought","aria-expanded":"false"},'<span>'+t+'</span><span class="probe" hidden></span>');
+    b.addEventListener("click",function(){
+      var p = $(".probe",b); p.hidden = false; p.textContent = PROBES[n++ % PROBES.length]; b.setAttribute("aria-expanded","true");
+    });
+    box.appendChild(b);
+  });
+})();
+
+/* ========== Listening quiz ========== */
+(function(){
+  var box = $("#quizBox"), picks = S.quiz.picks || {}, checked = false;
+  QUIZ.forEach(function(item,i){
+    var q = el("div",{class:"q"},'<p>'+(i+1)+'. '+item.q+'</p>'); var opts = el("div",{class:"opts"});
+    item.o.forEach(function(o,k){
+      var b = el("button",{type:"button",class:"opt","aria-pressed":"false","data-q":i,"data-k":k},String.fromCharCode(97+k)+') '+o);
+      b.addEventListener("click",function(){ picks[i] = k; S.quiz.picks = picks; save(); checked = false; paint(); });
+      opts.appendChild(b);
+    });
+    q.appendChild(opts); box.appendChild(q);
+  });
+  function paint(reveal){
+    var score = 0;
+    $$(".opt",box).forEach(function(b){
+      var i = +b.getAttribute("data-q"), k = +b.getAttribute("data-k");
+      b.classList.remove("right","wrong"); b.setAttribute("aria-pressed", String(picks[i]===k));
+      if(checked && picks[i]===k){ b.classList.add(k===QUIZ[i].a ? "right" : "wrong"); }
+      if(reveal && k===QUIZ[i].a) b.classList.add("right");
+    });
+    QUIZ.forEach(function(it,i){ if(picks[i]===it.a) score++; });
+    $("#quizScore").textContent = checked ? score+" / "+QUIZ.length : "";
+  }
+  $("#quizCheck").addEventListener("click",function(){
+    if(Object.keys(picks).length===0){ $("#quizScore").textContent = "Choose an answer first"; return; }
+    checked = true; paint();
+  });
+  $("#quizShow").addEventListener("click",function(){ paint(true); });
+  $("#quizHide").addEventListener("click",function(){ paint(); });
+  $("#quizReset").addEventListener("click",function(){ picks = {}; S.quiz.picks = picks; save(); checked = false; paint(); });
+  paint();
+  /* ELLLO embed: loaded only on click, with a fallback note */
+  var shown = false;
+  $("#ellloEmbed").addEventListener("click",function(){
+    shown = !shown; var w = $("#ellloFrame");
+    if(shown){
+      if(!w.firstChild){ w.appendChild(el("iframe",{src:"https://elllo.org/video/0801/V847MikeResolution.htm",title:"ELLLO: Mike's New Year's Resolution",loading:"lazy",referrerpolicy:"no-referrer"})); }
+    }
+    w.hidden = !shown; $("#ellloNote").hidden = !shown; this.setAttribute("aria-expanded",String(shown)); this.textContent = shown ? "Hide from this page" : "Show on this page";
+  });
+})();
+
+/* ========== Awards ========== */
+(function(){
+  var box = $("#awardBox");
+  var trophy = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28v14a14 14 0 0 1-28 0z" fill="#ffc94a"/><path d="M18 12H8c0 10 4 16 12 18M46 12h10c0 10-4 16-12 18" fill="none" stroke="#ffc94a" stroke-width="4"/><rect x="28" y="34" width="8" height="12" fill="#ffc94a"/><rect x="20" y="46" width="24" height="8" rx="3" fill="#ffc94a"/></svg>';
+  AWARDS.forEach(function(a){
+    var b = el("button",{type:"button",class:"award","aria-pressed":"false","aria-label":a[0]+": "+a[1]},'<span class="face"><span class="f">'+trophy+'<b>'+a[0]+'</b></span><span class="b">'+a[1]+'</span></span>');
+    b.addEventListener("click",function(){ b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed")!=="true")); });
+    box.appendChild(b);
+  });
+})();
+
+/* ========== Match the pairs (click expression, then definition) ========== */
+function shuffled(a){ var r = a.slice(), i, j, t; for(i=r.length-1;i>0;i--){ j=Math.floor(Math.random()*(i+1)); t=r[i]; r[i]=r[j]; r[j]=t; } return r; }
+function makeMatch(id, data, startNum, startLetter){
+  var box = $("#"+id), selL = null, solved = 0;
+  var L = el("div",{class:"col"}), R = el("div",{class:"col"});
+  box.appendChild(L); box.appendChild(R);
+  function build(){
+    L.innerHTML = ""; R.innerHTML = ""; selL = null; solved = 0;
+    var order = shuffled(data.map(function(d,i){return i;}));
+    data.forEach(function(d,i){
+      var b = el("button",{type:"button",class:"mbtn","data-i":i},'<span class="l">'+(startNum+i)+'.</span>'+d[0]);
+      b.addEventListener("click",function(){ if(b.classList.contains("done")) return; $$(".mbtn",L).forEach(function(x){x.classList.remove("sel");}); b.classList.add("sel"); selL = i; });
+      L.appendChild(b);
+    });
+    order.forEach(function(i,pos){
+      var b = el("button",{type:"button",class:"mbtn","data-i":i},'<span class="l">'+String.fromCharCode(startLetter+pos)+'.</span>'+data[i][1]);
+      b.addEventListener("click",function(){
+        if(b.classList.contains("done")) return;
+        if(selL===null){ b.classList.add("shake"); setTimeout(function(){b.classList.remove("shake");},350); return; }
+        var lb = $$(".mbtn",L)[selL];
+        if(selL===i){ lb.classList.remove("sel"); lb.classList.add("done"); b.classList.add("done"); selL = null; solved++; score(); }
+        else { b.classList.add("shake"); lb.classList.add("shake"); setTimeout(function(){ b.classList.remove("shake"); lb.classList.remove("shake"); },400); }
+      });
+      R.appendChild(b);
+    });
+    score();
+  }
+  function score(){ $("#score-"+id).textContent = solved+" / "+data.length+(solved===data.length?" · All matched!":""); }
+  $('[data-reset="'+id+'"]').addEventListener("click",build);
+  build();
+}
+makeMatch("match1", M1, 1, 65);
+makeMatch("match2", M2, 5, 65);
+
+/* ========== Bonus round (reveal per row) ========== */
+(function(){
+  var bank = $("#bonusBank"), rows = $("#bonusRows");
+  shuffled(BONUS.map(function(b){return b[2];})).forEach(function(w){ bank.appendChild(el("span",{class:"chip"},w)); });
+  BONUS.forEach(function(r,i){
+    var li = el("li",{id:"bonus-row-"+(i+1)});
+    var g = el("button",{type:"button",class:"gap","aria-expanded":"false","aria-label":"Gap "+(i+1)+", click to reveal the answer"},r[2]);
+    g.addEventListener("click",function(){ g.setAttribute("aria-expanded", String(g.getAttribute("aria-expanded")!=="true")); });
+    var s = el("span"); s.appendChild(document.createTextNode(r[0])); s.appendChild(g); s.appendChild(document.createTextNode(r[1]));
+    li.appendChild(s); rows.appendChild(li);
+  });
+  function setAll(v){ $$(".gap",rows).forEach(function(g){ g.setAttribute("aria-expanded",String(v)); }); }
+  $("#bonusAll").addEventListener("click",function(){ setAll(true); });
+  $("#bonusHide").addEventListener("click",function(){ setAll(false); });
+  $("#bonusReset").addEventListener("click",function(){ setAll(false); });
+})();
+
+/* ========== Round 4: Resolution or not / Make it realistic / Personal ========== */
+(function(){
+  var box = $("#resBox");
+  RES.forEach(function(t,i){
+    var row = el("div",{class:"res-row"},'<p>'+t+'</p>'); var seg = el("div",{class:"seg",role:"group","aria-label":"Realistic or not"});
+    [["Realistic","yes"],["Not realistic","no"]].forEach(function(o){
+      var b = el("button",{type:"button",class:o[1],"aria-pressed":"false","data-v":o[1]},o[0]);
+      b.addEventListener("click",function(){ if(S.res[i]===o[1]) delete S.res[i]; else S.res[i]=o[1]; save(); paint(); });
+      seg.appendChild(b);
+    });
+    row.appendChild(seg); box.appendChild(row); row._i = i;
+  });
+  function paint(){ $$(".res-row",box).forEach(function(row){ $$("button",row).forEach(function(b){ b.setAttribute("aria-pressed", String(S.res[row._i]===b.getAttribute("data-v"))); }); }); }
+  paint();
+  var fb = $("#flipBox");
+  FLIP.forEach(function(f){
+    var b = el("button",{type:"button",class:"flip","aria-expanded":"false"},'<span class="gen">'+f[0]+'</span><span class="real">'+f[1]+'</span>');
+    b.addEventListener("click",function(){ b.setAttribute("aria-expanded", String(b.getAttribute("aria-expanded")!=="true")); });
+    fb.appendChild(b);
+  });
+  var gb = $("#goalBox");
+  GOALS.forEach(function(g,gi){
+    var col = el("div",{class:"panel goal-col"},'<h3>'+g[0]+'</h3>'); var chips = el("div",{class:"chips"});
+    g[1].forEach(function(t,ti){
+      var b = el("button",{type:"button",class:"pick","aria-pressed":"false"},t);
+      b.addEventListener("click",function(){ var gs = S.goals[gi] = S.goals[gi] || {}; gs.pick = (gs.pick===ti ? undefined : ti); save(); paintGoals(); });
+      chips.appendChild(b);
+    });
+    col.appendChild(chips);
+    [["own","Or write your own goal"],["obstacle","One possible obstacle"],["fix","One way to overcome it"]].forEach(function(f){
+      var id = "g"+gi+f[0];
+      col.appendChild(el("label",{for:id},f[1]));
+      var inp = el("input",{class:"field",id:id,type:"text"});
+      inp.value = (S.goals[gi] && S.goals[gi][f[0]]) || "";
+      inp.addEventListener("input",function(){ var gs = S.goals[gi] = S.goals[gi] || {}; gs[f[0]] = inp.value; save(); });
+      col.appendChild(inp);
+    });
+    gb.appendChild(col); col._i = gi;
+  });
+  function paintGoals(){ $$(".goal-col",gb).forEach(function(col){ var gs = S.goals[col._i] || {}; $$(".pick",col).forEach(function(b,ti){ b.setAttribute("aria-pressed", String(gs.pick===ti)); }); }); }
+  paintGoals();
+})();
+
+/* ========== Saved free-text inputs (own award, own rewrites) ========== */
+$$("[data-save]").forEach(function(inp){
+  var k = inp.getAttribute("data-save"); inp.value = S.saves[k] || "";
+  inp.addEventListener("input",function(){ S.saves[k] = inp.value; save(); });
+});
+
+/* ========== Timer (count-up: start / pause / reset) ========== */
+(function(){
+  var sec = 0, id = null, out = $("#tmr"), go = $("#tmrGo");
+  function fmt(){ var m = Math.floor(sec/60), s = sec%60; out.textContent = (m<10?"0":"")+m+":"+(s<10?"0":"")+s; }
+  go.addEventListener("click",function(){
+    if(id){ clearInterval(id); id = null; go.textContent = "Resume"; }
+    else { id = setInterval(function(){ sec++; fmt(); },1000); go.textContent = "Pause"; }
+  });
+  $("#tmrReset").addEventListener("click",function(){ clearInterval(id); id = null; sec = 0; fmt(); go.textContent = "Start"; });
+})();
+
+/* ========== Vocabulary bank + answer key ========== */
+VOCAB.forEach(function(v){ $("#vocabBox").appendChild(el("div",{class:"vi"},'<b>'+v[0]+'</b><span>'+v[1]+'</span>')); });
+$("#keyToggle").addEventListener("click",function(){
+  var open = $("#keyBody").hidden; $("#keyBody").hidden = !open; this.setAttribute("aria-expanded",String(open)); this.textContent = open ? "Hide answer key" : "Show answer key";
+});
+
+/* ========== Image zoom ========== */
+$$(".zoomable").forEach(function(b){ b.addEventListener("click",function(){
+  var z = el("div",{id:"zoomBox",role:"dialog","aria-label":"Zoomed image"}); var im = $("img",b).cloneNode(); im.removeAttribute("loading"); z.appendChild(im);
+  function close(){ document.body.removeChild(z); document.removeEventListener("keydown",esc,true); }
+  function esc(e){ if(e.key==="Escape"){ e.stopPropagation(); close(); } }
+  z.addEventListener("click",close); document.addEventListener("keydown",esc,true); document.body.appendChild(z);
+}); });
+
+/* ========== Start ========== */
+go(Math.min(Math.max(+S.slide||0,0),slides.length-1));
+</script>
+</body>
+</html>

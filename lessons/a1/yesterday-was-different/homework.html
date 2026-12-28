@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yesterday Was Different! · Homework · English Lab</title>
+<!--
+  Material metadata
+  ID: homework-elementary-yesterday-was-different
+  Version: 1.0
+  Title: Yesterday Was Different! (Homework)
+  CEFR: A1 (metadata only, never shown on screen)
+  Duration: 20-30 min (metadata only, never shown on screen)
+  Type: Interactive HTML homework (vocabulary, grammar, reading, writing)
+  Storage: localStorage key englishlab:homework-elementary-yesterday-was-different
+-->
+<meta name="material-id" content="homework-elementary-yesterday-was-different">
+<meta name="material-version" content="1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== tokens ===== */
+:root{--ink:#16213a;--soft:#44506b;--muted:#8890a3;--line:#dfe3ee;--paper:#f4f6fb;--card:#fff;--accent:#e4572e;--gold:#f2a541;--ok:#1b7f43;--bad:#b3261e;--ok-bg:#e3f4ea;--bad-bg:#fbe9e7;
+--serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:18px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ===== topbar ===== */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--ink);color:#fff}
+.topbar b{font-family:var(--serif);white-space:nowrap}
+.bar{flex:1;height:8px;border-radius:99px;background:#33405f;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+#progressText{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+main{max-width:860px;margin:0 auto;padding:0 16px 80px}
+/* ===== cover ===== */
+.cover{text-align:center;padding:28px 0 8px}
+.cover img{width:100%;max-height:320px;object-fit:cover;border-radius:18px;display:block}
+.brand{margin:18px 0 4px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.cover h1{font-family:var(--serif);font-size:clamp(34px,7vw,56px);line-height:1.05;margin:0 0 10px}
+.cover h1 em{font-style:normal;color:var(--accent)}
+.goal{color:var(--soft);font-size:19px;max-width:36em;margin:0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.chip{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.field{max-width:340px;margin:12px auto 0;text-align:left}
+.field label{display:block;font-size:13px;color:var(--soft);margin-bottom:4px}
+.field input{width:100%;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+/* ===== parts ===== */
+.part{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-top:20px}
+.part h2{font-family:var(--serif);font-size:26px;line-height:1.15;margin:0 0 6px}
+.part h2 small{display:block;font:700 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.tag{display:inline-block;float:right;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:99px;background:var(--ok-bg);color:var(--ok)}
+.tag.review{background:#fff3dc;color:#8a5a00}
+.instr{color:var(--soft);margin:0 0 12px}
+.instr i{color:var(--muted);font-style:normal;display:block;font-size:15px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.bank span{padding:6px 14px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600}
+ol.items{margin:0;padding-left:1.7em;display:grid;gap:14px}
+ol.items li{line-height:1.5}
+ol.items li::marker{font-weight:700;color:var(--muted)}
+ol.items li.ok{background:var(--ok-bg);border-radius:10px;padding:4px 8px;margin-left:-8px}
+ol.items li.bad{background:var(--bad-bg);border-radius:10px;padding:4px 8px;margin-left:-8px}
+select,.txt{min-height:44px;border:1px solid var(--line);border-bottom:2px solid var(--muted);border-radius:8px;background:#fbfcff;padding:4px 10px}
+select{min-width:7.5em}
+.txt{width:min(100%,26em)}
+.txt.wide{display:block;margin-top:6px}
+.choice{display:inline-flex;gap:6px;margin:2px 10px 2px 0;align-items:center;min-height:44px}
+.choice input{width:22px;height:22px}
+.key{display:block;color:var(--ok);font-weight:700;margin-top:4px}
+.key:empty{display:none}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{min-height:46px;padding:8px 18px;border-radius:10px;border:1px solid var(--ink);background:var(--card);font-weight:600}
+.btn.primary{background:var(--ink);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.msg{min-height:1.4em;margin:10px 0 0;font-weight:600}
+.reading{background:#fff8ea;border-left:5px solid var(--gold);border-radius:12px;padding:14px 16px;font-size:19px;line-height:1.6;margin:0 0 14px}
+.photo{width:100%;max-height:260px;object-fit:cover;border-radius:14px;display:block;margin-bottom:12px}
+textarea{width:100%;min-height:220px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbfcff;line-height:1.5;resize:vertical}
+.stats{display:flex;gap:14px;flex-wrap:wrap;color:var(--soft);font-size:15px;margin-top:6px}
+.example{background:#eef1fa;border-radius:12px;padding:10px 14px;margin:0 0 12px}
+table.res{width:100%;border-collapse:collapse;font-size:16px}
+table.res th,table.res td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+table.res th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.big{font-family:var(--serif);font-size:44px;margin:6px 0}
+.startover{display:block;margin:28px auto 0;border-color:var(--line);color:var(--soft)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;z-index:50}
+#toast[hidden]{display:none}
+@media (max-width:520px){body{font-size:17px}.tag{float:none;display:inline-block;margin-bottom:6px}}
+</style>
+</head>
+<body>
+<div class="topbar"><b>English Lab · Homework</b><div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="6" id="barwrap"><i id="barfill"></i></div><span id="progressText">0 / 6</span></div>
+<main>
+<header class="cover">
+  <img src="assets/images/almaty-snowy-park.webp" alt="Snowy fir trees and a glowing yellow building in a park in Almaty at night">
+  <p class="brand">English Lab · Homework</p>
+  <h1>Yesterday <em>Was Different!</em></h1>
+  <p class="goal">Practise <b>was / were</b>, <b>wasn’t / weren’t</b> and questions with <b>Was / Were</b>. Then write your own Mini Diary.<br><span style="font-size:16px;color:var(--muted)">Повтори was / were и напиши свой мини-дневник.</span></p>
+  <div class="chips"><span class="chip">was / were</span><span class="chip">wasn’t / weren’t</span><span class="chip">Was / Were …?</span><span class="chip">6 exercises</span></div>
+  <div class="field"><label for="studentName">Your name (for the results file)</label><input type="text" id="studentName" autocomplete="off" maxlength="60"></div>
+</header>
+
+<section class="part"><h2><small>Remember</small>The past of BE</h2>
+  <p class="example"><b>I / he / she / it</b> + <b>was</b> · <b>you / we / they</b> + <b>were</b><br>wasn’t = was not · weren’t = were not<br>Was she at home? — Yes, she was. / No, she wasn’t.</p></section>
+
+<section class="part" id="e1"><span class="tag">Auto check</span><h2><small>Exercise 1</small>Vocabulary: How was it?</h2>
+  <p class="instr">Choose the best word for each sentence.<i>Выбери подходящее слово.</i></p>
+  <div class="bank" id="bank1"></div><ol class="items" id="l1"></ol><div class="toolbar" id="t1"></div><p class="msg" id="m1" role="status"></p></section>
+
+<section class="part" id="e2"><span class="tag">Auto check</span><h2><small>Exercise 2</small>Was or were?</h2>
+  <p class="instr">Choose the correct form.<i>Выбери правильную форму.</i></p>
+  <ol class="items" id="l2"></ol><div class="toolbar" id="t2"></div><p class="msg" id="m2" role="status"></p></section>
+
+<section class="part" id="e3"><span class="tag">Auto check</span><h2><small>Exercise 3</small>Grammar detective 🕵️</h2>
+  <p class="instr">Some sentences have a mistake. If a sentence is correct, choose “Correct”. If not, choose “Needs fixing” and write the correct sentence.<i>Найди ошибки.</i></p>
+  <ol class="items" id="l3"></ol><div class="toolbar" id="t3"></div><p class="msg" id="m3" role="status"></p></section>
+
+<section class="part" id="e4"><span class="tag">Auto check</span><h2><small>Exercise 4</small>Make it negative or a question</h2>
+  <p class="instr">Write the new sentence.<i>Напиши отрицание или вопрос.</i></p>
+  <ol class="items" id="l4"></ol><div class="toolbar" id="t4"></div><p class="msg" id="m4" role="status"></p></section>
+
+<section class="part" id="e5"><span class="tag">Auto check</span><h2><small>Exercise 5</small>Reading: Aruzhan’s day</h2>
+  <img class="photo" src="assets/images/almaty-lights-tunnel.webp" alt="A street covered with a roof of golden festive lights in Almaty">
+  <p class="reading" id="reading"></p>
+  <p class="instr">True or false?<i>Верно или неверно?</i></p>
+  <ol class="items" id="l5"></ol><div class="toolbar" id="t5"></div><p class="msg" id="m5" role="status"></p></section>
+
+<section class="part" id="e6"><span class="tag review">Teacher review</span><h2><small>Exercise 6</small>My Yesterday: Mini Diary ✍️</h2>
+  <p class="instr">Write 8 sentences about yesterday:<br>• 3 positive sentences with was / were<br>• 3 negative sentences with wasn’t / weren’t<br>• 2 questions with Was / Were<i>Напиши 8 предложений: 3 утверждения, 3 отрицания, 2 вопроса.</i></p>
+  <p class="example">Yesterday I was at home. My friends were busy. The weather was cold. I wasn’t tired …</p>
+  <label for="diary" class="sr-only">My Mini Diary</label>
+  <textarea id="diary" placeholder="Yesterday I was …"></textarea>
+  <div class="stats"><span id="wc">0 words</span><span id="sc">0 sentences</span></div>
+  <div class="toolbar"><button class="btn" id="copyText" type="button">Copy Text</button></div>
+  <p class="instr" style="margin-top:14px"><b>Extra:</b> prepare a one-minute talk called “My Yesterday”.</p></section>
+
+<section class="part" id="results"><h2><small>Results</small>Your score</h2>
+  <p class="big" id="total">0%</p>
+  <table class="res"><thead><tr><th>Exercise</th><th>First try</th><th>Last try</th><th>Max</th></tr></thead><tbody id="resBody"></tbody></table>
+  <p class="instr" style="margin-top:10px">Exercise 6 is checked by your teacher.</p>
+  <div class="toolbar"><button class="btn primary" id="copyRes" type="button">Copy Results</button><button class="btn" id="dlRes" type="button">Download Results (.txt)</button></div>
+</section>
+<button class="btn startover" id="startOver" type="button">Start Over</button>
+</main>
+<div id="toast" hidden role="status"></div>
+<script>
+const ID = "homework-elementary-yesterday-was-different", KEY = "englishlab:" + ID, SCHEMA = 1;
+const BANK = ["interesting", "boring", "busy", "relaxing", "tiring", "amazing", "stressful", "fun"];
+const DATA = {"ex1": [["I was at school, then at football, then at my English club. It was a ___ day.", "busy"], ["The film was slow and had no action. It was ___.", "boring"], ["The lights in the city were ___! I took fifty photos.", "amazing"], ["We were on the sofa with tea and a book. It was a ___ evening.", "relaxing"], ["I wasn’t ready for the exam. It was very ___.", "stressful"], ["We were at the ice rink with our friends. It was ___!", "fun"], ["Walking up the mountain was very ___. My legs hurt.", "tiring"], ["The museum tour was really ___. I learned a lot of new things.", "interesting"]], "ex2": [["My sister ___ at home yesterday.", "was", ["was", "were", "wasn’t", "weren’t"]], ["We ___ at the café after school.", "were", ["was", "were", "wasn’t", "weren’t"]], ["The weather ___ cold. It was warm.", "wasn’t", ["was", "were", "wasn’t", "weren’t"]], ["My friends ___ happy. They loved the party.", "were", ["was", "were", "wasn’t", "weren’t"]], ["___ you tired after the match?", "Were", ["Was", "Were"]], ["The tickets ___ expensive. They were free.", "weren’t", ["was", "were", "wasn’t", "weren’t"]], ["___ your brother at school on Monday?", "Was", ["Was", "Were"]], ["I ___ late for the lesson. I was on time.", "wasn’t", ["was", "were", "wasn’t", "weren’t"]]], "ex3": [["I were at the cinema yesterday.", ["I was at the cinema yesterday"]], ["She was very tired.", null], ["They was at school.", ["They were at school"]], ["We were happy.", null], ["He weren’t at work.", ["He wasn’t at work", "He was not at work"]], ["You was late.", ["You were late"]]], "ex4": [["I was at home.", "negative", ["I wasn’t at home", "I was not at home"]], ["They were late.", "negative", ["They weren’t late", "They were not late"]], ["She was tired.", "question", ["Was she tired"]], ["You were at school.", "question", ["Were you at school"]], ["The film was boring.", "negative", ["The film wasn’t boring", "The film was not boring"]], ["Your friends were with you.", "question", ["Were your friends with you"]], ["It was cold yesterday.", "question", ["Was it cold yesterday"]], ["We were in the park.", "negative", ["We weren’t in the park", "We were not in the park"]]], "ex5": [["Aruzhan was at home in the morning.", false], ["The lessons were interesting.", false], ["Her cousins were at her home in the afternoon.", true], ["In the evening, Aruzhan was in the city centre with her friends.", true], ["The friends were cold.", false]]};
+const TEXT = "Yesterday was different for Aruzhan. In the morning, she was at school. The lessons were boring and she was tired. In the afternoon, she was at home. She wasn’t alone: her cousins were there! In the evening, Aruzhan and her friends were in the city centre. The lights were amazing and the big tree was beautiful. They weren’t cold because they had hot tea. It was a great day!";
+const EX = [
+  {id:"ex1", title:"Exercise 1 · Vocabulary", n:8}, {id:"ex2", title:"Exercise 2 · Was or were?", n:8},
+  {id:"ex3", title:"Exercise 3 · Grammar detective", n:6}, {id:"ex4", title:"Exercise 4 · Negative or question", n:8},
+  {id:"ex5", title:"Exercise 5 · Reading", n:5}
+];
+let S = {schema:SCHEMA, name:"", ans:{}, att:{}, diary:""}, storageOK = true;
+const $ = id => document.getElementById(id);
+const norm = t => String(t||"").toLowerCase().replace(/[’‘`]/g,"'").replace(/[.?!]+$/,"").replace(/\s+/g," ").trim();
+function toast(m){ const t=$("toast"); t.textContent=m; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>t.hidden=true,3000); }
+function load(){ try{ const r=localStorage.getItem(KEY); if(r){ const s=JSON.parse(r); if(s.schema===SCHEMA) S=Object.assign(S,s); else toast("Saved data is from an older version and was not loaded."); } }catch(e){ storageOK=false; toast("Browser storage is unavailable: your answers will not be saved."); } }
+function save(){ if(!storageOK) return; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ storageOK=false; toast("Could not save: storage is unavailable."); } }
+const A = ex => (S.ans[ex] = S.ans[ex] || {});
+/* ---------- build ---------- */
+BANK.forEach(w=>{ const s=document.createElement("span"); s.textContent=w; $("bank1").appendChild(s); });
+$("reading").textContent = TEXT;
+function opt(list, v){ return `<option value="">…</option>` + list.map(o=>`<option${o===v?" selected":""}>${o}</option>`).join(""); }
+function build(){
+  $("l1").innerHTML = DATA.ex1.map((q,i)=>{ const [a,b] = q[0].split("___"); return `<li data-i="${i}">${a}<select data-ex="ex1" data-i="${i}" aria-label="Sentence ${i+1}">${opt(BANK,A("ex1")[i])}</select>${b}<span class="key"></span></li>`; }).join("");
+  $("l2").innerHTML = DATA.ex2.map((q,i)=>{ const [a,b] = q[0].split("___"); return `<li data-i="${i}">${a}<select data-ex="ex2" data-i="${i}" aria-label="Sentence ${i+1}">${opt(q[2],A("ex2")[i])}</select>${b}<span class="key"></span></li>`; }).join("");
+  $("l3").innerHTML = DATA.ex3.map((q,i)=>{ const v=A("ex3")[i]||{}; return `<li data-i="${i}"><b>${q[0]}</b><br>
+    <label class="choice"><input type="radio" name="r3-${i}" value="ok" data-ex="ex3" data-i="${i}"${v.c==="ok"?" checked":""}> Correct</label>
+    <label class="choice"><input type="radio" name="r3-${i}" value="fix" data-ex="ex3" data-i="${i}"${v.c==="fix"?" checked":""}> Needs fixing</label>
+    <input class="txt wide" type="text" data-ex="ex3" data-i="${i}" data-f="t" aria-label="Correct sentence ${i+1}" placeholder="Write the correct sentence" autocomplete="off" value="${(v.t||"").replace(/"/g,"&quot;")}"><span class="key"></span></li>`; }).join("");
+  $("l4").innerHTML = DATA.ex4.map((q,i)=>`<li data-i="${i}"><b>${q[0]}</b> <em>(${q[1]})</em><input class="txt wide" type="text" data-ex="ex4" data-i="${i}" aria-label="Sentence ${i+1}: ${q[1]}" autocomplete="off" value="${(A("ex4")[i]||"").replace(/"/g,"&quot;")}"><span class="key"></span></li>`).join("");
+  $("l5").innerHTML = DATA.ex5.map((q,i)=>`<li data-i="${i}">${q[0]}<br>
+    <label class="choice"><input type="radio" name="r5-${i}" value="T" data-ex="ex5" data-i="${i}"${A("ex5")[i]==="T"?" checked":""}> True</label>
+    <label class="choice"><input type="radio" name="r5-${i}" value="F" data-ex="ex5" data-i="${i}"${A("ex5")[i]==="F"?" checked":""}> False</label><span class="key"></span></li>`).join("");
+  EX.forEach((e,k)=>{ $("t"+(k+1)).innerHTML = `<button class="btn primary" type="button" data-act="check" data-ex="${e.id}">Check Answers</button><button class="btn" type="button" data-act="show" data-ex="${e.id}" disabled>Show correct answers</button><button class="btn" type="button" data-act="reset" data-ex="${e.id}">Reset Exercise</button>`; });
+  $("diary").value = S.diary || ""; $("studentName").value = S.name || ""; stats();
+}
+/* ---------- answer capture ---------- */
+document.addEventListener("input", e=>{
+  const t=e.target, ex=t.dataset && t.dataset.ex;
+  if(t.id==="diary"){ S.diary=t.value; stats(); save(); progress(); return; }
+  if(t.id==="studentName"){ S.name=t.value; save(); return; }
+  if(!ex) return; const i=+t.dataset.i, a=A(ex);
+  if(ex==="ex3"){ const v=a[i]=a[i]||{}; if(t.dataset.f==="t") v.t=t.value; else v.c=t.value; }
+  else a[i]=t.value;
+  clearMark(ex); save();
+});
+function clearMark(ex){ const k=ex.slice(2); document.querySelectorAll(`#l${k} li`).forEach(li=>li.classList.remove("ok","bad")); }
+/* ---------- checking ---------- */
+function verdict(ex,i){
+  const a=A(ex)[i];
+  if(ex==="ex1"||ex==="ex2") return a!==undefined && a!=="" && norm(a)===norm(DATA[ex][i][1]);
+  if(ex==="ex3"){ const q=DATA.ex3[i]; if(!a||!a.c) return false; if(q[1]===null) return a.c==="ok"; return a.c==="fix" && q[1].some(x=>norm(x)===norm(a.t)); }
+  if(ex==="ex4") return !!a && DATA.ex4[i][2].some(x=>norm(x)===norm(a));
+  if(ex==="ex5") return a===(DATA.ex5[i][1]?"T":"F");
+}
+function answered(ex){ const a=S.ans[ex]||{}; return Object.keys(a).some(k=>{ const v=a[k]; return v && (typeof v==="string" ? v.trim() : (v.c||(v.t||"").trim())); }); }
+function check(ex){
+  const e=EX.find(x=>x.id===ex), k=ex.slice(2), m=$("m"+k);
+  if(!answered(ex)){ m.textContent="Answer at least one question first."; m.style.color=""; return; }
+  let c=0; document.querySelectorAll(`#l${k} li`).forEach((li,i)=>{ const ok=verdict(ex,i); if(ok) c++; li.classList.toggle("ok",ok); li.classList.toggle("bad",!ok); });
+  const at=S.att[ex]=S.att[ex]||{}; if(!at.first) at.first={c,t:e.n}; at.last={c,t:e.n};
+  m.textContent = `${c} / ${e.n} correct.` + (c<e.n ? " Try again or tap Show correct answers." : " Well done! ✅"); m.style.color = c===e.n ? "var(--ok)" : "var(--bad)";
+  document.querySelector(`[data-act="show"][data-ex="${ex}"]`).disabled=false;
+  save(); progress(); results();
+}
+function key(ex,i){ // correct answer text (shown on request, never saved)
+  if(ex==="ex1"||ex==="ex2") return DATA[ex][i][1];
+  if(ex==="ex3") return DATA.ex3[i][1]===null ? "Correct ✓" : DATA.ex3[i][1][0]+".";
+  if(ex==="ex4") return DATA.ex4[i][2][0]+(DATA.ex4[i][1]==="question"?"?":".");
+  if(ex==="ex5") return DATA.ex5[i][1]?"True":"False";
+}
+function show(ex){ const k=ex.slice(2); document.querySelectorAll(`#l${k} li`).forEach((li,i)=>{ li.querySelector(".key").textContent="✔ "+key(ex,i); }); }
+function reset(ex){ const k=ex.slice(2); delete S.ans[ex]; build(); $("m"+k).textContent=""; document.querySelector(`[data-act="show"][data-ex="${ex}"]`).disabled=true; save(); progress(); }
+document.addEventListener("click", e=>{
+  const b=e.target.closest("[data-act]"); if(!b) return;
+  ({check,show,reset})[b.dataset.act](b.dataset.ex);
+});
+/* ---------- progress, stats, results ---------- */
+function progress(){ let n=0; EX.forEach(e=>{ if(S.att[e.id]&&S.att[e.id].last) n++; }); if((S.diary||"").trim().length>20) n++; $("progressText").textContent=`${n} / 6`; $("barfill").style.width=(n/6*100)+"%"; $("barwrap").setAttribute("aria-valuenow",n); }
+function stats(){ const t=$("diary").value.trim(); $("wc").textContent=(t?t.split(/\s+/).length:0)+" words"; $("sc").textContent=(t?t.split(/[.!?]+/).filter(s=>s.trim()).length:0)+" sentences"; }
+function totals(){ let c=0,t=0; EX.forEach(e=>{ t+=e.n; if(S.att[e.id]&&S.att[e.id].last) c+=S.att[e.id].last.c; }); return {c,t,p:t?Math.round(c/t*100):0}; }
+function results(){
+  const T=totals(); $("total").textContent=`${T.p}%  (${T.c} / ${T.t})`;
+  $("resBody").innerHTML = EX.map(e=>{ const a=S.att[e.id]; return `<tr><td>${e.title}</td><td>${a?a.first.c:"–"}</td><td>${a?a.last.c:"–"}</td><td>${e.n}</td></tr>`; }).join("") + `<tr><td>Exercise 6 · Mini Diary</td><td colspan="3">Teacher review</td></tr>`;
+}
+function report(){
+  const T=totals(); let o=`Yesterday Was Different! — Homework results\nStudent: ${S.name||"(no name)"}\nTotal: ${T.c} / ${T.t} = ${T.p}%\n\n`;
+  EX.forEach(e=>{ const a=S.att[e.id]; o+=`${e.title}: first try ${a?a.first.c:"–"}, last try ${a?a.last.c:"–"}, max ${e.n}\n`; });
+  o+=`\nExercise 6 · Mini Diary (Teacher review)\n${(S.diary||"").trim()||"(empty)"}\n`; return o;
+}
+async function copy(text, okMsg){ try{ await navigator.clipboard.writeText(text); toast(okMsg); }catch(e){ const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); toast(okMsg);}catch(_){ toast("Copy is not available: select the text and copy it."); } ta.remove(); } }
+$("copyText").onclick=()=>copy($("diary").value,"Text copied.");
+$("copyRes").onclick=()=>copy(report(),"Results copied.");
+$("dlRes").onclick=()=>{ try{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["\ufeff"+report()],{type:"text/plain;charset=utf-8"})); a.download="yesterday-was-different-homework-results.txt"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }catch(e){ toast("Download is not available here. Use Copy Results."); } };
+$("startOver").onclick=()=>{ if(!confirm("Start over? This clears all your answers and your diary.")) return; try{ localStorage.removeItem(KEY);}catch(e){} S={schema:SCHEMA,name:"",ans:{},att:{},diary:""}; build(); document.querySelectorAll(".msg").forEach(m=>m.textContent=""); progress(); results(); scrollTo(0,0); toast("Homework reset."); };
+load(); build(); progress(); results();
+</script>
+</body>
+</html>

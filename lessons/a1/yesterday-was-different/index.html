@@ -891,11 +891,17 @@ Object.entries(LISTS).forEach(([id,items])=>{
   });
   ol.onclick = e=>{ const b = e.target.closest(".gap"); if(b) setGap(id, b, b.getAttribute("aria-expanded") !== "true"); };
 });
+const TYPE_LISTS = {p1:true}; /* slide 8: answers are typed out letter by letter */
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function setGap(id, b, open){
   const i = [...document.getElementById(id).querySelectorAll(".gap")].indexOf(b);
-  const wide = LISTS[id][i][1].length > 9;
+  const ans = LISTS[id][i][1], wide = ans.length > 9, out = b.firstElementChild;
+  clearInterval(b._ty);
   b.setAttribute("aria-expanded", String(open));
-  b.firstElementChild.textContent = open ? LISTS[id][i][1] : (wide ? "…………………" : "______");
+  if(!open){ out.textContent = wide ? "…………………" : "______"; return; }
+  if(!TYPE_LISTS[id] || reduceMotion){ out.textContent = ans; return; }
+  let n = 0; out.textContent = "";
+  b._ty = setInterval(()=>{ n++; out.textContent = ans.slice(0,n); if(n >= ans.length) clearInterval(b._ty); }, 110);
 }
 function setAll(id, open){ document.getElementById(id).querySelectorAll(".gap").forEach(g=>setGap(id,g,open)); }
 function resetList(id){ setAll(id,false); }

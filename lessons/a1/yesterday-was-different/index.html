@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yesterday Was Different! · English Lab</title>
+<!--
+  Material metadata
+  ID: lesson-elementary-yesterday-was-different
+  Version: 1.0
+  Title: Yesterday Was Different!
+  CEFR: A1 (elementary, teens)
+  Duration: 60 min (metadata only, never shown on screen)
+  Type: Grammar in Context + Speaking
+  Grammar: Past Simple of BE (was / were, wasn't / weren't, Was / Were questions)
+  Images: teacher-supplied photos of Almaty at New Year (assets/images), character poster tiles (assets/images/characters)
+-->
+<meta name="material-id" content="lesson-elementary-yesterday-was-different">
+<meta name="material-version" content="1.0">
+<meta name="material-cefr" content="A1">
+<meta name="material-duration" content="60">
+<meta name="material-type" content="Grammar in Context + Speaking">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ========== Design tokens (winter night + festive gold) ========== */
+:root{
+  --ink:#16213a; --ink-soft:#44506b; --muted:#8890a3; --line:#dfe3ee;
+  --paper:#f4f6fb; --card:#ffffff; --accent:#e4572e; --night:#16213a; --gold:#f2a541; --teal:#1f8a8a;
+  --ok:#1b7f43; --bad:#b3261e; --ok-bg:#e3f4ea; --bad-bg:#fbe9e7;
+  --r-subject:#2a5bd7; --r-aux:#e4572e; --r-neg:#1f8a8a; --r-main:#16213a;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  /* 12 text roles */
+  --fs-display:clamp(40px,5.4vw,88px);
+  --fs-h1:clamp(30px,3vw,56px);
+  --fs-lead:clamp(19px,1.6vw,30px);
+  --fs-body:clamp(18px,1.5vw,30px);
+  --fs-sentence:clamp(18px,1.5vw,30px);
+  --fs-option:clamp(17px,1.35vw,27px);
+  --fs-example:clamp(16px,1.2vw,23px);
+  --fs-prompt:clamp(15px,1.05vw,20px);
+  --fs-label:clamp(13px,0.85vw,16px);
+  --fs-btn:clamp(15px,0.95vw,18px);
+  --fs-menu:clamp(15px,0.95vw,18px);
+  --fs-counter:clamp(14px,0.9vw,17px);
+  --header-h:58px; --footer-h:66px; --notes-w:min(380px,34vw);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+[hidden]{display:none!important}
+
+/* ========== Header (title + menu on the right only) ========== */
+header.top{height:var(--header-h);flex:none;display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:0 20px;border-bottom:1px solid var(--line);position:relative;z-index:30;background:var(--paper)}
+.top .lesson-name{font-family:var(--serif);font-size:var(--fs-menu);color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.icon-btn svg{width:22px;height:22px}
+#slideMenu{position:absolute;right:16px;top:calc(var(--header-h) - 4px);width:min(380px,calc(100vw - 32px));max-height:calc(100vh - var(--header-h) - var(--footer-h) - 10px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(22,33,58,.16);padding:6px;margin:0;list-style:none}
+#slideMenu button{width:100%;text-align:left;display:flex;gap:12px;padding:10px 12px;border:0;background:none;border-radius:8px;font-size:var(--fs-menu)}
+#slideMenu button:hover{background:var(--paper)}
+#slideMenu button[aria-current="true"]{background:var(--ink);color:#fff}
+#slideMenu .n{min-width:1.6em;color:var(--muted)}
+#slideMenu button[aria-current="true"] .n{color:#c9d0e2}
+
+/* ========== Workspace: stage + notes sidebar (non-modal) ========== */
+.workspace{flex:1;display:flex;min-height:0}
+main.stage{flex:1;min-width:0;overflow:auto;position:relative}
+aside.notes{width:var(--notes-w);flex:none;border-left:1px solid var(--line);background:#e8ecf6;display:flex;flex-direction:column;padding:16px;gap:10px;overflow:auto}
+.notes-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.notes-head h2{font-family:var(--serif);font-size:clamp(18px,1.3vw,24px);margin:0}
+.notes-head .meta{font-size:var(--fs-label);color:var(--ink-soft)}
+.notes label{font-size:var(--fs-label);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft)}
+.notes textarea{flex:1;min-height:220px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:var(--fs-example);background:var(--card);color:var(--ink);line-height:1.4}
+.notes .status{font-size:var(--fs-label);color:var(--muted);min-height:1.2em}
+
+/* ========== Slides ========== */
+.slide{display:none;min-height:100%;padding:clamp(18px,2.6vw,48px) clamp(18px,4vw,80px) 30px;animation:fade .35s ease}
+.slide.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.kicker{font-size:var(--fs-label);text-transform:uppercase;letter-spacing:.14em;color:var(--accent);font-weight:700;margin:0 0 8px}
+h1.title{font-family:var(--serif);font-weight:700;font-size:var(--fs-h1);line-height:1.1;margin:0 0 10px}
+.lead{font-size:var(--fs-lead);color:var(--ink-soft);margin:0 0 clamp(12px,1.6vw,26px);line-height:1.35;max-width:62ch}
+.body{font-size:var(--fs-body);line-height:1.4}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,44px);align-items:start}
+.grid2.wide-left{grid-template-columns:1.15fr 1fr}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,1.6vw,28px)}
+.panel h3{font-family:var(--serif);font-size:clamp(20px,1.7vw,32px);margin:0 0 10px}
+.panel.dark{background:var(--night);color:#fff;border-color:var(--night)}
+.panel.dark .tp-body{color:#aeb7cf}
+.tag{display:inline-block;font-size:var(--fs-label);font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--ink);color:#fff}
+.tag.gold{background:var(--gold);color:var(--ink)} .tag.teal{background:var(--teal)}
+.btn{font-size:var(--fs-btn);padding:11px 18px;min-height:44px;border-radius:10px;border:1px solid var(--ink);background:var(--card)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:600}
+.btn:disabled{opacity:.4;cursor:default}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.list{margin:0;padding-left:1.2em;display:grid;gap:8px;font-size:var(--fs-example);line-height:1.3}
+.qlist{margin:0;padding-left:1.4em;display:grid;gap:10px}
+.qlist li{font-size:var(--fs-sentence);line-height:1.3}
+
+/* Photos */
+.photo{position:relative;margin:0}
+.photo img{width:100%;height:100%;display:block;object-fit:cover;border-radius:16px;background:#cfd6e6}
+.photo figcaption{font-size:var(--fs-label);color:var(--muted);margin-top:6px}
+.zoomable{cursor:zoom-in;border:0;padding:0;background:none;width:100%;display:block;border-radius:16px}
+.photo.tall img{aspect-ratio:3/2}
+.photo.wide img{aspect-ratio:16/10}
+.cap-q{font-size:var(--fs-example);margin:8px 0 0;line-height:1.3}
+#zoomLayer{position:fixed;inset:0;background:rgba(10,14,26,.86);display:grid;place-items:center;z-index:100;padding:3vw;cursor:zoom-out}
+#zoomLayer img{max-width:92vw;max-height:88vh;border-radius:14px}
+
+/* Title slide */
+.cover{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(20px,3vw,60px);align-items:center;min-height:calc(100vh - var(--header-h) - var(--footer-h) - 90px)}
+.cover h1{font-family:var(--serif);font-size:var(--fs-display);line-height:1;margin:0 0 18px;font-weight:700}
+.cover h1 em{font-style:normal;color:var(--accent)}
+.cover .goal{font-size:var(--fs-lead);line-height:1.4;color:var(--ink-soft);max-width:34ch}
+.cover .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{font-size:var(--fs-label);padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.chip.big{font-size:var(--fs-option);padding:8px 16px;font-weight:600}
+
+/* Teacher's Prompts: pale arrow, compact text, line-height 1.2 */
+.tp{margin-top:8px}
+.tp-toggle{border:0;background:none;padding:4px 6px;color:#b4b9c6;line-height:1;border-radius:6px}
+.tp-toggle svg{width:18px;height:18px;transition:transform .2s;display:block}
+.tp-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.tp-body{font-size:var(--fs-prompt);color:#7b8294;line-height:1.2;margin:0;padding:0 0 0 6px;white-space:pre-line}
+
+/* Starters / word chips */
+.starter{font-family:var(--serif);font-size:clamp(26px,2.8vw,52px);line-height:1.15;margin:6px 0 14px;font-weight:600}
+.starter b{color:var(--accent);border-bottom:3px dashed var(--accent);padding:0 .3em}
+.words{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Flashcards */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.2vw,20px)}
+.fc{min-width:0;perspective:1000px;border:0;background:none;padding:0;aspect-ratio:4/2.7;min-height:110px}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc[aria-pressed="true"] .in{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center}
+.fc .face .emo{font-size:clamp(44px,4.6vw,86px);line-height:1}
+.fc .face .hint{font-size:var(--fs-label);color:var(--muted);margin-top:6px}
+.fc .back{transform:rotateY(180deg);background:var(--night);color:#fff;border-color:var(--night);gap:6px}
+.fc .back b{font-family:var(--serif);font-size:clamp(20px,1.8vw,34px);font-weight:700}
+.fc .back span{font-size:var(--fs-example);color:#d3dbef;line-height:1.25}
+
+.pics4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,24px)}
+.pics4 .photo.wide img{aspect-ratio:4/3}
+/* Setting cards (lead-in) */
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.setting{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;align-items:center;gap:14px;font-size:var(--fs-option);line-height:1.2}
+.setting .emo{font-size:clamp(34px,3vw,56px);line-height:1}
+
+/* Visual grammar (roles) */
+[data-grammar-role="subject"]{color:var(--r-subject);font-weight:700}
+[data-grammar-role="aux"]{color:var(--r-aux);font-weight:700}
+[data-grammar-role="negation"]{color:var(--r-neg);font-weight:700}
+[data-grammar-role="main"]{color:var(--r-main)}
+table.rule{border-collapse:collapse;width:100%;font-size:var(--fs-sentence)}
+table.rule th{font-size:var(--fs-label);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;padding:6px 12px}
+table.rule td{padding:12px;border-top:1px solid var(--line)}
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:var(--fs-sentence);margin:0 0 12px}
+.formula .blk{padding:6px 14px;border-radius:10px;border:2px solid currentColor;background:var(--card);font-weight:700;line-height:1.2}
+.formula .plus{color:var(--muted)}
+.ex-lines{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:var(--fs-example);line-height:1.3}
+.sent{font-size:var(--fs-sentence);line-height:1.5;margin:0}
+.sent strong{color:var(--accent)}
+.sent-list{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.sent-list li{font-size:var(--fs-sentence);line-height:1.3;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px}
+.sent-list strong{color:var(--accent)}
+
+/* Controlled practice: numbered lines (all visible) */
+ol.cp{margin:0;padding-left:2.1em;display:grid;gap:clamp(6px,0.9vh,14px)}
+ol.cp li{font-size:var(--fs-sentence);line-height:1.35}
+ol.cp li::marker{color:var(--muted);font-weight:600}
+.gap{display:inline-block;min-width:7em;border:0;border-bottom:2px dashed var(--muted);background:none;padding:0 6px;font-size:inherit;color:var(--muted);text-align:center}
+.gap.wide{min-width:12em;text-align:left}
+.gap[aria-expanded="true"]{border-bottom-color:var(--ok);color:var(--ok);font-weight:700}
+.tagrow{font-size:var(--fs-label);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin:0 .4em}
+ol.cp.q li .a{display:block;color:var(--ink-soft);font-style:italic}
+
+/* Guess Who */
+.gw-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.secret{display:flex;align-items:center;gap:10px;font-size:var(--fs-example)}
+.secret .card{width:clamp(54px,5vw,84px);aspect-ratio:200/250;border-radius:10px;border:2px solid var(--ink);overflow:hidden;background:var(--night);display:grid;place-items:center;color:#fff;font-size:28px}
+.secret .card img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.gw{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;max-width:calc(1.6 * (100vh - 400px) + 60px);margin:0 auto 0 0}
+.gw button.t{position:relative;padding:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:200/250;background:var(--card)}
+.gw button.t img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}
+.gw button.t.out img{filter:grayscale(1) opacity(.22)}
+.gw button.t.out::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(28px,3.2vw,60px);color:var(--bad);font-weight:700}
+.qbank{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.qbank h4{margin:0 0 6px;font-size:var(--fs-label);letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.qbank p{margin:0;font-size:var(--fs-example);line-height:1.4}
+
+/* Detective cards */
+.detective{display:grid;grid-template-columns:minmax(120px,.5fr) 1.5fr 1.2fr;gap:clamp(14px,2vw,32px);align-items:start}
+.mystery svg{width:100%;height:auto;display:block;border-radius:16px;background:#e7ebf5}
+table.card-t{width:100%;border-collapse:collapse;font-size:var(--fs-example)}
+table.card-t th{font-size:var(--fs-label);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;padding:4px 8px}
+table.card-t td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:middle}
+table.card-t input{width:100%;min-height:40px;border:1px solid var(--line);border-bottom:2px solid var(--muted);border-radius:8px;padding:6px 10px;background:#fbfcff;font-size:var(--fs-example)}
+.secret-card{background:#fff6e5;border:2px dashed var(--gold);border-radius:14px;padding:14px;font-size:var(--fs-example);line-height:1.4}
+.secret-card h4{margin:0 0 6px;font-family:var(--serif);font-size:clamp(18px,1.5vw,28px)}
+.secret-card ul{margin:0;padding-left:1.2em}
+.story{font-family:var(--serif);font-size:clamp(22px,2.1vw,40px);line-height:1.4;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:14px;padding:18px 22px}
+.story .gapword{color:var(--r-aux);font-weight:700}
+
+/* Timer & frames */
+.timer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.timer .clock{font-family:var(--serif);font-size:clamp(30px,2.8vw,52px);font-variant-numeric:tabular-nums;min-width:3.2em}
+.frames{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.frames li{font-size:var(--fs-sentence);line-height:1.3;padding:10px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.frames li b{color:var(--accent)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.three .panel{font-size:var(--fs-example);line-height:1.4}
+.three .panel h3{font-size:clamp(18px,1.5vw,28px)}
+
+/* ========== Footer navigation ========== */
+footer.bottom{height:var(--footer-h);flex:none;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--paper);position:relative;z-index:20}
+.progress{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden;min-width:40px}
+.progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.counter{font-size:var(--fs-counter);color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bottom .btn{padding:9px 14px}
+.bottom .start-over{margin-left:auto;border-color:var(--line);color:var(--ink-soft)}
+#toast{position:fixed;left:50%;bottom:calc(var(--footer-h) + 12px);transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:var(--fs-label);z-index:90}
+
+/* ========== Responsive ========== */
+@media (max-width:1100px){
+  .cards,.pics4{grid-template-columns:repeat(2,1fr)}
+  .detective{grid-template-columns:1fr 1fr}
+  .detective .mystery{grid-column:1/-1;max-width:200px}
+  .gw{max-width:none}
+}
+@media (max-width:820px){
+  .grid2,.grid2.wide-left,.cover,.three,.qbank,.detective,.settings{grid-template-columns:1fr}
+  .gw{grid-template-columns:repeat(4,1fr)}
+  .workspace{flex-direction:column}
+  aside.notes{width:auto;border-left:0;border-top:1px solid var(--line);max-height:42vh}
+  .bottom .lbl{display:none}
+  .top .lesson-name{max-width:60vw}
+}
+@media (max-width:480px){
+  footer.bottom{gap:6px;padding:0 8px}
+  .bottom .btn{padding:8px 10px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<!-- ========== Header ========== -->
+<header class="top">
+  <span class="lesson-name">English Lab · Yesterday Was Different!</span>
+  <button class="icon-btn" id="menuBtn" aria-label="Slide menu" aria-expanded="false" aria-controls="slideMenu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <ul id="slideMenu" hidden></ul>
+</header>
+
+<div class="workspace">
+<main class="stage" id="stage">
+
+<!-- ===== 1. Title ===== -->
+<section class="slide" data-id="s01-title" data-title="Yesterday Was Different!">
+  <div class="cover">
+    <div>
+      <p class="kicker">Grammar in Context · Speaking</p>
+      <h1>Yesterday<br>Was <em>Different!</em></h1>
+      <p class="goal">Today you will talk about yesterday: where people were and how they felt.</p>
+      <div class="chips"><span class="chip">was / were</span><span class="chip">Detective game</span><span class="chip">Almaty at New Year</span></div>
+    </div>
+    <figure class="photo wide">
+      <button class="zoomable" data-zoom="assets/images/almaty-lights-tunnel.webp" aria-label="Zoom photo: a tunnel of festive lights in Almaty"><img src="assets/images/almaty-lights-tunnel.webp" alt="A tunnel of golden festive lights above a winter street in Almaty, with two people walking"></button>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== 2. Warm-up: Yesterday in 3 words ===== -->
+<section class="slide" data-id="s02-warmup" data-title="Yesterday in 3 words">
+  <p class="kicker">Warm-up</p>
+  <h1 class="title">Yesterday in 3 words</h1>
+  <p class="lead">Describe your yesterday with three words.</p>
+  <div class="grid2 wide-left">
+    <div>
+      <p class="starter">Yesterday was <b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b> .</p>
+      <div class="words" aria-label="Useful words">
+        <span class="chip big">interesting</span><span class="chip big">boring</span><span class="chip big">busy</span><span class="chip big">relaxing</span>
+        <span class="chip big">tiring</span><span class="chip big">amazing</span><span class="chip big">stressful</span><span class="chip big">fun</span>
+      </div>
+      <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>How was your day yesterday?
+Was it interesting or boring?
+Were you busy?
+Were you happy?
+Sentence starter if needed: “Yesterday was …”
+Do not explain the grammar yet. Just listen to how the student uses was / were.</p></div>
+    </div>
+    <figure class="photo wide">
+      <button class="zoomable" data-zoom="assets/images/almaty-panfilov-street.webp" aria-label="Zoom photo: Panfilov Street at night"><img src="assets/images/almaty-panfilov-street.webp" alt="Panfilov Street in Almaty at night with a glowing gift-bow light and a decorated tree"></button>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== 3. Vocabulary: how was your day? (V01) ===== -->
+<section class="slide" data-id="s03-vocab" data-title="How was your day?" data-ex="fc">
+  <p class="kicker">Vocabulary</p>
+  <h1 class="title">How was your day?</h1>
+  <p class="lead">Look at the face. Guess the word, then tap the card to check.</p>
+  <div class="cards" id="cards"></div>
+  <div class="toolbar"><button class="btn" data-act="fc-all">Reveal All</button><button class="btn" data-act="fc-hide">Hide Answers</button></div>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>After each card: “Was your day yesterday …?”
+Pronunciation: interesting /ˈɪntrəstɪŋ/ (3 syllables), stressful, relaxing.
+tiring = makes you tired; boring = not interesting.
+Ask: “Was your last holiday amazing or boring?”</p></div>
+</section>
+
+<!-- ===== 4. Lead-in: Where were you? ===== -->
+<section class="slide" data-id="s04-leadin" data-title="Where were you?">
+  <p class="kicker">Lead-in</p>
+  <h1 class="title">Where were you yesterday?</h1>
+  <div class="grid2">
+    <div>
+      <div class="settings" aria-label="Four places">
+        <div class="setting"><span class="emo" aria-hidden="true">🛏️</span><span>in my bedroom<br>at home</span></div>
+        <div class="setting"><span class="emo" aria-hidden="true">🏢</span><span>in the office</span></div>
+        <div class="setting"><span class="emo" aria-hidden="true">☕</span><span>at a café<br>with friends</span></div>
+        <div class="setting"><span class="emo" aria-hidden="true">🌳</span><span>in a sunny park</span></div>
+      </div>
+      <ul class="qlist" style="margin-top:16px">
+        <li>Where were you yesterday morning?</li>
+        <li>Were you at home?</li>
+        <li>Were you with your friends?</li>
+      </ul>
+    </div>
+    <div>
+      <figure class="photo tall">
+        <button class="zoomable" data-zoom="assets/images/almaty-medeu-rink.webp" aria-label="Zoom photo: Medeu ice rink"><img src="assets/images/almaty-medeu-rink.webp" alt="Skaters on the Medeu ice rink with snowy mountains behind it"></button>
+      </figure>
+      <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>Words: ice rink, mountains, skate, cold, sunny.
+Was it cold there? Were you at the rink last winter?
+Mini challenge: “Yesterday I was somewhere with my friends. I wasn’t at home. Where was I?”
+Let the student ask: “Were you at a café?” “Were you in the park?” Give short natural answers: “Yes, I was.” / “No, I wasn’t.”</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. Grammar discovery ===== -->
+<section class="slide" data-id="s05-discover" data-title="Was or were? Notice" >
+  <p class="kicker">Grammar discovery</p>
+  <h1 class="title">Was or were? Look and notice</h1>
+  <p class="lead">Last night in Almaty. Read the sentences. What goes with <strong>was</strong>? What goes with <strong>were</strong>?</p>
+  <div class="grid2 wide-left">
+    <ul class="sent-list">
+      <li>The square <strong>was</strong> beautiful.</li>
+      <li>The lights <strong>were</strong> amazing.</li>
+      <li>I <strong>was</strong> with my friends.</li>
+      <li>We <strong>were</strong> not at home. We <strong>weren’t</strong> tired!</li>
+      <li><strong>Was</strong> it cold? <strong>Were</strong> you happy?</li>
+    </ul>
+    <div>
+      <figure class="photo wide">
+        <button class="zoomable" data-zoom="assets/images/almaty-square-tree-night.webp" aria-label="Zoom photo: the main square at night"><img src="assets/images/almaty-square-tree-night.webp" alt="A big lit-up tree and a grand building with blue light beams in the main square of Almaty at night"></button>
+      </figure>
+      <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>Elicit from the student’s own answers first, then confirm with these sentences.
+Which subjects go with was? (the square, I) Which with were? (the lights, we, you)
+Is it today or yesterday? (yesterday)
+Have the student say one new sentence about this photo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. Grammar rule ===== -->
+<section class="slide" data-id="s06-rule" data-title="Was / were: the rule">
+  <p class="kicker">Grammar</p>
+  <h1 class="title">The past of BE: was / were</h1>
+  <div class="grid2">
+    <div class="panel">
+      <table class="rule">
+        <thead><tr><th>Subject</th><th>Past form of BE</th></tr></thead>
+        <tbody>
+          <tr><td><span data-grammar-role="subject">I · he · she · it</span></td><td><span data-grammar-role="aux">was</span></td></tr>
+          <tr><td><span data-grammar-role="subject">you · we · they</span></td><td><span data-grammar-role="aux">were</span></td></tr>
+        </tbody>
+      </table>
+      <p class="sent" style="margin-top:12px"><span data-grammar-role="negation">wasn’t</span> = was not &nbsp;·&nbsp; <span data-grammar-role="negation">weren’t</span> = were not</p>
+    </div>
+    <div class="panel">
+      <p class="formula"><span class="blk" data-grammar-role="subject">She</span><span class="plus">+</span><span class="blk" data-grammar-role="aux">was</span><span class="plus">+</span><span class="blk" data-grammar-role="main">at home.</span></p>
+      <p class="formula"><span class="blk" data-grammar-role="subject">She</span><span class="plus">+</span><span class="blk" data-grammar-role="negation">wasn’t</span><span class="plus">+</span><span class="blk" data-grammar-role="main">at home.</span></p>
+      <p class="formula"><span class="blk" data-grammar-role="aux">Was</span><span class="plus">+</span><span class="blk" data-grammar-role="subject">she</span><span class="plus">+</span><span class="blk" data-grammar-role="main">at home?</span></p>
+      <p class="formula"><span class="blk" data-grammar-role="aux">Were</span><span class="plus">+</span><span class="blk" data-grammar-role="subject">they</span><span class="plus">+</span><span class="blk" data-grammar-role="main">happy?</span></p>
+      <ul class="ex-lines" style="margin-top:8px">
+        <li>— Was she at home? &nbsp; — Yes, she <strong>was</strong>. / No, she <strong>wasn’t</strong>.</li>
+        <li>— Were they happy? &nbsp; — Yes, they <strong>were</strong>. / No, they <strong>weren’t</strong>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>CCQs:
+Are we talking about today or yesterday? (yesterday)
+Is “was” the past form of am / is? (yes)
+Do we say “I was” or “I were”? (I was)
+Do we say “they was” or “they were”? (they were)
+Short answers: Yes, I was. / No, I wasn’t. Do not use “Yes, I was happy” as a short answer.</p></div>
+</section>
+
+<!-- ===== 7. Spot & Correct (3-4 sentences) ===== -->
+<section class="slide" data-id="s07-spot" data-title="Spot and correct" data-ex="spot">
+  <p class="kicker">Controlled practice</p>
+  <h1 class="title">Spot and correct the mistake</h1>
+  <p class="lead">Find the mistake. Say the correct sentence. Tap to check.</p>
+  <ol class="cp" id="spot"></ol>
+  <div class="toolbar"><button class="btn" data-act="spot-all">Reveal All</button><button class="btn" data-act="spot-hide">Hide Answers</button><button class="btn" data-act="spot-reset">Reset Exercise</button></div>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>Ask for a short explanation: “Why were? Because they is plural.”
+Typical mistakes: I were · they was · he weren’t · you was.</p></div>
+</section>
+
+<!-- ===== 8. Practice 1: was or were ===== -->
+<section class="slide" data-id="s08-practice1" data-title="Was or were?" data-ex="p1">
+  <p class="kicker">Practice 1</p>
+  <h1 class="title">Was or were?</h1>
+  <p class="lead">Say the missing word. Tap a gap to check.</p>
+  <ol class="cp" id="p1"></ol>
+  <div class="toolbar"><button class="btn" data-act="p1-all">Reveal All</button><button class="btn" data-act="p1-hide">Hide Answers</button><button class="btn" data-act="p1-reset">Reset Exercise</button></div>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>After each sentence: “Is that true for you?”
+Lines 3 and 4 have plural subjects: friends, lights.</p></div>
+</section>
+
+<!-- ===== 9. Practice 2: negatives and questions ===== -->
+<section class="slide" data-id="s09-practice2" data-title="Negatives and questions" data-ex="p2">
+  <p class="kicker">Practice 2</p>
+  <h1 class="title">Say it: no or ?</h1>
+  <p class="lead">Make a negative sentence or a question. Tap to check.</p>
+  <ol class="cp" id="p2"></ol>
+  <div class="toolbar"><button class="btn" data-act="p2-all">Reveal All</button><button class="btn" data-act="p2-hide">Hide Answers</button><button class="btn" data-act="p2-reset">Reset Exercise</button></div>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>Question: swap the subject and was / were.
+Negative: add n’t (wasn’t, weren’t).
+Ask the student to answer each question about themselves: “Were you late yesterday?”</p></div>
+</section>
+
+<!-- ===== 10. What's the question? ===== -->
+<section class="slide" data-id="s10-question" data-title="What’s the question?" data-ex="wq">
+  <p class="kicker">Speaking</p>
+  <h1 class="title">What’s the question?</h1>
+  <p class="lead">Read the answer. Make the question. Tap to check.</p>
+  <ol class="cp q" id="wq"></ol>
+  <div class="toolbar"><button class="btn" data-act="wq-all">Reveal All</button><button class="btn" data-act="wq-hide">Hide Answers</button><button class="btn" data-act="wq-reset">Reset Exercise</button></div>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>Question words: Where, Who, What … like, How.
+Prompt for line 3: “What was the weather ___?” Line 7: “Where ___ you in the evening?”
+Then ask the same questions about the student’s real day.</p></div>
+</section>
+
+<!-- ===== 11. Picture talk ===== -->
+<section class="slide" data-id="s11-pictures" data-title="Yesterday in Almaty">
+  <p class="kicker">Picture talk</p>
+  <h1 class="title">Yesterday in Almaty</h1>
+  <p class="lead">Describe each photo with was / were.</p>
+  <div class="pics4">
+    <figure class="photo wide" style="margin:0">
+      <button class="zoomable" data-zoom="assets/images/almaty-skating-square.webp" aria-label="Zoom photo: skating by the big tree"><img src="assets/images/almaty-skating-square.webp" alt="People skating on an open-air rink in front of a big decorated tree and an arch"></button>
+      <p class="cap-q">Where were the people? Were they happy?</p>
+    </figure>
+    <figure class="photo wide" style="margin:0">
+      <button class="zoomable" data-zoom="assets/images/almaty-golden-tree.webp" aria-label="Zoom photo: golden tree at night"><img src="assets/images/almaty-golden-tree.webp" alt="A tall golden Christmas tree lit up at night in a city square"></button>
+      <p class="cap-q">Was it day or night? What was bright?</p>
+    </figure>
+    <figure class="photo wide" style="margin:0">
+      <button class="zoomable" data-zoom="assets/images/almaty-snowy-park.webp" aria-label="Zoom photo: snowy park"><img src="assets/images/almaty-snowy-park.webp" alt="Snow-covered fir trees in a park with a glowing yellow building and a small lit tree"></button>
+      <p class="cap-q">Was it cold? Was there snow?</p>
+    </figure>
+    <figure class="photo wide" style="margin:0">
+      <button class="zoomable" data-zoom="assets/images/almaty-lights-tunnel.webp" aria-label="Zoom photo: tunnel of lights"><img src="assets/images/almaty-lights-tunnel.webp" alt="A street covered with a roof of golden lights and stars"></button>
+      <p class="cap-q">Were the lights beautiful? Were you there?</p>
+    </figure>
+  </div>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>Useful words: ice rink, tree, lights, snow, cold, bright, beautiful, crowded, quiet.
+Model: “The lights were amazing. The street was busy. People were happy.”
+Ask: “Where were you last New Year’s Eve?” “Who was with you?”</p></div>
+</section>
+
+<!-- ===== 12. Game: Guess Who (E-game) ===== -->
+<section class="slide" data-id="s12-guesswho" data-title="Game: Guess Who?" data-ex="gw">
+  <p class="kicker">Game</p>
+  <h1 class="title">Guess Who? Was he / was she …?</h1>
+  <div class="gw-bar">
+    <button class="btn gold" data-act="gw-secret">Secret Character</button>
+    <span class="secret"><button class="card" id="gwCard" aria-label="Secret character, hidden. Tap to peek" disabled><span>?</span></button><button class="btn" id="gwPeek" data-act="gw-peek" disabled>Peek</button></span>
+    <button class="btn" data-act="gw-reset">Reset Board</button>
+  </div>
+  <div class="gw" id="gw" role="group" aria-label="Character board. Tap a face to cross it out."></div>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>How to play: press Secret Character. The teacher secretly picks one character (Peek shows who it is; hide it before the student looks).
+The student asks Was / Were questions. The teacher answers only “Yes, he was.” / “No, he wasn’t.” / “Yes, she was.” / “No, she wasn’t.”
+After each answer the student crosses out characters that do not fit. Then guess: “Was it Oliver?”
+Questions — Appearance: Was he tall? Was she young? Was he handsome? Was she beautiful? Was he bald? · Jobs: Was he a doctor? Was she a teacher? Was he a businessman? Was she an actress?
+Hair / glasses: Was her hair long? Were his glasses red? Was he old?
+Swap roles for a second round.</p></div>
+</section>
+
+<!-- ===== 13. Detective game: Round 1 ===== -->
+<section class="slide" data-id="s13-detective1" data-title="Detective: find the Mystery Person" data-ex="d1">
+  <p class="kicker">Information gap · Round 1</p>
+  <h1 class="title">The Mystery of Yesterday 🕵️</h1>
+  <p class="lead">Your teacher knows about a mystery person’s day. You don’t. Ask questions and complete your notes.</p>
+  <div class="detective">
+    <div class="mystery"><svg viewBox="0 0 240 300" role="img" aria-label="Silhouette of a person in a hood with a question mark instead of a face"><rect width="240" height="300" fill="#e7ebf5"/><path d="M120 28c-34 0-58 24-58 56 0 14 4 26 11 36-34 14-58 40-58 80v100h210V200c0-40-24-66-58-80 7-10 11-22 11-36 0-32-24-56-58-56z" transform="translate(5 0)" fill="#16213a"/><ellipse cx="125" cy="92" rx="38" ry="44" fill="#050a18"/><text x="125" y="112" font-size="62" font-weight="700" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif">?</text></svg></div>
+    <div class="panel">
+      <h3>Student’s card</h3>
+      <p class="sent" style="font-size:var(--fs-example);margin-bottom:8px">Find out where he was and how he felt.</p>
+      <table class="card-t" id="ig1"><thead><tr><th>Question</th><th>Your notes</th></tr></thead><tbody></tbody></table>
+      <p class="sent" style="font-size:var(--fs-example);margin-top:10px;color:var(--ink-soft)">Was he at home in the morning? · Was he at the supermarket? · Was he at a café? · Were his friends with him? · Was he happy? · Was he tired?</p>
+      <div class="toolbar"><button class="btn" data-act="d1-reset">Reset Exercise</button></div>
+    </div>
+    <div>
+      <button class="btn gold" id="secretBtn" aria-expanded="false" aria-controls="secretCard" data-act="secret1">Teacher’s secret card</button>
+      <div class="secret-card" id="secretCard" hidden style="margin-top:10px">
+        <h4>The Mystery Person (secret)</h4>
+        <ul>
+          <li>Morning: at the supermarket</li>
+          <li>Afternoon: at a café</li>
+          <li>Evening: at home</li>
+          <li>Friends: yes, in the afternoon</li>
+          <li>Happy: yes</li>
+          <li>Tired: yes</li>
+        </ul>
+        <p style="margin:8px 0 0">Answer only what the student asks. Example: “Was he at home in the morning?” — “No, he wasn’t. He was at the supermarket.”</p>
+      </div>
+    </div>
+  </div>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>Do not show the secret card to the student.
+Encourage full questions: “Was he at home?”, not just “Home?”
+Short answers: Yes, he was. / No, he wasn’t. / Yes, they were. / No, they weren’t.</p></div>
+</section>
+
+<!-- ===== 14. Detective: Round 2 ===== -->
+<section class="slide" data-id="s14-detective2" data-title="Detective: now you’re the secret" data-ex="d2">
+  <p class="kicker">Information gap · Round 2</p>
+  <h1 class="title">Now you’re the detective!</h1>
+  <p class="lead">Swap roles. Create your own mystery person. Your teacher asks questions and tries to find out.</p>
+  <div class="grid2 wide-left">
+    <div class="panel">
+      <h3>Student’s secret card</h3>
+      <table class="card-t" id="ig2"><thead><tr><th>Question</th><th>Your secret answer</th></tr></thead><tbody></tbody></table>
+      <div class="toolbar"><button class="btn" data-act="d2-reset">Reset Exercise</button></div>
+    </div>
+    <div class="panel">
+      <h3>Teacher asks</h3>
+      <ul class="list">
+        <li>Was she at home in the morning?</li>
+        <li>Was she at work?</li>
+        <li>Were her friends with her?</li>
+        <li>Was she happy yesterday?</li>
+        <li>Was she tired in the evening?</li>
+      </ul>
+      <p class="sent" style="font-size:var(--fs-example);margin-top:14px;color:var(--ink-soft)">Answer only: Yes, he/she was. · No, he/she wasn’t. · Yes, they were. · No, they weren’t.</p>
+    </div>
+  </div>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>The teacher does not see the student’s answers.
+Make some deliberate mistakes (“Were she at home?”) and see if the student corrects you.
+Allow the student to be funny: a superhero, a pop star, a cat.</p></div>
+</section>
+
+<!-- ===== 15. Detective: Round 3 reveal ===== -->
+<section class="slide" data-id="s15-detective3" data-title="Detective: reveal the story" data-ex="d3">
+  <p class="kicker">Information gap · Round 3</p>
+  <h1 class="title">Reveal the mystery!</h1>
+  <p class="lead">Tell me about this person’s yesterday! Make a short story: 5 or 6 sentences.</p>
+  <ul class="frames" style="max-width:62ch;margin-bottom:14px">
+    <li><b>Yesterday,</b> he was at … in the morning.</li>
+    <li><b>In the afternoon,</b> he was at … His friends were …</li>
+    <li>He was … , but he was … too.</li>
+  </ul>
+  <div class="toolbar" style="margin-top:0"><button class="btn gold" id="storyBtn" aria-expanded="false" aria-controls="story" data-act="story">Show model story</button></div>
+  <p class="story" id="story" hidden style="margin-top:12px">Yesterday, he <span class="gapword">was</span> at the supermarket in the morning. In the afternoon, he <span class="gapword">was</span> at a café. His friends <span class="gapword">were</span> with him. He <span class="gapword">was</span> happy, but he <span class="gapword">was</span> tired.</p>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>The aim is not only to guess the answers but to build a connected story.
+Do the same for the student’s own mystery person from Round 2.
+Note errors; give feedback after the story.</p></div>
+</section>
+
+<!-- ===== 16. Speaking challenge ===== -->
+<section class="slide" data-id="s16-speaking" data-title="Speaking: My Yesterday">
+  <p class="kicker">Speaking challenge</p>
+  <h1 class="title">My Yesterday</h1>
+  <p class="lead">Tell me 5–7 sentences about yesterday. Don’t read the questions!</p>
+  <div class="three">
+    <div class="panel"><h3>Where?</h3>In the morning, I was … · In the afternoon, I was … · In the evening, we were …</div>
+    <div class="panel"><h3>Who?</h3>My friends were … · My mum was … · My brother wasn’t …</div>
+    <div class="panel"><h3>How?</h3>Yesterday was … · I was … · The weather was … · It wasn’t …</div>
+  </div>
+  <div class="timer" data-seconds="120" style="margin-top:16px">
+    <span class="clock" aria-live="off">2:00</span>
+    <button class="btn primary" data-act="t-start">Start</button><button class="btn" data-act="t-pause">Pause</button><button class="btn" data-act="t-reset">Reset</button>
+  </div>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>Listen without interrupting. Note recurring errors and give feedback after the student finishes.
+Follow-up questions: Was it a good day? Where were you at 8 p.m.? Who was with you? What was the best part?
+Extra challenge: add one negative sentence and one question to your story.</p></div>
+</section>
+
+<!-- ===== 17. Wrap-up: Two truths and one lie ===== -->
+<section class="slide" data-id="s17-twotruths" data-title="Two truths and one lie">
+  <p class="kicker">Wrap-up</p>
+  <h1 class="title">Two truths and one lie</h1>
+  <p class="lead">Say three sentences about yesterday. Two are true, one is false. Your partner guesses the lie.</p>
+  <div class="grid2">
+    <div class="panel"><h3>Example</h3>
+      <ul class="list"><li>I was at the cinema.</li><li>I was very tired.</li><li>My friends were at my house.</li></ul>
+    </div>
+    <div class="panel"><h3>Ask follow-up questions</h3>
+      <ul class="list"><li>Was it really yesterday?</li><li>Were your friends there?</li><li>Was the film good?</li></ul>
+    </div>
+  </div>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>The teacher goes first as a model, then the student.
+Look for spontaneous was / were, wasn’t / weren’t.
+Encourage full sentences instead of one-word answers.</p></div>
+</section>
+
+<!-- ===== 18. Reflection ===== -->
+<section class="slide" data-id="s18-reflection" data-title="Reflection">
+  <p class="kicker">Feedback</p>
+  <h1 class="title">Today’s lesson</h1>
+  <div class="grid2">
+    <ol class="qlist">
+      <li>What was easy today?</li>
+      <li>What was difficult?</li>
+      <li>When do we use <strong>was</strong>?</li>
+      <li>When do we use <strong>were</strong>?</li>
+    </ol>
+    <p class="starter">Today’s lesson was <b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b> .</p>
+  </div>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>Give 2–3 positive notes and 2 corrections from the lesson.
+Return to the warm-up: “Yesterday was … Today was …”</p></div>
+</section>
+
+<!-- ===== 19. Homework ===== -->
+<section class="slide" data-id="s19-homework" data-title="Homework: My Yesterday — Mini Diary">
+  <p class="kicker">Homework</p>
+  <h1 class="title">My Yesterday — Mini Diary</h1>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Write 8 sentences about yesterday</h3>
+      <ul class="list">
+        <li><strong>3</strong> positive sentences with was / were</li>
+        <li><strong>3</strong> negative sentences with wasn’t / weren’t</li>
+        <li><strong>2</strong> questions with Was / Were</li>
+      </ul>
+      <p class="sent" style="font-size:var(--fs-example);margin-top:12px;color:var(--ink-soft)">“Yesterday I was at home. My friends were busy. The weather was cold. I wasn’t tired …”</p>
+    </div>
+    <div class="panel dark">
+      <h3>Extra speaking task</h3>
+      <p class="sent">Prepare a one-minute talk called <strong style="color:var(--gold)">“My Yesterday”</strong>.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<aside class="notes" id="notes" hidden aria-label="Lesson Notes">
+  <div class="notes-head">
+    <div><h2>Lesson Notes</h2><span class="meta" id="notesSlide">Slide 1</span></div>
+    <button class="btn" id="notesClose">Close</button>
+  </div>
+  <label for="notesText">New Vocabulary</label>
+  <textarea id="notesText" spellcheck="true"></textarea>
+  <span class="status" id="notesStatus" role="status"></span>
+  <button class="btn" id="notesDownload">Download All Notes (.txt)</button>
+</aside>
+</div>
+
+<footer class="bottom">
+  <button class="btn" id="prevBtn" aria-label="Previous slide">← <span class="lbl">Previous</span></button>
+  <button class="btn primary" id="nextBtn" aria-label="Next slide"><span class="lbl">Next</span> →</button>
+  <button class="btn" id="notesBtn" aria-expanded="false" aria-controls="notes">Notes</button>
+  <span class="counter" id="counter">1 / 19</span>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <button class="btn" id="fsBtn" aria-label="Fullscreen">⛶</button>
+  <button class="btn start-over" id="startOver">Start Over</button>
+</footer>
+
+<div id="zoomLayer" hidden role="dialog" aria-label="Zoomed image"></div>
+<div id="toast" hidden role="status"></div>
+
+<script>
+/* ========== Data ========== */
+const MATERIAL_ID = "lesson-elementary-yesterday-was-different";
+const SCHEMA = 1;
+const STORE_KEY = "englishlab:" + MATERIAL_ID;
+
+const VOCAB = [
+  {emo:"🧐", w:"interesting", ex:"Yesterday was interesting."},
+  {emo:"🥱", w:"boring",      ex:"The film was boring."},
+  {emo:"📅", w:"busy",        ex:"I was busy at school."},
+  {emo:"🧘", w:"relaxing",    ex:"The evening was relaxing."},
+  {emo:"😫", w:"tiring",      ex:"The day was tiring."},
+  {emo:"🤩", w:"amazing",     ex:"The lights were amazing!"},
+  {emo:"😰", w:"stressful",   ex:"The test was stressful."},
+  {emo:"🎉", w:"fun",         ex:"The party was fun."}
+];
+
+/* Reveal lists: [text before, answer, text after, optional tag] */
+const SPOT = [
+  ["“I were at home yesterday.” → ", "I was at home yesterday.", ""],
+  ["“They was at school.” → ", "They were at school.", ""],
+  ["“He weren’t at work.” → ", "He wasn’t at work.", ""],
+  ["“You was late.” → ", "You were late.", ""]
+];
+const P1 = [
+  ["Yesterday ", "was", " a busy day."],
+  ["I ", "was", " at school in the morning."],
+  ["My friends ", "were", " at the café."],
+  ["The lights in the city ", "were", " amazing."],
+  ["We ", "were", " at the ice rink in the evening."],
+  ["My brother ", "was", " very tired after the match."],
+  ["You ", "were", " really quiet yesterday."],
+  ["The rink ", "was", " full of people."]
+];
+const P2 = [
+  ["I was at home. ", "I wasn’t at home.", "", "negative"],
+  ["They were happy. ", "They weren’t happy.", "", "negative"],
+  ["She was tired. ", "Was she tired?", "", "question"],
+  ["You were at school. ", "Were you at school?", "", "question"],
+  ["The film was boring. ", "The film wasn’t boring.", "", "negative"],
+  ["Your friends were with you. ", "Were your friends with you?", "", "question"],
+  ["It was cold yesterday. ", "Was it cold yesterday?", "", "question"],
+  ["We were late. ", "We weren’t late.", "", "negative"]
+];
+const WQ = [
+  ["“I was at home yesterday morning.” ", "Where were you yesterday morning?", ""],
+  ["“My friends were with me.” ", "Who was with you?", ""],
+  ["“The weather was sunny and warm.” ", "What was the weather like?", ""],
+  ["“I was a little tired.” ", "Were you tired?", ""],
+  ["“My day was really interesting.” ", "How was your day?", ""],
+  ["“My sister was at work.” ", "Where was your sister?", ""],
+  ["“We were at a café in the evening.” ", "Where were you in the evening?", ""],
+  ["“The best part was the evening with my friends.” ", "What was the best part of your day?", ""]
+];
+const IG1 = ["Where was he in the morning?","Where was he in the afternoon?","Where was he in the evening?","Were his friends with him?","Was he happy?","Was he tired?"];
+const IG2 = ["Where was he/she in the morning?","Where was he/she in the afternoon?","Where was he/she in the evening?","Were his/her friends there?","Was he/she happy?","Was he/she tired?"];
+const CHARS = "Anna Sandra Vera Maria Tom Peter Frank Andy Laura Elsa Anita Susan David Steven Jim Mark Lily Clara Rosa Helen John Nick Simon Paul Jane Kate Angela Diana Bill Ben Lucas Oliver".split(" ");
+
+/* ========== Storage ========== */
+let state = {schema:SCHEMA, slide:0, notes:{}, inputs:{}};
+let storageOK = true;
+function load(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw){
+      const s = JSON.parse(raw);
+      if(s.schema === SCHEMA){ state = Object.assign(state, s); }
+      else { toast("Saved data is from an older version and was not loaded."); }
+    }
+  }catch(e){ storageOK = false; toast("Browser storage is unavailable: notes will not be saved."); }
+}
+function save(){
+  if(!storageOK) return;
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+  catch(e){ storageOK = false; toast("Could not save: browser storage is unavailable."); }
+}
+function toast(msg){
+  const t = document.getElementById("toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.hidden = true, 3200);
+}
+
+/* ========== Navigation ========== */
+const slides = [...document.querySelectorAll(".slide")];
+const menu = document.getElementById("slideMenu"), menuBtn = document.getElementById("menuBtn");
+let cur = 0;
+slides.forEach((s,i)=>{
+  const li = document.createElement("li");
+  li.innerHTML = `<button data-go="${i}"><span class="n">${i+1}</span><span>${s.dataset.title}</span></button>`;
+  menu.appendChild(li);
+});
+document.getElementById("counter").textContent = `1 / ${slides.length}`;
+function go(i){
+  i = Math.max(0, Math.min(slides.length-1, i));
+  if(i !== cur) closeZoom();
+  slides[cur].classList.remove("active");
+  cur = i; slides[cur].classList.add("active");
+  document.getElementById("stage").scrollTop = 0;
+  document.getElementById("counter").textContent = `${cur+1} / ${slides.length}`;
+  document.getElementById("bar").style.width = `${(cur+1)/slides.length*100}%`;
+  document.getElementById("prevBtn").disabled = cur === 0;
+  document.getElementById("nextBtn").disabled = cur === slides.length-1;
+  menu.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-current", k===cur ? "true" : "false"));
+  document.querySelectorAll(".tp-toggle").forEach(b=>{b.setAttribute("aria-expanded","false"); b.nextElementSibling.hidden = true;});
+  state.slide = cur; save();
+  syncNotes();
+}
+document.getElementById("prevBtn").onclick = ()=>go(cur-1);
+document.getElementById("nextBtn").onclick = ()=>go(cur+1);
+menuBtn.onclick = ()=>{ const open = menu.hidden; menu.hidden = !open; menuBtn.setAttribute("aria-expanded", String(open)); if(open) menu.querySelector('[aria-current="true"]')?.focus(); };
+menu.onclick = e=>{ const b = e.target.closest("[data-go]"); if(!b) return; go(+b.dataset.go); menu.hidden = true; menuBtn.setAttribute("aria-expanded","false"); menuBtn.focus(); };
+document.addEventListener("click", e=>{ if(!menu.hidden && !e.target.closest("#slideMenu,#menuBtn")){ menu.hidden = true; menuBtn.setAttribute("aria-expanded","false"); } });
+document.addEventListener("keydown", e=>{
+  const tag = (e.target.tagName||"").toLowerCase();
+  if(tag === "textarea" || tag === "input" || e.target.isContentEditable) return;
+  if(e.key === "Escape"){ if(!zoomLayer.hidden){ closeZoom(); return; } if(!menu.hidden){ menu.hidden = true; menuBtn.setAttribute("aria-expanded","false"); return; } }
+  if(e.altKey || e.ctrlKey || e.metaKey) return;
+  if(e.key === "ArrowRight" || e.key === "PageDown"){ e.preventDefault(); go(cur+1); }
+  else if(e.key === "ArrowLeft" || e.key === "PageUp"){ e.preventDefault(); go(cur-1); }
+  else if(e.key === "Home"){ e.preventDefault(); go(0); }
+  else if(e.key === "End"){ e.preventDefault(); go(slides.length-1); }
+  else if(e.key === "f" || e.key === "F") toggleFs();
+});
+
+/* Fullscreen */
+const fsBtn = document.getElementById("fsBtn");
+if(!document.fullscreenEnabled) fsBtn.hidden = true;
+function toggleFs(){ if(!document.fullscreenEnabled) return; document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}); }
+fsBtn.onclick = toggleFs;
+
+/* Start Over */
+document.getElementById("startOver").onclick = ()=>{
+  if(!confirm("Start over? This clears all notes and answers for this lesson.")) return;
+  try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+  state = {schema:SCHEMA, slide:0, notes:{}, inputs:{}};
+  ["spot","p1","p2","wq"].forEach(resetList); hideFc(); resetGw(); renderIg(); hideSecrets();
+  document.querySelectorAll(".timer").forEach(resetTimer);
+  go(0); toast("Lesson reset.");
+};
+
+/* ========== Lesson Notes sidebar ========== */
+const notesEl = document.getElementById("notes"), notesBtn = document.getElementById("notesBtn"), notesText = document.getElementById("notesText");
+function setNotes(open){ notesEl.hidden = !open; notesBtn.setAttribute("aria-expanded", String(open)); if(open) syncNotes(); }
+notesBtn.onclick = ()=>setNotes(notesEl.hidden);
+document.getElementById("notesClose").onclick = ()=>{ setNotes(false); notesBtn.focus(); };
+function syncNotes(){
+  const id = slides[cur].dataset.id;
+  document.getElementById("notesSlide").textContent = `Slide ${cur+1} · ${slides[cur].dataset.title}`;
+  notesText.value = state.notes[id] || "";
+  document.getElementById("notesStatus").textContent = "";
+}
+let noteTimer;
+notesText.addEventListener("input", ()=>{
+  state.notes[slides[cur].dataset.id] = notesText.value;
+  clearTimeout(noteTimer); noteTimer = setTimeout(()=>{ save(); document.getElementById("notesStatus").textContent = storageOK ? "Saved" : "Not saved (storage unavailable)"; }, 400);
+});
+document.getElementById("notesDownload").onclick = ()=>{
+  save();
+  let out = `Yesterday Was Different! (${MATERIAL_ID}) — Lesson Notes\n\n`;
+  slides.forEach((s,i)=>{ const t = (state.notes[s.dataset.id]||"").trim(); if(t) out += `Slide ${i+1} · ${s.dataset.title}\n${t}\n\n`; });
+  try{
+    const blob = new Blob(["\ufeff"+out], {type:"text/plain;charset=utf-8"});
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "yesterday-was-different-notes.txt";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+  }catch(e){ toast("Download is not available here. Select the text in the notes box and copy it."); }
+};
+
+/* ========== Teacher's Prompts ========== */
+document.addEventListener("click", e=>{
+  const b = e.target.closest(".tp-toggle"); if(!b) return;
+  const open = b.getAttribute("aria-expanded") !== "true";
+  b.setAttribute("aria-expanded", String(open)); b.nextElementSibling.hidden = !open;
+});
+
+/* ========== Image zoom ========== */
+const zoomLayer = document.getElementById("zoomLayer");
+document.querySelectorAll(".zoomable").forEach(b=>b.onclick = ()=>{
+  const img = document.createElement("img"); img.src = b.dataset.zoom; img.alt = b.querySelector("img").alt;
+  zoomLayer.innerHTML = ""; zoomLayer.appendChild(img); zoomLayer.hidden = false;
+});
+function closeZoom(){ zoomLayer.hidden = true; zoomLayer.innerHTML = ""; }
+zoomLayer.onclick = closeZoom;
+
+/* ========== Flashcards (V01) ========== */
+const cardsEl = document.getElementById("cards");
+VOCAB.forEach((v,i)=>{
+  const b = document.createElement("button");
+  b.className = "fc"; b.setAttribute("aria-pressed","false"); b.dataset.id = "fc-"+(i+1);
+  b.setAttribute("aria-label", `Card ${i+1}: guess the word`);
+  b.innerHTML = `<div class="in"><div class="face"><span class="emo" aria-hidden="true">${v.emo}</span><span class="hint">${i+1}</span></div><div class="face back"><b>${v.w}</b><span>${v.ex}</span></div></div>`;
+  b.onclick = ()=>{ const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", on ? `${v.w}. ${v.ex}` : `Card ${i+1}: guess the word`); };
+  cardsEl.appendChild(b);
+});
+function hideFc(){ cardsEl.querySelectorAll(".fc").forEach((b,i)=>{ b.setAttribute("aria-pressed","false"); b.setAttribute("aria-label", `Card ${i+1}: guess the word`); }); }
+
+/* ========== Numbered reveal lists (all lines visible; tap a gap to reveal) ========== */
+const LISTS = {spot:SPOT, p1:P1, p2:P2, wq:WQ};
+Object.entries(LISTS).forEach(([id,items])=>{
+  const ol = document.getElementById(id);
+  items.forEach((c,i)=>{
+    const li = document.createElement("li"); li.id = `${id}-${i+1}`;
+    const wide = c[1].length > 9;
+    const tag = c[3] ? `<span class="tagrow">${c[3]}</span>` : "";
+    li.innerHTML = `${c[0]}${tag}<button class="gap${wide?" wide":""}" aria-expanded="false" aria-controls="${id}-a${i+1}" aria-label="Line ${i+1}: reveal answer"><span id="${id}-a${i+1}">${wide?"…………………":"______"}</span></button>${c[2]||""}`;
+    ol.appendChild(li);
+  });
+  ol.onclick = e=>{ const b = e.target.closest(".gap"); if(b) setGap(id, b, b.getAttribute("aria-expanded") !== "true"); };
+});
+const TYPE_LISTS = {p1:true}; /* slide 8: answers are typed out letter by letter */
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setGap(id, b, open){
+  const i = [...document.getElementById(id).querySelectorAll(".gap")].indexOf(b);
+  const ans = LISTS[id][i][1], wide = ans.length > 9, out = b.firstElementChild;
+  clearInterval(b._ty);
+  b.setAttribute("aria-expanded", String(open));
+  if(!open){ out.textContent = wide ? "…………………" : "______"; return; }
+  if(!TYPE_LISTS[id] || reduceMotion){ out.textContent = ans; return; }
+  let n = 0; out.textContent = "";
+  b._ty = setInterval(()=>{ n++; out.textContent = ans.slice(0,n); if(n >= ans.length) clearInterval(b._ty); }, 110);
+}
+function setAll(id, open){ document.getElementById(id).querySelectorAll(".gap").forEach(g=>setGap(id,g,open)); }
+function resetList(id){ setAll(id,false); }
+
+/* ========== Guess Who ========== */
+const gwEl = document.getElementById("gw"); let secretIdx = -1;
+CHARS.forEach((n,i)=>{
+  const b = document.createElement("button"); b.className = "t"; b.dataset.i = i; b.setAttribute("aria-pressed","false"); b.setAttribute("aria-label", `${n}: tap to cross out`);
+  b.innerHTML = `<img src="assets/images/characters/char-${String(i+1).padStart(2,"0")}.webp" alt="Cartoon portrait named ${n}" loading="lazy">`;
+  b.onclick = ()=>{ const out = !b.classList.contains("out"); b.classList.toggle("out", out); b.setAttribute("aria-pressed", String(out)); b.setAttribute("aria-label", `${n}: ${out?"crossed out":"tap to cross out"}`); };
+  gwEl.appendChild(b);
+});
+const gwCard = document.getElementById("gwCard"), gwPeek = document.getElementById("gwPeek");
+function gwHideSecret(){ gwCard.innerHTML = secretIdx<0 ? "<span>?</span>" : "<span>🔒</span>"; gwPeek.textContent = "Peek"; gwPeek.setAttribute("aria-pressed","false"); }
+function resetGw(){ secretIdx = -1; gwEl.querySelectorAll(".t").forEach(t=>{t.classList.remove("out"); t.setAttribute("aria-pressed","false");}); gwPeek.disabled = true; gwHideSecret(); }
+
+/* ========== Information gap tables ========== */
+function buildIg(id, rows, key){
+  const tb = document.querySelector(`#${id} tbody`); tb.innerHTML = "";
+  rows.forEach((q,i)=>{
+    const tr = document.createElement("tr"); const k = `${key}-${i+1}`;
+    tr.innerHTML = `<td>${q}</td><td><input type="text" id="${k}" aria-label="${q}" autocomplete="off"></td>`;
+    const inp = tr.querySelector("input"); inp.value = state.inputs[k] || "";
+    inp.addEventListener("input", ()=>{ state.inputs[k] = inp.value; save(); });
+    tb.appendChild(tr);
+  });
+}
+function renderIg(){ buildIg("ig1", IG1, "ig1"); buildIg("ig2", IG2, "ig2"); }
+function resetIg(key, n){ for(let i=1;i<=n;i++) delete state.inputs[`${key}-${i}`]; save(); renderIg(); }
+function hideSecrets(){
+  [["secretBtn","secretCard"],["storyBtn","story"]].forEach(([b,c])=>{ document.getElementById(b).setAttribute("aria-expanded","false"); document.getElementById(c).hidden = true; });
+}
+function toggleReveal(btnId, boxId){
+  const b = document.getElementById(btnId), c = document.getElementById(boxId); const open = c.hidden;
+  c.hidden = !open; b.setAttribute("aria-expanded", String(open));
+}
+
+/* ========== Timer ========== */
+function fmt(s){ return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; }
+function resetTimer(t){ clearInterval(t._iv); t._iv = null; t._left = +t.dataset.seconds; t.querySelector(".clock").textContent = fmt(t._left); }
+document.querySelectorAll(".timer").forEach(resetTimer);
+
+/* ========== Action dispatcher ========== */
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-act]"); if(!b) return;
+  const act = b.dataset.act, t = b.closest(".timer");
+  switch(act){
+    case "fc-all": cardsEl.querySelectorAll(".fc").forEach(c=>{ if(c.getAttribute("aria-pressed")!=="true") c.click(); }); break;
+    case "fc-hide": hideFc(); break;
+    case "spot-all": setAll("spot",true); break; case "spot-hide": case "spot-reset": resetList("spot"); break;
+    case "p1-all": setAll("p1",true); break; case "p1-hide": case "p1-reset": resetList("p1"); break;
+    case "p2-all": setAll("p2",true); break; case "p2-hide": case "p2-reset": resetList("p2"); break;
+    case "wq-all": setAll("wq",true); break; case "wq-hide": case "wq-reset": resetList("wq"); break;
+    case "gw-secret": secretIdx = Math.floor(Math.random()*CHARS.length); gwPeek.disabled = false; gwHideSecret(); gwCard.setAttribute("aria-label","Secret character chosen, hidden"); toast("Secret character chosen. Tap Peek to see (teacher only)."); break;
+    case "gw-peek": if(secretIdx<0) break; if(gwPeek.getAttribute("aria-pressed")==="true"){ gwHideSecret(); } else { gwCard.innerHTML = `<img src="assets/images/characters/char-${String(secretIdx+1).padStart(2,"0")}.webp" alt="Secret character: ${CHARS[secretIdx]}">`; gwPeek.textContent = "Hide"; gwPeek.setAttribute("aria-pressed","true"); } break;
+    case "gw-reset": resetGw(); break;
+    case "d1-reset": resetIg("ig1",6); break;
+    case "d2-reset": resetIg("ig2",6); break;
+    case "secret1": toggleReveal("secretBtn","secretCard"); break;
+    case "story": toggleReveal("storyBtn","story"); break;
+    case "t-start": if(!t._iv && t._left > 0){ t._iv = setInterval(()=>{ t._left--; t.querySelector(".clock").textContent = fmt(t._left); if(t._left <= 0){ clearInterval(t._iv); t._iv = null; toast("Time’s up!"); } }, 1000); } break;
+    case "t-pause": clearInterval(t._iv); t._iv = null; break;
+    case "t-reset": resetTimer(t); break;
+  }
+});
+
+/* ========== Init ========== */
+load();
+renderIg();
+resetGw();
+go(Math.min(state.slide||0, slides.length-1));
+</script>
+</body>
+</html>

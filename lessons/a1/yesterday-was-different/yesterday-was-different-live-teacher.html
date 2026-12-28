@@ -287,6 +287,7 @@ ol.cp.q li .key{display:block;margin:2px 0 0;font-style:normal}
 
 <section class="live-toolbar" aria-label="Live lesson controls">
   <span id="liveStatus" role="status" aria-live="polite">Solo mode</span>
+  <span id="liveDiag" style="font-size:var(--fs-label);color:var(--muted)">Live v3</span>
   <button class="btn sm" id="liveStart" type="button">Start Live Lesson</button>
   <button class="btn sm primary" id="liveCopy" type="button" hidden>Copy Invite Link</button>
   <button class="btn sm" id="liveEnd" type="button" hidden>End Live Lesson</button>
@@ -1186,9 +1187,11 @@ const WIMB_PUBLIC_CONFIG={"url": "https://yvmkgbnntxhnsaxmfwuq.supabase.co", "ke
  function sendState(force){
   const s=gather();lastJSON=JSON.stringify(s);
   rev+=1;keep();
-  return send({k:'state',rev,by:cid,force:!!force,st:s});
+  return send({k:'state',rev,by:cid,force:!!force,st:s,nt:role==='teacher'?notes:undefined});
  }
- function sendNotes(){if(role==='teacher')return send({k:'notes',n:++nextN,notes});}
+ function diag(){const d=$id('liveDiag');if(d)d.textContent='Live v3 · notes sent '+dbg.s+' · received '+dbg.r;}
+ const dbg={s:0,r:0};
+ function sendNotes(){if(role!=='teacher')return;dbg.s++;diag();console.info('[live] notes sent',Object.keys(notes).filter(k=>notes[k]));return send({k:'notes',n:++nextN,notes});}
  function sendHello(){send({k:'hello',rev,by:cid,ready});}
  function changed(){
   if(!role||applying||!online||ended||(role==='student'&&!ready))return;
@@ -1206,7 +1209,7 @@ const WIMB_PUBLIC_CONFIG={"url": "https://yvmkgbnntxhnsaxmfwuq.supabase.co", "ke
   try{
    const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(p.iv),additionalData:enc.encode(room)},aes,unb64(p.data));
    m=JSON.parse(dec.decode(clear));
-  }catch{return;}
+  }catch(err){console.warn('[live] could not decrypt a message');return;}
   if(g!==gen||!m||typeof m!=='object')return;
   if(m.k==='end'){
    if(role==='student'&&!ended){ended=true;info('Live lesson ended · press Leave Live');controls();}return;
@@ -1216,7 +1219,7 @@ const WIMB_PUBLIC_CONFIG={"url": "https://yvmkgbnntxhnsaxmfwuq.supabase.co", "ke
    if(typeof m.rev!=='number'||m.by===cid)return;
    joined=true;
    if(role==='teacher'){
-    if(ready&&(rev>m.rev||!m.ready)){void send({k:'state',rev,by:cid,force:true,st:gather()});}
+    if(ready&&(rev>m.rev||!m.ready)){void send({k:'state',rev,by:cid,force:true,st:gather(),nt:notes});}
     void sendNotes();
     info('Live · student connected');
    }else if(ready&&rev>m.rev){void send({k:'state',rev,by:cid,force:false,st:gather()});}
@@ -1224,7 +1227,7 @@ const WIMB_PUBLIC_CONFIG={"url": "https://yvmkgbnntxhnsaxmfwuq.supabase.co", "ke
   }
   if(m.k==='notes'){
    if(role!=='student'||!Number.isSafeInteger(m.n)||m.n<=notesN)return;
-   notesN=m.n;notes=cleanNotes(m.notes);controls();return;
+   notesN=m.n;notes=cleanNotes(m.notes);dbg.r++;diag();console.info('[live] notes received',Object.keys(notes).filter(k=>notes[k]));controls();return;
   }
   if(m.k==='state'){
    if(!Number.isSafeInteger(m.rev)||typeof m.by!=='string'||m.by===cid||!m.st||typeof m.st!=='object')return;
@@ -1232,7 +1235,7 @@ const WIMB_PUBLIC_CONFIG={"url": "https://yvmkgbnntxhnsaxmfwuq.supabase.co", "ke
    if(ready&&!newer)return;
    joined=true;
    ready=true;rev=Math.max(rev,m.rev);
-   applyState(m.st);keep();
+   applyState(m.st);if(role==='student'&&m.nt&&typeof m.nt==='object'&&!Array.isArray(m.nt)){notes=cleanNotes(m.nt);dbg.r++;diag();}keep();
    info(role==='teacher'?'Live · student connected':'Live · following teacher');
    controls();
   }
@@ -1277,7 +1280,8 @@ const WIMB_PUBLIC_CONFIG={"url": "https://yvmkgbnntxhnsaxmfwuq.supabase.co", "ke
     }
    });
    /* light heartbeat: heals any missed message (the side with the newer state answers) */
-   resyncT=setInterval(()=>{if(g===gen&&online&&!ended)sendHello();},25000);
+   resyncT=setInterval(()=>{if(g===gen&&online&&!ended){sendHello();}},25000);
+   if(r==='teacher')waiting.push(setInterval(()=>{if(g===gen&&online&&!ended&&joined)void sendNotes();},8000));
   }catch{if(g===gen){++gen;clearConnect();role='';info('Could not connect to Live');controls();}}
  }
  const wake=()=>{if(role&&online&&!ended)sendHello();};
@@ -1287,7 +1291,7 @@ const WIMB_PUBLIC_CONFIG={"url": "https://yvmkgbnntxhnsaxmfwuq.supabase.co", "ke
  /* ---- buttons ---- */
  ($id('liveStart')||document.createElement('i')).addEventListener('click',()=>{
   if(!canConnect()){info(/^https?:$/.test(location.protocol)?'Live is not available in this browser':'Open the published HTTPS page to use Live');return}
-  archived=null;void connect('teacher',b64(crypto.getRandomValues(new Uint8Array(32))));
+  archived=null;void connect('teacher',b64(crypto.getRandomValues(new Uint8Array(32))),{notes:state.notes});
  });
  $id('liveCopy').addEventListener('click',async()=>{
   if(role!=='teacher'||!online)return;

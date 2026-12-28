@@ -871,6 +871,7 @@ function syncNotes(){
   else { notesText.readOnly = false; notesText.removeAttribute("maxlength"); document.getElementById("notesLiveHint").hidden = true; notesText.value = state.notes[id] || ""; }
   document.getElementById("notesStatus").textContent = "";
 }
+function updateSide(){ if(document.activeElement === notesText && !notesText.readOnly) return; syncNotes(); }
 let noteTimer;
 notesText.addEventListener("input", ()=>{
   if(window.Live && Live.role()){ Live.noteInput(slides[cur].dataset.id, notesText.value); return; }

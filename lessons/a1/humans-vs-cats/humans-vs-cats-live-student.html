@@ -370,6 +370,12 @@ ol.match li{font-size:var(--fs-example);line-height:1.25;display:flex;gap:6px;al
 body.is-live .live-toolbar{background:var(--ok-bg)}
 #notesLiveHint{font-size:var(--fs-label);color:var(--muted);margin:2px 0 8px}
 #notesText[readonly]{background:#eef0f6}
+#liveName{flex:0 1 11em!important;flex-basis:11em!important;padding:6px 10px!important;min-height:40px}
+#liveRoster,#liveFeed{flex-basis:100%;font-size:var(--fs-label);color:var(--ink-soft)}
+#liveRoster:empty,#liveFeed:empty{display:none}
+#liveRoster .who,#liveFeed i{display:inline-flex;align-items:center;gap:5px;margin-right:10px}
+#liveRoster .who i,#liveFeed i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#liveFeed div{display:flex;align-items:center;gap:6px}
 @media (max-width:560px){.live-toolbar{justify-content:flex-start;padding:6px 10px}}
 </style>
 </head>
@@ -384,12 +390,15 @@ body.is-live .live-toolbar{background:var(--ok-bg)}
 </header>
 <section class="live-toolbar" aria-label="Live lesson controls">
   <span id="liveStatus" role="status" aria-live="polite">Solo mode</span>
-  <span id="liveDiag" style="font-size:var(--fs-label);color:var(--muted)">Live v3</span>
+  <span id="liveHelp" style="display:none"></span><span id="liveDiag" style="font-size:var(--fs-label);color:var(--muted)">Live v3</span>
   
   <button class="btn sm primary" id="liveCopy" type="button" hidden>Copy Invite Link</button>
   <button class="btn sm" id="liveEnd" type="button" hidden>End Live Lesson</button>
   <button class="btn sm" id="liveExport" type="button" hidden>Download Live Notes</button>
+  <input id="liveName" type="text" maxlength="20" placeholder="Your name" aria-label="Your name" autocomplete="off">
   <input id="liveLink" type="url" hidden readonly aria-label="Live invitation link">
+  <div id="liveRoster" aria-live="polite"></div>
+  <div id="liveFeed" aria-live="polite"></div>
 </section>
 
 <div class="workspace">
@@ -1083,6 +1092,47 @@ const LIVE_PUBLIC_CONFIG={"url": "https://yvmkgbnntxhnsaxmfwuq.supabase.co", "ke
  const unb64=value=>Uint8Array.from(atob(value.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
  const $id=id=>document.getElementById(id);
  const status=$id('liveStatus');
+ const COLORS=['#2a5bd7','#d2561f','#1f7a7a','#9c2f52','#6b4fbb','#a86a00'];
+ const peers={}, feed=[];
+ const myColor=()=>role==='teacher'?'#16213a':COLORS[parseInt(String(cid).replace(/[^a-z0-9]/gi,'').slice(0,4),36)%COLORS.length];
+ const myName=()=>(($id('liveName')&&$id('liveName').value)||'').trim().slice(0,20)||(role==='teacher'?'Teacher':'Student');
+ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const cleanCol=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#888888';
+ function renderRoster(){
+  const el=$id('liveRoster'); if(!el) return;
+  const now=Date.now(); Object.keys(peers).forEach(k=>{if(now-peers[k].t>75000)delete peers[k];});
+  if(!role){el.textContent='';return;}
+  const all=[{nm:myName()+' (you)',col:myColor()}].concat(Object.values(peers));
+  el.innerHTML='Here: '+all.map(p=>'<span class="who"><i style="background:'+cleanCol(p.col)+'"></i>'+esc(p.nm)+'</span>').join(' ');
+ }
+ function renderFeed(){
+  const el=$id('liveFeed'); if(!el) return;
+  el.innerHTML=feed.slice(-4).map(f=>'<div><i style="background:'+cleanCol(f.col)+'"></i><b>'+esc(f.nm)+'</b> '+esc(f.t)+'</div>').join('');
+ }
+ function pushFeed(nm,col,t){feed.push({nm,col,t,at:Date.now()});if(feed.length>20)feed.shift();renderFeed();}
+ setInterval(()=>{const now=Date.now();while(feed.length&&now-feed[0].at>20000)feed.shift();renderFeed();renderRoster();},3000);
+ function describe(el){
+  const own=el.closest('button,input,textarea,.tile,.w,.mtb,.gap');const t=own||el;
+  const tag=t.tagName.toLowerCase();
+  let txt=(tag==='input'||tag==='textarea')?((t.getAttribute('aria-label')||'answer')+': '+t.value):(t.getAttribute('aria-label')||t.textContent||'');
+  txt=txt.replace(/\s+/g,' ').trim().slice(0,60);
+  const key=(t.getAttribute('aria-label')||t.textContent||'').replace(/\s+/g,' ').trim().slice(0,60);
+  return {t:(tag==='input'||tag==='textarea'?'typed ':'tapped ')+'\u201c'+txt+'\u201d',tag,key};
+ }
+ function flash(tag,key,col){
+  const cs=document.querySelectorAll('.slide.active '+tag);
+  for(const c of cs){const k=(c.getAttribute('aria-label')||c.textContent||'').replace(/\s+/g,' ').trim().slice(0,60);
+   if(k===key){const old=c.style.outline;c.style.outline='3px solid '+cleanCol(col);c.style.outlineOffset='2px';setTimeout(()=>{c.style.outline=old;c.style.outlineOffset='';},1600);break;}}
+ }
+ let actT=null;
+ function announce(e){
+  if(!role||applying||!online||ended)return;
+  const el=e.target; if(!el||!el.closest||!el.closest('.slide')) return;
+  clearTimeout(actT);
+  actT=setTimeout(()=>{const d=describe(el);const nm=myName(),col=myColor();pushFeed('You',col,d.t);
+   void send({k:'act',nm,col,t:d.t,tag:d.tag,key:d.key,s:slideIds[cur]});},e.type==='input'?700:0);
+ }
+ document.addEventListener('click',announce,true);document.addEventListener('input',announce,true);
  const validKey=s=>typeof s==='string'&&/^[A-Za-z0-9_-]{43}$/.test(s);
  const invite=()=>new URLSearchParams(location.hash.slice(1)).get(PARAM)||'';
  const canConnect=()=>/^https?:$/.test(location.protocol)&&!!globalThis.crypto?.subtle&&!!globalThis.supabase?.createClient;
@@ -1112,6 +1162,7 @@ const LIVE_PUBLIC_CONFIG={"url": "https://yvmkgbnntxhnsaxmfwuq.supabase.co", "ke
 
  /* ---- UI ---- */
  function controls(){
+  renderRoster();
   if($id('liveStart'))$id('liveStart').hidden=!!role;
   $id('liveCopy').hidden=role!=='teacher';
   $id('liveCopy').disabled=!online;
@@ -1163,7 +1214,7 @@ const LIVE_PUBLIC_CONFIG={"url": "https://yvmkgbnntxhnsaxmfwuq.supabase.co", "ke
  function diag(){const d=$id('liveDiag');if(d)d.textContent='Live v3 · notes sent '+dbg.s+' · received '+dbg.r;}
  const dbg={s:0,r:0};
  function sendNotes(){if(role!=='teacher')return;dbg.s++;diag();console.info('[live] notes sent',Object.keys(notes).filter(k=>notes[k]));return send({k:'notes',n:++nextN,notes});}
- function sendHello(){send({k:'hello',rev,by:cid,ready});}
+ function sendHello(){renderRoster();send({k:'hello',rev,by:cid,ready,nm:myName(),col:myColor(),r:role});}
  function changed(){
   if(!role||applying||!online||ended||(role==='student'&&!ready))return;
   clearTimeout(flushT);flushT=setTimeout(()=>{
@@ -1186,8 +1237,15 @@ const LIVE_PUBLIC_CONFIG={"url": "https://yvmkgbnntxhnsaxmfwuq.supabase.co", "ke
    if(role==='student'&&!ended){ended=true;info('Live lesson ended · press Leave Live');controls();}return;
   }
   if(ended)return;
+  if(m.k==='act'){
+   if(typeof m.t!=='string'||typeof m.nm!=='string')return;
+   pushFeed(m.nm.slice(0,20),m.col,m.t.slice(0,90));
+   if(m.s===slideIds[cur]&&/^[a-z]+$/.test(m.tag||'')&&typeof m.key==='string')flash(m.tag,m.key,m.col);
+   return;
+  }
   if(m.k==='hello'){
    if(typeof m.rev!=='number'||m.by===cid)return;
+   {const isNew=!peers[m.by];peers[m.by]={nm:String(m.nm||'Student').slice(0,20),col:m.col,r:m.r,t:Date.now()};renderRoster();if(isNew)sendHello();}
    joined=true;
    if(role==='teacher'){
     if(ready&&(rev>m.rev||!m.ready)){void send({k:'state',rev,by:cid,force:true,st:gather(),nt:notes});}
@@ -1262,7 +1320,7 @@ const LIVE_PUBLIC_CONFIG={"url": "https://yvmkgbnntxhnsaxmfwuq.supabase.co", "ke
  /* ---- buttons ---- */
  ($id('liveStart')||document.createElement('i')).addEventListener('click',()=>{
   if(!canConnect()){info(/^https?:$/.test(location.protocol)?'Live is not available in this browser':'Open the published HTTPS page to use Live');return}
-  archived=null;void connect('teacher',b64(crypto.getRandomValues(new Uint8Array(32))),{notes:state.notes});
+  archived=null;void connect('teacher',b64(crypto.getRandomValues(new Uint8Array(32))),{notes:state.notes});let n=0;const w=setInterval(()=>{if(online){clearInterval(w);$id('liveCopy').click();}else if(++n>40)clearInterval(w);},250);
  });
  $id('liveCopy').addEventListener('click',async()=>{
   if(role!=='teacher'||!online)return;
@@ -1270,6 +1328,7 @@ const LIVE_PUBLIC_CONFIG={"url": "https://yvmkgbnntxhnsaxmfwuq.supabase.co", "ke
   try{await navigator.clipboard.writeText(url);info('Invitation copied · send it to your student');}
   catch{const i=$id('liveLink');i.value=url;i.hidden=false;i.focus();i.select();info('Copy the selected link');}
  });
+ if($id('liveName')){try{$id('liveName').value=localStorage.getItem('hvc-live-name')||'';}catch{} $id('liveName').addEventListener('change',()=>{try{localStorage.setItem('hvc-live-name',$id('liveName').value);}catch{} if(role&&online)sendHello();renderRoster();});}
  $id('liveEnd').addEventListener('click',async()=>{
   if(!role||$id('liveEnd').disabled)return;
   $id('liveEnd').disabled=true;
@@ -1310,6 +1369,7 @@ const LIVE_PUBLIC_CONFIG={"url": "https://yvmkgbnntxhnsaxmfwuq.supabase.co", "ke
   info('Solo mode');
  }
  controls();
+ if(!incoming&&!previous&&/share/.test(location.hash)&&$id('liveStart'))$id('liveStart').click();
 })();
 </script>
 </body>

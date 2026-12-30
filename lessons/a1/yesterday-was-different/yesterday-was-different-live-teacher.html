@@ -86,6 +86,30 @@ aside.notes{width:var(--notes-w);flex:none;border-left:1px solid var(--line);bac
 .mfig{float:right;margin:0 0 12px 18px;width:clamp(100px,11vw,170px);aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#111;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .mfig img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
 .mclear{clear:both}
+/* Articles infographics */
+.ig{--c:#2b6fd6;--bg:#eaf1fd}
+.ig.an{--c:#e8590c;--bg:#fff0e6}.ig.the{--c:#0f8f7e;--bg:#e3f6f3}.ig.zero{--c:#7a4fc9;--bg:#f1eafb}
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:clamp(10px,1.2vw,18px);margin-top:14px}
+.icard{background:var(--card);border:2px solid var(--c);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.icard .ih{background:var(--c);color:#fff;font-weight:800;padding:8px 14px;font-size:var(--fs-example);display:flex;gap:10px;align-items:center}
+.icard .ih .no{background:#fff;color:var(--c);border-radius:50%;width:1.6em;height:1.6em;display:grid;place-items:center;font-size:.9em}
+.icard .ib{padding:12px 14px;display:grid;gap:8px;font-size:var(--fs-example);background:var(--bg);flex:1}
+.icard .big{font-size:clamp(34px,3.4vw,60px);line-height:1}
+.icard .ex{background:#fff;border-radius:10px;padding:6px 10px;line-height:1.3}
+.icard .ex b{color:var(--c)}
+.icard .ru{font-size:var(--fs-prompt);color:var(--muted)}
+.ichips{display:flex;flex-wrap:wrap;gap:6px}.ichips span{background:#fff;border:1.5px solid var(--c);color:var(--ink);border-radius:99px;padding:3px 12px}
+.flow{display:flex;align-items:stretch;gap:clamp(8px,1.2vw,18px);flex-wrap:wrap;margin-top:14px}
+.flow .node{background:var(--night);color:#fff;border-radius:16px;padding:12px 18px;font-weight:800;font-size:var(--fs-sentence);display:flex;align-items:center;gap:10px}
+.flow .arrow{align-self:center;font-size:clamp(24px,2.4vw,44px);color:var(--muted);font-weight:800}
+.flow .br{flex:1;min-width:240px}
+.pill{display:inline-block;border-radius:99px;padding:2px 14px;font-weight:800;color:#fff;background:var(--c)}
+.pill.a{background:#2b6fd6}.pill.an{background:#e8590c}.pill.the{background:#0f8f7e}
+.strip{display:flex;align-items:center;gap:clamp(8px,1.2vw,18px);flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px}
+.strip .st{flex:1;min-width:200px;display:flex;gap:12px;align-items:center;font-size:var(--fs-sentence)}
+.strip .st .big{font-size:clamp(36px,3.6vw,64px)}
+.rule-banner{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:var(--fs-sentence);font-weight:700}
+.rule-banner span{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 16px}
 .slide[data-id="s13-mystery-reveal"] .story{display:flow-root}
 .reveal-wrap{position:relative;float:right;margin:0 0 12px 24px;width:clamp(220px,30vw,480px);aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#111;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 .reveal-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
@@ -611,26 +635,24 @@ The student has 15 questions. Correct Was / Were form gently: “Were he born…
 <section class="slide" data-id="s20-art-aan" data-title="A / AN">
   <p class="kicker">Grammar · Articles</p>
   <h1 class="title">A / AN: one of many</h1>
-  <div class="grid2">
-    <div class="panel"><h3>Use a / an</h3><ul class="list"><li>when we talk about something for the <b>first time</b></li><li>when we don’t say <b>which one</b></li></ul><p class="sent" style="font-size:var(--fs-example);color:var(--ink-soft);margin-top:10px">Используем, когда говорим о чём-то впервые или не уточняем, о каком предмете идёт речь.</p></div>
-    <div class="panel"><h3>A  |  AN</h3><table class="card-t"><thead><tr><th>a</th><th>an</th></tr></thead><tbody><tr><td>a café</td><td>an apple</td></tr><tr><td>a university</td><td>an umbrella</td></tr><tr><td>a book</td><td>an interesting book</td></tr><tr><td>a European country</td><td>an old house</td></tr></tbody></table></div>
+  <div class="rule-banner"><span>🆕 First time → <span class="pill a">a</span> / <span class="pill an">an</span></span><span>❓ Which one? We don’t say → <span class="pill a">a</span> / <span class="pill an">an</span></span><span>👂 Sound, <u>not</u> letter!</span></div>
+  <div class="flow"><div class="node">🗣️ Say the word. <br>First SOUND?</div><div class="arrow">→</div>
+  <div class="br"><div class="icard ig a"><div class="ih">Consonant sound → <b>a</b></div><div class="ib"><div class="ichips"><span>🏨 a hotel</span><span>🎓 a university <small>/j/</small></span><span>🌍 a European city</span><span>☕ a café</span><span>📖 a book</span></div><div class="ex">I saw <b>a</b> man yesterday.</div><div class="ex">She lives in <b>a</b> small apartment.</div></div></div></div>
+  <div class="br"><div class="icard ig an"><div class="ih">Vowel sound → <b>an</b></div><div class="ib"><div class="ichips"><span>⏰ an hour <small>h is silent</small></span><span>😇 an honest person</span><span>💡 an idea</span><span>🍎 an apple</span><span>☂️ an umbrella</span></div><div class="ex">He was <b>an</b> interesting person.</div><div class="ex">I need <b>an</b> umbrella.</div></div></div></div>
   </div>
-  <div class="grid2" style="margin-top:16px">
-    <div class="panel"><h3>The key rule: sound, not letter</h3><ul class="list"><li><b>a</b> + consonant sound: a hotel, a university (/j/), a European city</li><li><b>an</b> + vowel sound: an hour (h is silent), an honest person, an idea</li></ul></div>
-    <div class="panel"><h3>Examples</h3><ul class="list"><li>I saw <b>a</b> man yesterday.</li><li>She lives in <b>a</b> small apartment.</li><li>He was <b>an</b> interesting person.</li></ul></div>
-  </div>
+  <p class="sent" style="font-size:var(--fs-example);color:var(--ink-soft);margin-top:10px">Используем, когда говорим о чём-то впервые или не уточняем, о каком именно предмете идёт речь. Ориентируемся на звук, а не на букву.</p>
   <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>Ask: “Do we say a or an before university? Why?” (sound /j/ → a). Check with: hour, honest, umbrella, European.</p></div>
 </section>
 
 <section class="slide" data-id="s20-art-the" data-title="THE">
   <p class="kicker">Grammar · Articles</p>
   <h1 class="title">THE: a specific thing we both know</h1>
-  <p class="lead">Use <b>the</b> when it is clear which person or thing we mean.</p>
-  <div class="grid2">
-    <div class="panel"><h3>Rule 1 · Mentioned before</h3><ul class="list"><li>I saw a dog. <b>The</b> dog was very friendly.</li><li>She bought a book. <b>The</b> book was expensive.</li></ul></div>
-    <div class="panel"><h3>Rule 2 · Clear from the situation</h3><ul class="list"><li>Close <b>the</b> door.</li><li>Where is <b>the</b> bathroom?</li><li>Can you turn off <b>the</b> light?</li></ul></div>
-    <div class="panel"><h3>Rule 3 · Unique things</h3><ul class="list"><li>the sun</li><li>the moon</li><li>the Earth</li><li>the internet</li><li>the world</li></ul></div>
-    <div class="panel"><h3>Rule 4 · With extra information</h3><ul class="list"><li>the man in the black jacket</li><li>the café near my house</li><li>the book on the table</li><li>the girl who lives next door</li></ul></div>
+  <div class="strip"><div class="st"><span class="big">🐕</span><div>I saw <span class="pill a">a</span> dog.<br><small style="color:var(--muted)">first time → a</small></div></div><div class="arrow" style="font-size:clamp(28px,3vw,52px);font-weight:800;color:var(--muted)">➜</div><div class="st"><span class="big">🐕‍🦺</span><div><span class="pill the">The</span> dog was very friendly.<br><small style="color:var(--muted)">already known → the</small></div></div></div>
+  <div class="igrid">
+<div class="icard ig the"><div class="ih"><span class="no">1</span>Mentioned before</div><div class="ib"><div class="big">↩️</div><div class="ex">I saw a dog. <b>The</b> dog was very friendly.</div><div class="ex">She bought a book. <b>The</b> book was expensive.</div></div></div>
+<div class="icard ig the"><div class="ih"><span class="no">2</span>Clear from the situation</div><div class="ib"><div class="big">🚪</div><div class="ex">Close <b>the</b> door.</div><div class="ex">Where is <b>the</b> bathroom?</div><div class="ex">Can you turn off <b>the</b> light?</div></div></div>
+<div class="icard ig the"><div class="ih"><span class="no">3</span>Unique things</div><div class="ib"><div class="big">🌞</div><div class="ichips"><span>☀️ the sun</span><span>🌙 the moon</span><span>🌍 the Earth</span><span>🌐 the internet</span><span>🗺️ the world</span></div></div></div>
+<div class="icard ig the"><div class="ih"><span class="no">4</span>With extra information</div><div class="ib"><div class="big">🔎</div><div class="ex"><b>the</b> man in the black jacket</div><div class="ex"><b>the</b> café near my house</div><div class="ex"><b>the</b> book on the table</div><div class="ex"><b>the</b> girl who lives next door</div></div></div>
   </div>
   <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>Используем the, когда понятно, о каком именно человеке или предмете говорим. Ask for the student’s own example for each rule.</p></div>
 </section>
@@ -638,12 +660,12 @@ The student has 15 questions. Correct Was / Were form gently: “Were he born…
 <section class="slide" data-id="s20-art-zero" data-title="ZERO ARTICLE">
   <p class="kicker">Grammar · Articles</p>
   <h1 class="title">ZERO ARTICLE: no article</h1>
-  <p class="lead">We use <b>no article</b> for things in general and for some categories of words.</p>
-  <div class="grid2">
-    <div class="panel"><h3>Rule 1 · Plurals in general</h3><ul class="list"><li>Cats are independent.</li><li>Students need sleep.</li><li>Books can be expensive.</li></ul></div>
-    <div class="panel"><h3>Rule 2 · Uncountable nouns in general</h3><ul class="list"><li>I love coffee.</li><li>Water is important.</li><li>Music makes me happy.</li><li>Information is useful.</li></ul></div>
-    <div class="panel"><h3>Rule 3 · Names, most cities and countries</h3><ul class="list"><li>Mukhtar Auezov</li><li>Almaty</li><li>Kazakhstan</li><li>Japan</li><li>London</li></ul></div>
-    <div class="panel"><h3>Rule 4 · Languages, school subjects, sports</h3><ul class="list"><li>I speak English.</li><li>She studies history.</li><li>He plays football.</li></ul></div>
+  <div class="rule-banner"><span>🚫 No article for things <b>in general</b></span><span>Нет артикля: вещи в общем смысле и некоторые категории слов</span></div>
+  <div class="igrid">
+<div class="icard ig zero"><div class="ih"><span class="no">1</span>Plurals in general</div><div class="ib"><div class="big">🐱</div><div class="ex">Cats are independent.</div><div class="ex">Students need sleep.</div><div class="ex">Books can be expensive.</div></div></div>
+<div class="icard ig zero"><div class="ih"><span class="no">2</span>Uncountable nouns in general</div><div class="ib"><div class="big">☕</div><div class="ex">I love coffee.</div><div class="ex">Water is important.</div><div class="ex">Music makes me happy.</div><div class="ex">Information is useful.</div></div></div>
+<div class="icard ig zero"><div class="ih"><span class="no">3</span>Names, most cities and countries</div><div class="ib"><div class="big">🌍</div><div class="ichips"><span>Mukhtar Auezov</span><span>Almaty</span><span>Kazakhstan</span><span>Japan</span><span>London</span></div></div></div>
+<div class="icard ig zero"><div class="ih"><span class="no">4</span>Languages, subjects, sports</div><div class="ib"><div class="big">⚽</div><div class="ex">I speak English.</div><div class="ex">She studies history.</div><div class="ex">He plays football.</div></div></div>
   </div>
   <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>Без артикля: вещи в общем смысле и определённые категории слов.</p></div>
 </section>

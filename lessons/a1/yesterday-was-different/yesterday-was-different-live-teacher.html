@@ -82,6 +82,20 @@ aside.notes{width:var(--notes-w);flex:none;border-left:1px solid var(--line);bac
 /* ========== Slides ========== */
 .slide{display:none;min-height:100%;padding:clamp(18px,2.6vw,48px) clamp(18px,4vw,80px) 30px;animation:fade .35s ease}
 .slide.active{display:block}
+/* Mystery figure */
+.mfig{float:right;margin:0 0 12px 18px;width:clamp(100px,11vw,170px);aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#111;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.mfig img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.mclear{clear:both}
+.slide[data-id="s13-mystery-reveal"] .story{display:flow-root}
+.reveal-wrap{position:relative;float:right;margin:0 0 12px 24px;width:clamp(220px,30vw,480px);aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#111;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.reveal-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.reveal-wrap .rv-sil{object-position:50% 20%}
+.slide.active .reveal-wrap .rv-sil{animation:rvOut 1.6s ease .5s forwards}
+.slide.active .reveal-wrap .rv-por{animation:rvIn 1.6s ease .5s both}
+@keyframes rvOut{to{opacity:0}}
+@keyframes rvIn{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:none}}
+@media (prefers-reduced-motion:reduce){.slide.active .reveal-wrap .rv-sil{animation:none;opacity:0}.slide.active .reveal-wrap .rv-por{animation:none}}
+@media (max-width:760px){.mfig,.reveal-wrap{float:none;margin:0 auto 12px}}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .kicker{font-size:var(--fs-label);text-transform:uppercase;letter-spacing:.14em;color:var(--accent);font-weight:700;margin:0 0 8px}
 h1.title{font-family:var(--serif);font-weight:700;font-size:var(--fs-h1);line-height:1.1;margin:0 0 10px}
@@ -524,10 +538,11 @@ Ask: “Where were you last New Year’s Eve?” “Who was with you?”</p></di
 
 <!-- ===== 13. The Mystery of a Man from the Past: Mission ===== -->
 <section class="slide" data-id="s13-mystery-intro" data-title="A man from the past">
+  <figure class="mfig"><img src="assets/images/mystery-silhouette.webp" alt="Dark silhouette of a man: the mystery person" loading="lazy"></figure>
   <p class="kicker">Information gap · Was / Were</p>
   <h1 class="title">The Mystery Person: Who Was He?</h1>
   <p class="lead">Your teacher knows everything about a mysterious man who lived in Kazakhstan many years ago. You don’t know his identity. Ask questions, collect clues and discover who he was!</p>
-  <div class="grid2">
+  <div class="grid2 mclear">
     <div class="panel"><h3>Your mission</h3><ul class="list">
       <li>Find out about his childhood and family.</li><li>Discover where he was from.</li><li>Learn about his education and profession.</li><li>Find out why he was famous.</li><li>Guess his identity.</li></ul></div>
     <div class="panel"><h3>Rules</h3><ul class="list">
@@ -539,10 +554,11 @@ Encourage full questions: “Was he born in Almaty?”, not just “Almaty?”</
 
 <!-- ===== 13b. Investigation Card ===== -->
 <section class="slide" data-id="s13-mystery-card" data-title="Investigation Card">
+  <figure class="mfig"><img src="assets/images/mystery-silhouette.webp" alt="Dark silhouette of a man: the mystery person" loading="lazy"></figure>
   <p class="kicker">Information gap · Investigation Card</p>
   <h1 class="title">Make your questions</h1>
   <p class="lead">Use the clues to create your own Was / Were questions.</p>
-  <div class="grid2">
+  <div class="grid2 mclear">
     <div class="panel"><h3>Round 1 — Childhood &amp; Family</h3><ul class="list"><li>born / Kazakhstan?</li><li>born / Almaty?</li><li>family / wealthy?</li><li>grandfather / important person?</li><li>grandfather / friend of Abai?</li><li>childhood / countryside?</li></ul></div>
     <div class="panel"><h3>Round 2 — Education</h3><ul class="list"><li>school / village?</li><li>education / Russian school?</li><li>student / Semipalatinsk?</li><li>teachers’ seminary / 1915?</li><li>first story / school?</li><li>university / Leningrad?</li></ul></div>
     <div class="panel"><h3>Round 3 — Career</h3><ul class="list"><li>writer / profession?</li><li>playwright / too?</li><li>first play / 1917?</li><li>scientist / profession?</li><li>professor / university?</li><li>famous / Kazakhstan?</li></ul></div>
@@ -562,9 +578,10 @@ The student has 15 questions. Correct Was / Were form gently: “Were he born…
 
 <!-- ===== 13c. Notes ===== -->
 <section class="slide" data-id="s13-mystery-notes" data-title="Student’s Notes" data-ex="d1">
+  <figure class="mfig"><img src="assets/images/mystery-silhouette.webp" alt="Dark silhouette of a man: the mystery person" loading="lazy"></figure>
   <p class="kicker">Information gap · Notes</p>
   <h1 class="title">Collect your clues</h1>
-  <div class="panel">
+  <div class="panel mclear">
     <table class="card-t" id="ig1"><thead><tr><th>What I discovered</th><th>My notes</th></tr></thead><tbody></tbody></table>
     <div class="toolbar"><button class="btn" data-act="d1-reset">Reset Exercise</button></div>
   </div>
@@ -572,10 +589,11 @@ The student has 15 questions. Correct Was / Were form gently: “Were he born…
 
 <!-- ===== 13d. Final Guess ===== -->
 <section class="slide" data-id="s13-mystery-guess" data-title="Final Guess">
+  <figure class="mfig"><img src="assets/images/mystery-silhouette.webp" alt="Dark silhouette of a man: the mystery person" loading="lazy"></figure>
   <p class="kicker">Information gap · Final Guess</p>
   <h1 class="title">Who was this man?</h1>
   <p class="lead">Complete the sentences.</p>
-  <ul class="frames" style="max-width:62ch;margin-bottom:14px">
+  <ul class="frames mclear" style="max-width:62ch;margin-bottom:14px">
     <li>1. I think he was …</li><li>2. He was born in …</li><li>3. His grandfather was …</li><li>4. He was famous for …</li><li>5. His most famous book was …</li>
   </ul>
   <p class="lead"><b>Final question:</b> Why was this person important to Kazakh culture?</p>
@@ -584,6 +602,7 @@ The student has 15 questions. Correct Was / Were form gently: “Were he born…
 <!-- ===== 13e. Big Reveal ===== -->
 <section class="slide" data-id="s13-mystery-reveal" data-title="The Big Reveal">
   <p class="kicker">The Big Reveal</p>
+  <div class="reveal-wrap"><img class="rv-por" src="assets/images/mystery-portrait.webp" alt="Black-and-white portrait of Mukhtar Auezov" loading="lazy"><img class="rv-sil" src="assets/images/mystery-silhouette.webp" alt="" aria-hidden="true"></div>
   <h1 class="title">It was Mukhtar Auezov!</h1>
   <p class="story">Mukhtar Auezov (1897–1961) was a celebrated Kazakh writer, playwright and scholar. His monumental work <b>The Path of Abai</b> became one of the most important works of Kazakh literature.<br><br>He helped preserve and develop Kazakh literary heritage, and his works continue to be read today.</p>
 </section>

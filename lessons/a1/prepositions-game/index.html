@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prepositions Game</title>
+<meta name="material-id" content="a1-prepositions-game">
+<meta name="material-version" content="1.0">
+<meta name="material-type" content="game">
+<style>
+/* ===== Design tokens ===== */
+:root{
+  --bg:#fdf6ec; --ink:#1d2b53; --card:#fff; --line:#e6d8c3;
+  --in:#e8590c; --on:#2b8a3e; --at:#1c7ed6;
+  --p1:#e03131; --p2:#1971c2; --p3:#2f9e44; --p4:#f08c00;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #1971c2;outline-offset:2px}
+
+/* ===== Header ===== */
+.top{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:10px 18px;background:#fff;border-bottom:2px solid var(--line)}
+.top h1{margin:0 auto 0 0;font-size:clamp(1.3rem,3vw,2rem);letter-spacing:.5px}
+.top h1 span{display:inline-block;padding:0 .25em;border-radius:8px;border:2px solid currentColor;margin-left:.2em;font-size:.7em;vertical-align:middle}
+.top .in{color:var(--in)} .top .on{color:var(--on)} .top .at{color:var(--at)}
+
+/* ===== Layout ===== */
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1500px;margin:0 auto;align-items:start}
+@media (max-width:980px){.wrap{grid-template-columns:1fr}}
+
+/* ===== Board ===== */
+.board{background:#fff;border:3px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.sheet{display:flex;flex-direction:column;gap:7px}
+.sheet+.sheet{margin-top:7px}
+.row{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.cell{position:relative;min-height:clamp(52px,7.2vh,78px);display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:4px 6px 14px;border:2px solid var(--line);border-radius:999px;background:#fffdf8;font-weight:800;
+  font-size:clamp(.85rem,1.7vw,1.4rem);line-height:1.1;color:var(--ink);cursor:pointer;transition:transform .1s}
+.cell:hover{transform:scale(1.03)}
+.cell.special{color:#fff;border-color:transparent}
+.cell.start{background:#1c7ed6}
+.cell.finish{background:#2f9e44;grid-column:span 4}
+.cell.current{box-shadow:0 0 0 4px #ffd43b}
+.cell .tokens{position:absolute;bottom:2px;left:0;right:0;display:flex;justify-content:center;gap:3px}
+.token{width:clamp(14px,1.8vw,22px);height:clamp(14px,1.8vw,22px);border-radius:50% 50% 40% 40%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.token.p1{background:var(--p1)}.token.p2{background:var(--p2)}.token.p3{background:var(--p3)}.token.p4{background:var(--p4)}
+/* answers view (teacher): colour by preposition */
+.showans .cell[data-prep="in"]{background:#ffe8d9;border-color:var(--in)}
+.showans .cell[data-prep="on"]{background:#dff5e3;border-color:var(--on)}
+.showans .cell[data-prep="at"]{background:#dceafc;border-color:var(--at)}
+.cell .ans{display:none;position:absolute;top:1px;right:10px;font-size:.6em;text-transform:uppercase;font-weight:900}
+.showans .cell .ans{display:block}
+.cell[data-prep="in"] .ans{color:var(--in)}.cell[data-prep="on"] .ans{color:var(--on)}.cell[data-prep="at"] .ans{color:var(--at)}
+.legend{display:none;text-align:center;font-weight:800;margin-top:6px}
+.cornerlabel{text-align:center;margin:6px 0 0;font-weight:800;color:#6b7a99}
+
+/* ===== Side panel ===== */
+.side{display:flex;flex-direction:column;gap:12px;position:sticky;top:12px}
+@media (max-width:980px){.side{position:static}}
+.panel{background:#fff;border:2px solid var(--line);border-radius:var(--radius);padding:14px}
+.panel h2{margin:0 0 8px;font-size:1.05rem}
+.players{display:flex;flex-wrap:wrap;gap:8px}
+.pl{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:2px solid var(--line);font-weight:700}
+.pl.active{border-color:#ffd43b;background:#fff8d6}
+.pl .token{display:inline-block}
+.row-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:800}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.good{background:#2f9e44;border-color:#2f9e44;color:#fff}
+.btn.bad{background:#e03131;border-color:#e03131;color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.dice{width:76px;height:76px;border-radius:16px;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;font-size:3rem;font-weight:900}
+.dice.roll{animation:shake .5s}
+@keyframes shake{0%{transform:rotate(0)}25%{transform:rotate(-18deg)}50%{transform:rotate(15deg)}75%{transform:rotate(-8deg)}100%{transform:rotate(0)}}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:8px 12px;font-weight:800;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.hint{margin:6px 0 0;color:#5b6784;font-size:.95rem}
+.msg{min-height:1.4em;font-weight:700}
+
+/* ===== Card (modal-free: appears in side panel) ===== */
+.card{border:3px dashed var(--ink);border-radius:var(--radius);padding:14px;text-align:center}
+.card .expr{font-size:clamp(2rem,4vw,2.8rem);font-weight:900;margin:6px 0}
+.card .answer{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900;min-height:1.3em}
+.card .answer .in{color:var(--in)}.card .answer .on{color:var(--on)}.card .answer .at{color:var(--at)}
+.card .task{font-weight:700}
+.card .example{margin-top:6px;font-style:italic;color:#2b8a3e;font-weight:800;min-height:1.3em}
+.hidden{display:none!important}
+
+.printbar{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ===== Print: two A4 sheets ===== */
+@media print{
+  @page{size:A4 portrait;margin:10mm}
+  body{background:#fff}
+  .top,.side,.legend-screen,.cornerlabel,.noprint{display:none!important}
+  .wrap{display:block;padding:0}
+  .board{border:0;box-shadow:none;padding:0}
+  .sheet{break-after:page;page-break-after:always;min-height:270mm;justify-content:space-between}
+  .sheet+.sheet{margin-top:0}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+  .cell{min-height:20mm;font-size:15pt;box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cell .tokens{display:none}
+  .cell.start{background:#1c7ed6!important}.cell.finish{background:#2f9e44!important}
+  .legend{display:block;font-size:16pt}
+}
+@media (max-width:600px){
+  .cell{padding:2px 3px 12px;border-radius:14px;font-size:.78rem}
+  .wrap{padding:8px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Prepositions Game <span class="in">IN</span><span class="on">ON</span><span class="at">AT</span></h1>
+</header>
+
+<main class="wrap">
+  <section class="board" id="board" aria-label="Game board"></section>
+
+  <aside class="side">
+    <div class="panel noprint">
+      <h2>Players</h2>
+      <div class="row-ctl" style="margin-bottom:8px">
+        <span class="seg" role="group" aria-label="Number of players">
+          <button data-n="2" aria-pressed="true">2</button><button data-n="3" aria-pressed="false">3</button><button data-n="4" aria-pressed="false">4</button>
+        </span>
+        <button class="btn" id="restart">Restart</button>
+      </div>
+      <div class="players" id="players"></div>
+    </div>
+
+    <div class="panel noprint">
+      <h2>Your turn</h2>
+      <div class="row-ctl">
+        <div class="dice" id="dice" aria-live="polite">🎲</div>
+        <button class="btn primary" id="roll">Roll the dice</button>
+      </div>
+      <p class="msg" id="msg">Player 1, roll the dice!</p>
+    </div>
+
+    <div class="panel noprint">
+      <h2>Card</h2>
+      <div class="card" id="card">
+        <div class="task" id="task">Move your token to see a card.</div>
+        <div class="expr" id="expr"></div>
+        <div class="answer" id="answer" aria-live="polite"></div>
+        <div class="example" id="example"></div>
+        <div class="row-ctl" style="justify-content:center;margin-top:8px">
+          <button class="btn" id="reveal" disabled>Show answer</button>
+        </div>
+        <div class="row-ctl hidden" id="judge" style="justify-content:center;margin-top:8px">
+          <button class="btn good" id="ok">✓ Correct</button>
+          <button class="btn bad" id="no">✗ Wrong (back 2)</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script>
+/* ===== Data =====
+   Each cell: [text, preposition, kind]. kind: t clock, d day/date, m month/season/part of day, y year, h holiday/event */
+const ROWS = [ /* displayed top -> bottom, left -> right */
+ [["6:20","at","t"],["April 30","on","d"],["FINISH"]],
+ [["May 30","on","d"],["International Women's Day","on","h"],["October 29","on","d"],["Thursday night","on","d"],["December 28","on","d"],["1961","in","y"]],
+ [["2017","in","y"],["November 25","on","d"],["the weekend","at","h"],["May 26","on","d"],["autumn","in","m"],["August 27","on","d"]],
+ [["July 24","on","d"],["night","at","t"],["February 23","on","d"],["New Year","at","h"],["April 22","on","d"],["the afternoon","in","m"]],
+ [["August","in","m"],["March 19","on","d"],["Victory Day","on","h"],["January 20","on","d"],["4:30","at","t"],["September 21","on","d"]],
+ [["October 18","on","d"],["Sundays","on","d"],["June 17","on","d"],["Christmas","at","h"],["December 16","on","d"],["five o'clock","at","t"]],
+ [["Friday","on","d"],["January 13","on","d"],["midnight","at","t"],["May 14","on","d"],["Tuesday night","on","d"],["November 15","on","d"]],
+ [["September 12","on","d"],["the end of June","at","h"],["October 11","on","d"],["July","in","m"],["December 10","on","d"],["the morning","in","m"]],
+ [["winter","in","m"],["August 7","on","d"],["mom's birthday","on","h"],["March 8","on","d"],["Easter","at","h"],["April 9","on","d"]],
+ [["June 6","on","d"],["7:00","at","t"],["March 5","on","d"],["1975","in","y"],["May 4","on","d"],["Saturday night","on","d"]],
+ [["START"],["July 1","on","d"],["spring","in","m"],["October 2","on","d"],["Monday","on","d"],["February 3","on","d"]]
+];
+/* Path: bottom row L->R, then snake upwards; top row L->R ends at FINISH. */
+const nRows = ROWS.length;
+const path = [];            // path[i] = {r,c}
+for (let r = nRows-1; r >= 1; r--) {
+  const fromLeft = ((nRows-1-r) % 2 === 0);
+  const cols = ROWS[r].map((_,i)=>i);
+  (fromLeft ? cols : cols.reverse()).forEach(c => path.push({r,c}));
+}
+ROWS[0].forEach((_,c)=>path.push({r:0,c}));
+const LAST = path.length-1;
+const cellOf = i => ROWS[path[i].r][path[i].c];
+
+/* ===== Build board: rows 0-5 = sheet A, 6-10 = sheet B ===== */
+const boardEl = document.getElementById('board');
+const idxAt = {}; path.forEach((p,i)=>idxAt[p.r+'_'+p.c]=i);
+const SPLIT = 6;
+[ [0,SPLIT], [SPLIT,nRows] ].forEach(([a,b],si)=>{
+  const sheet = document.createElement('div'); sheet.className='sheet';
+  for (let r=a;r<b;r++){
+    const row = document.createElement('div'); row.className='row';
+    ROWS[r].forEach((cd,c)=>{
+      const i = idxAt[r+'_'+c];
+      const el = document.createElement('div');
+      el.className='cell'; el.dataset.i=i; el.tabIndex=0; el.setAttribute('role','button');
+      el.innerHTML = '<span class="ans"></span><span class="txt"></span><span class="tokens"></span>';
+      el.querySelector('.txt').textContent = cd[0]==='START'?'Start':cd[0]==='FINISH'?'Finish!':cd[0];
+      if (cd[0]==='START') el.classList.add('special','start');
+      else if (cd[0]==='FINISH') el.classList.add('special','finish');
+      else { el.dataset.prep=cd[1]; el.querySelector('.ans').textContent=cd[1]; }
+      el.setAttribute('aria-label', el.querySelector('.txt').textContent);
+      row.appendChild(el);
+    });
+    sheet.appendChild(row);
+  }
+  if (si===1){ const lg=document.createElement('div'); lg.className='legend'; lg.innerHTML='<span style="color:var(--in)">IN</span> · <span style="color:var(--on)">ON</span> · <span style="color:var(--at)">AT</span>'; sheet.appendChild(lg); }
+  boardEl.appendChild(sheet);
+});
+const cellEls = [...boardEl.querySelectorAll('.cell')].sort((x,y)=>x.dataset.i-y.dataset.i);
+
+/* ===== State ===== */
+const NAMES = ['Player 1','Player 2','Player 3','Player 4'];
+let nPlayers = 2, pos = [], turn = 0, mode = 'say', pending = null, busy = false, won = false;
+const $ = id => document.getElementById(id);
+
+function questionFor(cd){
+  const [t,p,k] = cd;
+  if (k==='y') return `What happened in ${t}?`;
+  if (k==='d' && /\d/.test(t) && /^[A-Z]/.test(t)) return `Do you have plans on ${t}?`;
+  return `What do you usually do ${p} ${t}?`;
+}
+function renderPlayers(){
+  $('players').innerHTML = pos.map((_,i)=>`<div class="pl ${i===turn&&!won?'active':''}"><span class="token p${i+1}"></span>${NAMES[i]}</div>`).join('');
+  cellEls.forEach(e=>e.querySelector('.tokens').innerHTML='');
+  pos.forEach((p,i)=>{ cellEls[p].querySelector('.tokens').insertAdjacentHTML('beforeend',`<span class="token p${i+1}"></span>`); });
+  cellEls.forEach(e=>e.classList.remove('current'));
+  cellEls[pos[turn]].classList.add('current');
+}
+function reset(){
+  pos = Array(nPlayers).fill(0); turn=0; pending=null; busy=false; won=false;
+  $('dice').textContent='🎲'; $('roll').disabled=false;
+  clearCard(); $('task').textContent='Move your token to see a card.';
+  $('msg').textContent = NAMES[0]+', roll the dice!';
+  renderPlayers();
+}
+function clearCard(){ $('expr').textContent=''; $('answer').textContent=''; $('example').textContent=''; $('reveal').disabled=true; $('judge').classList.add('hidden'); }
+
+function showCard(i, preview){
+  const cd = cellOf(i);
+  clearCard();
+  if (cd[0]==='START' || cd[0]==='FINISH'){ $('task').textContent = cd[0]==='START'?'Start':'Finish!'; return; }
+  $('task').textContent = mode==='say' ? 'Say it with the correct preposition:' : 'Make a question with this expression and ask a classmate:';
+  $('expr').textContent = cd[0];
+  $('reveal').disabled = false;
+  $('reveal').onclick = ()=>{
+    $('answer').innerHTML = `<span class="${cd[1]}">${cd[1]}</span> ${escapeHtml(cd[0])}`;
+    if (mode==='ask') $('example').textContent = 'Example: ' + questionFor(cd);
+    if (!preview && pending!==null) $('judge').classList.remove('hidden');
+  };
+  if (!preview) $('judge').classList.add('hidden');
+}
+function escapeHtml(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function nextTurn(){
+  turn = (turn+1)%nPlayers; pending=null; busy=false;
+  $('roll').disabled=false;
+  $('msg').textContent = NAMES[turn]+', roll the dice!';
+  renderPlayers();
+}
+async function moveTo(pi, target, back){
+  const step = target>pos[pi]?1:-1;
+  while(pos[pi]!==target){ pos[pi]+=step; renderPlayers(); await new Promise(r=>setTimeout(r,back?150:230)); }
+}
+$('roll').onclick = async ()=>{
+  if (busy||won) return; busy=true; $('roll').disabled=true;
+  const d = 1+Math.floor(Math.random()*6);
+  const dice=$('dice'); dice.classList.remove('roll'); void dice.offsetWidth; dice.classList.add('roll'); dice.textContent=d;
+  const target = Math.min(LAST, pos[turn]+d);
+  $('msg').textContent = NAMES[turn]+' moves '+d+'…';
+  await moveTo(turn, target);
+  if (target===LAST){ won=true; $('msg').textContent='🏆 '+NAMES[turn]+' wins!'; showCard(LAST,true); renderPlayers(); return; }
+  pending = target; showCard(target,false);
+  $('msg').textContent = NAMES[turn]+': read the card, then tap “Show answer”.';
+};
+$('ok').onclick = ()=>{ if(pending===null) return; nextTurn(); };
+$('no').onclick = async ()=>{
+  if(pending===null) return;
+  const t = Math.max(0,pos[turn]-2); $('judge').classList.add('hidden');
+  await moveTo(turn,t,true); nextTurn();
+};
+/* preview any square */
+cellEls.forEach(el=>{
+  const go = ()=>{ if(pending===null) showCard(+el.dataset.i,true); };
+  el.addEventListener('click',go);
+  el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
+});
+/* controls */
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{
+  nPlayers=+b.dataset.n; document.querySelectorAll('[data-n]').forEach(x=>x.setAttribute('aria-pressed',x===b)); reset();
+});
+$('restart').onclick = ()=>{ if(confirm('Start a new game?')) reset(); };
+document.addEventListener('keydown',e=>{ if(e.code==='Space' && !/BUTTON|INPUT|TEXTAREA/.test(document.activeElement.tagName) && !document.activeElement.classList.contains('cell')){ e.preventDefault(); $('roll').click(); } });
+reset();
+</script>
+</body>
+</html>

@@ -82,6 +82,44 @@ aside.notes{width:var(--notes-w);flex:none;border-left:1px solid var(--line);bac
 /* ========== Slides ========== */
 .slide{display:none;min-height:100%;padding:clamp(18px,2.6vw,48px) clamp(18px,4vw,80px) 30px;animation:fade .35s ease}
 .slide.active{display:block}
+/* Mystery figure */
+.mfig{float:right;margin:0 0 12px 18px;width:clamp(100px,11vw,170px);aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#111;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.mfig img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.mclear{clear:both}
+/* Articles infographics */
+.ig{--c:#2b6fd6;--bg:#eaf1fd}
+.ig.an{--c:#e8590c;--bg:#fff0e6}.ig.the{--c:#0f8f7e;--bg:#e3f6f3}.ig.zero{--c:#7a4fc9;--bg:#f1eafb}
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:clamp(10px,1.2vw,18px);margin-top:14px}
+.icard{background:var(--card);border:2px solid var(--c);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.icard .ih{background:var(--c);color:#fff;font-weight:800;padding:8px 14px;font-size:var(--fs-example);display:flex;gap:10px;align-items:center}
+.icard .ih .no{background:#fff;color:var(--c);border-radius:50%;width:1.6em;height:1.6em;display:grid;place-items:center;font-size:.9em}
+.icard .ib{padding:12px 14px;display:grid;gap:8px;font-size:var(--fs-example);background:var(--bg);flex:1}
+.icard .big{font-size:clamp(34px,3.4vw,60px);line-height:1}
+.icard .ex{background:#fff;border-radius:10px;padding:6px 10px;line-height:1.3}
+.icard .ex b{color:var(--c)}
+.icard .ru{font-size:var(--fs-prompt);color:var(--muted)}
+.ichips{display:flex;flex-wrap:wrap;gap:6px}.ichips span{background:#fff;border:1.5px solid var(--c);color:var(--ink);border-radius:99px;padding:3px 12px}
+.flow{display:flex;align-items:stretch;gap:clamp(8px,1.2vw,18px);flex-wrap:wrap;margin-top:14px}
+.flow .node{background:var(--night);color:#fff;border-radius:16px;padding:12px 18px;font-weight:800;font-size:var(--fs-sentence);display:flex;align-items:center;gap:10px}
+.flow .arrow{align-self:center;font-size:clamp(24px,2.4vw,44px);color:var(--muted);font-weight:800}
+.flow .br{flex:1;min-width:240px}
+.pill{display:inline-block;border-radius:99px;padding:2px 14px;font-weight:800;color:#fff;background:var(--c)}
+.pill.a{background:#2b6fd6}.pill.an{background:#e8590c}.pill.the{background:#0f8f7e}
+.strip{display:flex;align-items:center;gap:clamp(8px,1.2vw,18px);flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px}
+.strip .st{flex:1;min-width:200px;display:flex;gap:12px;align-items:center;font-size:var(--fs-sentence)}
+.strip .st .big{font-size:clamp(36px,3.6vw,64px)}
+.rule-banner{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:var(--fs-sentence);font-weight:700}
+.rule-banner span{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 16px}
+.slide[data-id="s13-mystery-reveal"] .story{display:flow-root}
+.reveal-wrap{position:relative;float:right;margin:0 0 12px 24px;width:clamp(220px,30vw,480px);aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#111;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.reveal-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.reveal-wrap .rv-sil{object-position:50% 20%}
+.slide.active .reveal-wrap .rv-sil{animation:rvOut 1.6s ease .5s forwards}
+.slide.active .reveal-wrap .rv-por{animation:rvIn 1.6s ease .5s both}
+@keyframes rvOut{to{opacity:0}}
+@keyframes rvIn{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:none}}
+@media (prefers-reduced-motion:reduce){.slide.active .reveal-wrap .rv-sil{animation:none;opacity:0}.slide.active .reveal-wrap .rv-por{animation:none}}
+@media (max-width:760px){.mfig,.reveal-wrap{float:none;margin:0 auto 12px}}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .kicker{font-size:var(--fs-label);text-transform:uppercase;letter-spacing:.14em;color:var(--accent);font-weight:700;margin:0 0 8px}
 h1.title{font-family:var(--serif);font-weight:700;font-size:var(--fs-h1);line-height:1.1;margin:0 0 10px}
@@ -313,6 +351,14 @@ ol.cp.q li .key{display:block;margin:2px 0 0;font-style:normal}
   </div>
 </section>
 
+<!-- ===== 1b. Review: Prepositions Game ===== -->
+<section class="slide" data-id="s01b-review" data-title="Review: Prepositions Game">
+  <p class="kicker">Review</p>
+  <h1 class="title">Review: in / on / at</h1>
+  <p class="lead">Roll the dice. Say each time expression with the correct preposition.</p>
+  <iframe src="../prepositions-game/index.html" title="Prepositions Game" style="width:100%;height:calc(100vh - 230px);min-height:480px;border:2px solid var(--line);border-radius:14px;background:#fff" loading="lazy"></iframe>
+</section>
+
 <!-- ===== 2. Warm-up: Yesterday in 3 words ===== -->
 <section class="slide" data-id="s02-warmup" data-title="Yesterday in 3 words">
   <p class="kicker">Warm-up</p>
@@ -514,57 +560,197 @@ Model: “The lights were amazing. The street was busy. People were happy.”
 Ask: “Where were you last New Year’s Eve?” “Who was with you?”</p></div>
 </section>
 
-<!-- ===== 12. Game: Guess Who (E-game) ===== -->
-<section class="slide" data-id="s12-guesswho" data-title="Game: Guess Who?" data-ex="gw">
-  <p class="kicker">Game</p>
-  <h1 class="title">Guess Who? Was he / was she …?</h1>
-  <div class="gw-bar">
-    <button class="btn gold" data-act="gw-secret">Secret Character</button>
-    <span class="secret"><button class="card" id="gwCard" aria-label="Secret character, hidden. Tap to peek" disabled><span>?</span></button><button class="btn" id="gwPeek" data-act="gw-peek" disabled>Peek</button></span>
-    <button class="btn" data-act="gw-reset">Reset Board</button>
+<!-- ===== 13. The Mystery of a Man from the Past: Mission ===== -->
+<section class="slide" data-id="s13-mystery-intro" data-title="A man from the past">
+  <figure class="mfig"><img src="assets/images/mystery-silhouette.webp" alt="Dark silhouette of a man: the mystery person" loading="lazy"></figure>
+  <p class="kicker">Information gap · Was / Were</p>
+  <h1 class="title">The Mystery Person: Who Was He?</h1>
+  <p class="lead">Your teacher knows everything about a mysterious man who lived in Kazakhstan many years ago. You don’t know his identity. Ask questions, collect clues and discover who he was!</p>
+  <div class="grid2 mclear">
+    <div class="panel"><h3>Your mission</h3><ul class="list">
+      <li>Find out about his childhood and family.</li><li>Discover where he was from.</li><li>Learn about his education and profession.</li><li>Find out why he was famous.</li><li>Guess his identity.</li></ul></div>
+    <div class="panel"><h3>Rules</h3><ul class="list">
+      <li>Use only <b>Was / Were</b> questions.</li><li>You have <b>15 questions</b>.</li><li>Your teacher can answer only your questions.</li><li>Take notes and collect clues.</li></ul></div>
   </div>
-  <div class="gw" id="gw" role="group" aria-label="Character board. Tap a face to cross it out."></div>
-  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>How to play: press Secret Character. The teacher secretly picks one character (Peek shows who it is; hide it before the student looks).
-The student asks Was / Were questions. The teacher answers only “Yes, he was.” / “No, he wasn’t.” / “Yes, she was.” / “No, she wasn’t.”
-After each answer the student crosses out characters that do not fit. Then guess: “Was it Oliver?”
-Questions — Appearance: Was he tall? Was she young? Was he handsome? Was she beautiful? Was he bald? · Jobs: Was he a doctor? Was she a teacher? Was he a businessman? Was she an actress?
-Hair / glasses: Was her hair long? Were his glasses red? Was he old?
-Swap roles for a second round.</p></div>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>Do not say the name. Short answers only: Yes, he was. / No, he wasn’t. / Yes, they were. / No, they weren’t.
+Encourage full questions: “Was he born in Almaty?”, not just “Almaty?”</p></div>
 </section>
 
-<!-- ===== 13. Detective game: Round 1 ===== -->
-<section class="slide" data-id="s13-detective1" data-title="Detective: find the Mystery Person" data-ex="d1">
-  <p class="kicker">Information gap · Round 1</p>
-  <h1 class="title">The Mystery of Yesterday 🕵️</h1>
-  <p class="lead">Your teacher knows about a mystery person’s day. You don’t. Ask questions and complete your notes.</p>
-  <div class="detective">
-    <div class="mystery"><svg viewBox="0 0 240 300" role="img" aria-label="Silhouette of a person in a hood with a question mark instead of a face"><rect width="240" height="300" fill="#e7ebf5"/><path d="M120 28c-34 0-58 24-58 56 0 14 4 26 11 36-34 14-58 40-58 80v100h210V200c0-40-24-66-58-80 7-10 11-22 11-36 0-32-24-56-58-56z" transform="translate(5 0)" fill="#16213a"/><ellipse cx="125" cy="92" rx="38" ry="44" fill="#050a18"/><text x="125" y="112" font-size="62" font-weight="700" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif">?</text></svg></div>
-    <div class="panel">
-      <h3>Student’s card</h3>
-      <p class="sent" style="font-size:var(--fs-example);margin-bottom:8px">Find out where he was and how he felt.</p>
-      <table class="card-t" id="ig1"><thead><tr><th>Question</th><th>Your notes</th></tr></thead><tbody></tbody></table>
-      <p class="sent" style="font-size:var(--fs-example);margin-top:10px;color:var(--ink-soft)">Was he at home in the morning? · Was he at the supermarket? · Was he at a café? · Were his friends with him? · Was he happy? · Was he tired?</p>
-      <div class="toolbar"><button class="btn" data-act="d1-reset">Reset Exercise</button></div>
-    </div>
-    <div>
-      <button class="btn gold" id="secretBtn" aria-expanded="false" aria-controls="secretCard" data-act="secret1">Teacher’s secret card</button>
-      <div class="secret-card" id="secretCard" hidden style="margin-top:10px">
-        <h4>The Mystery Person (secret)</h4>
-        <ul>
-          <li>Morning: at the supermarket</li>
-          <li>Afternoon: at a café</li>
-          <li>Evening: at home</li>
-          <li>Friends: yes, in the afternoon</li>
-          <li>Happy: yes</li>
-          <li>Tired: yes</li>
-        </ul>
-        <p style="margin:8px 0 0">Answer only what the student asks. Example: “Was he at home in the morning?” — “No, he wasn’t. He was at the supermarket.”</p>
-      </div>
+<!-- ===== 13b. Investigation Card ===== -->
+<section class="slide" data-id="s13-mystery-card" data-title="Investigation Card">
+  <figure class="mfig"><img src="assets/images/mystery-silhouette.webp" alt="Dark silhouette of a man: the mystery person" loading="lazy"></figure>
+  <p class="kicker">Information gap · Investigation Card</p>
+  <h1 class="title">Make your questions</h1>
+  <p class="lead">Use the clues to create your own Was / Were questions.</p>
+  <div class="grid2 mclear">
+    <div class="panel"><h3>Round 1 — Childhood &amp; Family</h3><ul class="list"><li>birthplace / Kazakhstan?</li><li>family / wealthy?</li><li>grandfather / famous?</li><li>childhood / countryside?</li></ul></div>
+    <div class="panel"><h3>Round 2 — Education</h3><ul class="list"><li>school / village?</li><li>student / Semipalatinsk?</li><li>university / abroad?</li></ul></div>
+    <div class="panel"><h3>Round 3 — Career</h3><ul class="list"><li>writer / profession?</li><li>playwright / too?</li><li>professor / university?</li></ul></div>
+    <div class="panel"><h3>Round 4 — His Legacy</h3><ul class="list"><li>famous / literature?</li><li>book / famous person?</li><li>international / recognition?</li></ul></div>
+  </div>
+  <div style="margin-top:14px">
+    <button class="btn gold" id="secretBtn" aria-expanded="false" aria-controls="secretCard" data-act="secret1">Teacher’s secret card</button>
+    <div class="secret-card" id="secretCard" hidden style="margin-top:10px">
+      <h4>Teacher only · Keep hidden — Mystery Person: Mukhtar Auezov</h4>
+      <table class="card-t"><thead><tr><th>Student’s investigation</th><th>Secret information</th></tr></thead><tbody>
+<tr><td>Was he born in Kazakhstan?</td><td>Yes, near Semipalatinsk.</td></tr><tr><td>Was his family wealthy?</td><td>No, but it was a respected family.</td></tr><tr><td>Was his grandfather famous?</td><td>Yes, he was well known and a friend of Abai.</td></tr><tr><td>Was his childhood in the countryside?</td><td>Yes.</td></tr><tr><td>Was his school in a village?</td><td>Yes.</td></tr><tr><td>Was he a student in Semipalatinsk?</td><td>Yes.</td></tr><tr><td>Was his university abroad?</td><td>Yes, in Leningrad (today Saint Petersburg).</td></tr><tr><td>Was he a writer?</td><td>Yes.</td></tr><tr><td>Was he a playwright too?</td><td>Yes. His first famous play was Enlik-Kebek.</td></tr><tr><td>Was he a professor at a university?</td><td>Yes.</td></tr><tr><td>Was he famous for literature?</td><td>Yes.</td></tr><tr><td>Was his famous book about a famous person?</td><td>Yes, about Abai: The Path of Abai.</td></tr><tr><td>Was he known internationally?</td><td>Yes, his work was translated into many languages.</td></tr></tbody></table>
     </div>
   </div>
-  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>Do not show the secret card to the student.
-Encourage full questions: “Was he at home?”, not just “Home?”
-Short answers: Yes, he was. / No, he wasn’t. / Yes, they were. / No, they weren’t.</p></div>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>Do not show the secret card to the student. Answer only what the student asks.
+The student has 15 questions. Correct Was / Were form gently: “Were he born…?” → “Was he born…?”</p></div>
+</section>
+
+<!-- ===== 13c. Notes ===== -->
+<section class="slide" data-id="s13-mystery-notes" data-title="Student’s Notes" data-ex="d1">
+  <figure class="mfig"><img src="assets/images/mystery-silhouette.webp" alt="Dark silhouette of a man: the mystery person" loading="lazy"></figure>
+  <p class="kicker">Information gap · Notes</p>
+  <h1 class="title">Collect your clues</h1>
+  <div class="panel mclear">
+    <table class="card-t" id="ig1"><thead><tr><th>What I discovered</th><th>My notes</th></tr></thead><tbody></tbody></table>
+    <div class="toolbar"><button class="btn" data-act="d1-reset">Reset Exercise</button></div>
+  </div>
+</section>
+
+<!-- ===== 13d. Final Guess ===== -->
+<section class="slide" data-id="s13-mystery-guess" data-title="Final Guess">
+  <figure class="mfig"><img src="assets/images/mystery-silhouette.webp" alt="Dark silhouette of a man: the mystery person" loading="lazy"></figure>
+  <p class="kicker">Information gap · Final Guess</p>
+  <h1 class="title">Who was this man?</h1>
+  <p class="lead">Complete the sentences.</p>
+  <ul class="frames mclear" style="max-width:62ch;margin-bottom:14px">
+    <li>1. I think he was …</li><li>2. He was born in …</li><li>3. His grandfather was …</li><li>4. He was famous for …</li><li>5. His most famous book was …</li>
+  </ul>
+  <p class="lead"><b>Final question:</b> Why was this person important to Kazakh culture?</p>
+</section>
+
+<!-- ===== 13e. Big Reveal ===== -->
+<section class="slide" data-id="s13-mystery-reveal" data-title="The Big Reveal">
+  <p class="kicker">The Big Reveal</p>
+  <div class="reveal-wrap"><img class="rv-por" src="assets/images/mystery-portrait.webp" alt="Black-and-white portrait of Mukhtar Auezov" loading="lazy"><img class="rv-sil" src="assets/images/mystery-silhouette.webp" alt="" aria-hidden="true"></div>
+  <h1 class="title">It was Mukhtar Auezov!</h1>
+  <p class="story">Mukhtar Auezov (1897–1961) was a celebrated Kazakh writer, playwright and scholar. His monumental work <b>The Path of Abai</b> became one of the most important works of Kazakh literature.<br><br>He helped preserve and develop Kazakh literary heritage, and his works continue to be read today.</p>
+</section>
+
+<!-- ===== 18+. Grammar: articles ===== -->
+<!-- ===== 18. Articles intro ===== -->
+<section class="slide" data-id="s20-art-intro" data-title="Articles: a / an vs the">
+  <p class="kicker">Grammar · Articles</p>
+  <h1 class="title">Articles: one of many, or THE one?</h1>
+  <div class="grid2 wide-left" style="align-items:center">
+    <figure class="photo wide"><button class="zoomable" data-zoom="assets/images/articles-gumball.webp" aria-label="Zoom picture: a gumball machine with a / an balls and a hand holding the ball: the"><img src="assets/images/articles-gumball.webp" alt="A gumball machine full of a / an balls, and a hand holding one ball: the" style="width:100%;border-radius:16px"></button></figure>
+    <div>
+      <div class="icard ig a" style="margin-bottom:12px"><div class="ih">🎰 A / AN — any one from many</div><div class="ib"><div class="ex">There <b>was a</b> ball in the machine. Any ball.</div><div class="ru">Один из многих, любой.</div></div></div>
+      <div class="icard ig the"><div class="ih">✋ THE — this one, we know which</div><div class="ib"><div class="ex"><b>The</b> ball <b>was</b> blue. This one!</div><div class="ru">Конкретный, известный нам.</div></div></div>
+    </div>
+  </div>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>Metaphor: the machine has many balls (a / an: any one). The hand holds one ball we can all see (the). Ask: “Which ball is this?” “Give me a ball.” vs “Give me the ball.”</p></div>
+</section>
+
+<section class="slide" data-id="s20-art-aan" data-title="A / AN">
+  <p class="kicker">Grammar · Articles</p>
+  <h1 class="title">A / AN: one of many</h1>
+  <div class="rule-banner"><span>🆕 First time → <span class="pill a">a</span> / <span class="pill an">an</span></span><span>❓ Which one? We don’t say → <span class="pill a">a</span> / <span class="pill an">an</span></span><span>👂 Sound, <u>not</u> letter!</span></div>
+  <div class="flow"><div class="node">🗣️ Say the word. <br>First SOUND?</div><div class="arrow">→</div>
+  <div class="br"><div class="icard ig a"><div class="ih">Consonant sound → <b>a</b></div><div class="ib"><div class="ichips"><span>🏨 a hotel</span><span>🎓 a university <small>/j/</small></span><span>🌍 a European city</span><span>☕ a café</span><span>📖 a book</span></div><div class="ex">There <b>was a</b> man at the door.</div><div class="ex">It <b>was a</b> small apartment.</div></div></div></div>
+  <div class="br"><div class="icard ig an"><div class="ih">Vowel sound → <b>an</b></div><div class="ib"><div class="ichips"><span>⏰ an hour <small>h is silent</small></span><span>😇 an honest person</span><span>💡 an idea</span><span>🍎 an apple</span><span>☂️ an umbrella</span></div><div class="ex">He was <b>an</b> interesting person.</div><div class="ex">It <b>was an</b> old umbrella.</div></div></div></div>
+  </div>
+  <p class="sent" style="font-size:var(--fs-example);color:var(--ink-soft);margin-top:10px">Используем, когда говорим о чём-то впервые или не уточняем, о каком именно предмете идёт речь. Ориентируемся на звук, а не на букву.</p>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>Ask: “Do we say a or an before university? Why?” (sound /j/ → a). Check with: hour, honest, umbrella, European.</p></div>
+</section>
+
+<section class="slide" data-id="s20-art-the" data-title="THE">
+  <p class="kicker">Grammar · Articles</p>
+  <h1 class="title">THE: a specific thing we both know</h1>
+  <div class="strip"><div class="st"><span class="big">🐕</span><div>I saw <span class="pill a">a</span> dog.<br><small style="color:var(--muted)">first time → a</small></div></div><div class="arrow" style="font-size:clamp(28px,3vw,52px);font-weight:800;color:var(--muted)">➜</div><div class="st"><span class="big">🐕‍🦺</span><div><span class="pill the">The</span> dog was very friendly.<br><small style="color:var(--muted)">already known → the</small></div></div></div>
+  <div class="igrid">
+<div class="icard ig the"><div class="ih"><span class="no">1</span>Mentioned before</div><div class="ib"><div class="big">↩️</div><div class="ex">There was a dog in the park. <b>The</b> dog was very friendly.</div><div class="ex">There was a book on the shelf. <b>The</b> book was expensive.</div></div></div>
+<div class="icard ig the"><div class="ih"><span class="no">2</span>Clear from the situation</div><div class="ib"><div class="big">🚪</div><div class="ex"><b>The</b> door was open.</div><div class="ex">Where was <b>the</b> bathroom?</div><div class="ex"><b>The</b> light was on.</div></div></div>
+<div class="icard ig the"><div class="ih"><span class="no">3</span>Unique things</div><div class="ib"><div class="big">🌞</div><div class="ex">☀️ <b>The</b> sun was bright.</div><div class="ex">🌙 <b>The</b> moon was beautiful.</div><div class="ex">🌐 <b>The</b> internet was slow.</div><div class="ex">🗺️ <b>The</b> world was quiet.</div></div></div>
+<div class="icard ig the"><div class="ih"><span class="no">4</span>With extra information</div><div class="ib"><div class="big">🔎</div><div class="ex"><b>The</b> man in the black jacket was tall.</div><div class="ex"><b>The</b> café near my house was cosy.</div><div class="ex"><b>The</b> book on the table was mine.</div><div class="ex"><b>The</b> girl who lives next door was friendly.</div></div></div>
+  </div>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>Используем the, когда понятно, о каком именно человеке или предмете говорим. Ask for the student’s own example for each rule.</p></div>
+</section>
+
+<section class="slide" data-id="s20-art-zero" data-title="ZERO ARTICLE">
+  <p class="kicker">Grammar · Articles</p>
+  <h1 class="title">ZERO ARTICLE: no article</h1>
+  <div class="rule-banner"><span>🚫 No article for things <b>in general</b></span><span>Нет артикля: вещи в общем смысле и некоторые категории слов</span></div>
+  <div class="igrid">
+<div class="icard ig zero"><div class="ih"><span class="no">1</span>Plurals in general</div><div class="ib"><div class="big">🐱</div><div class="ex">Cats were noisy last night.</div><div class="ex">Students were tired.</div><div class="ex">Books were expensive.</div></div></div>
+<div class="icard ig zero"><div class="ih"><span class="no">2</span>Uncountable nouns in general</div><div class="ib"><div class="big">☕</div><div class="ex">Coffee was hot.</div><div class="ex">Water was cold.</div><div class="ex">Music was loud.</div><div class="ex">Information was useful.</div></div></div>
+<div class="icard ig zero"><div class="ih"><span class="no">3</span>Names, most cities and countries</div><div class="ib"><div class="big">🌍</div><div class="ex">Mukhtar Auezov was a writer.</div><div class="ex">Almaty was beautiful.</div><div class="ex">Kazakhstan was warm in July.</div><div class="ex">London was rainy.</div></div></div>
+<div class="icard ig zero"><div class="ih"><span class="no">4</span>Languages, subjects, sports</div><div class="ib"><div class="big">⚽</div><div class="ex">English was easy.</div><div class="ex">History was interesting.</div><div class="ex">Football was fun.</div></div></div>
+  </div>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>Без артикля: вещи в общем смысле и определённые категории слов.</p></div>
+</section>
+
+<section class="slide" data-id="s20-art-cafe" data-title="Places: a café vs the café">
+  <p class="kicker">Grammar · Places &amp; everyday expressions</p>
+  <h1 class="title">At a café vs at the café</h1>
+  <p class="lead">The article can change the meaning of the place.</p>
+  <div class="grid2">
+    <div class="panel"><h3>At <b>a</b> café</h3><p class="sent">Some café, one of many.</p><p class="sent" style="color:var(--ink-soft)">В каком-то кафе.</p><ul class="ex-lines"><li>We <b>were at a café</b>.</li></ul></div>
+    <div class="panel"><h3>At <b>the</b> café</h3><p class="sent">A specific café we both know.</p><p class="sent" style="color:var(--ink-soft)">В конкретном, известном нам кафе.</p><ul class="ex-lines"><li>We <b>were at the café</b> near the station.</li></ul></div>
+  </div>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>The same word, a different meaning. Ask: “Which café? Do I know it?”</p></div>
+</section>
+
+<section class="slide" data-id="s20-art-places" data-title="Other examples">
+  <p class="kicker">Grammar · Places &amp; everyday expressions</p>
+  <h1 class="title">More places</h1>
+  <div class="grid2">
+    <div class="panel"><h3>a … (some place)</h3><table class="card-t"><thead><tr><th>Expression</th><th>Meaning</th></tr></thead><tbody><tr><td>at a restaurant</td><td>в каком-то ресторане</td></tr><tr><td>at a hotel</td><td>в какой-то гостинице</td></tr><tr><td>in a shop</td><td>в каком-то магазине</td></tr><tr><td>at a bus stop</td><td>на какой-то остановке</td></tr><tr><td>in a park</td><td>в каком-то парке</td></tr></tbody></table></div>
+    <div class="panel"><h3>the … (a specific place)</h3><table class="card-t"><thead><tr><th>Expression</th><th>Meaning</th></tr></thead><tbody><tr><td>at the restaurant</td><td>в конкретном ресторане</td></tr><tr><td>at the hotel</td><td>в конкретном отеле</td></tr><tr><td>in the shop</td><td>в конкретном магазине</td></tr><tr><td>at the bus stop</td><td>на известной остановке</td></tr><tr><td>in the park</td><td>в конкретном парке</td></tr><tr><td>at the airport</td><td>в аэропорту</td></tr><tr><td>at the station</td><td>на вокзале / станции</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="slide" data-id="s20-art-fixed" data-title="Fixed expressions">
+  <p class="kicker">Grammar · Everyday expressions</p>
+  <h1 class="title">Learn the whole phrase</h1>
+  <p class="lead">Here it is important to remember whole phrases, not only rules.</p>
+  <div class="grid2 three">
+    <div class="panel"><h3>No article (zero)</h3><ul class="list"><li>at home — дома</li><li>at work — на работе</li><li>at school — в школе (как ученик)</li><li>at university — в университете (как студент)</li><li>go to bed — идти спать</li><li>go to school / work / home</li><li>by car · by bus · by train</li><li>on foot — пешком</li></ul></div>
+    <div class="panel"><h3>With THE</h3><ul class="list"><li>at the cinema — в кинотеатре</li><li>at the theatre — в театре</li><li>at the supermarket</li><li>at the airport</li><li>in the morning</li><li>in the afternoon</li><li>in the evening</li><li>on the weekend (AmE)</li></ul></div>
+    <div class="panel"><h3>With A / AN</h3><ul class="list"><li>have a shower</li><li>have a rest</li><li>take a break</li><li>have a good time</li><li>make a mistake</li><li>go for a walk</li><li>have a headache</li><li>in a hurry — в спешке</li></ul></div>
+  </div>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>Здесь важно запоминать целые конструкции, а не только правила. Drill: say the Russian, the student says the phrase.</p></div>
+</section>
+
+<section class="slide" data-id="s20-art-diff" data-title="More differences">
+  <p class="kicker">Grammar · Watch out</p>
+  <h1 class="title">Small word, big difference</h1>
+  <div class="grid2">
+    <div class="panel"><h3>At school vs at the school</h3><ul class="list"><li>My daughter <b>was at school</b>. — Она учится, находится в школе как ученица.</li><li>I <b>was at the school</b>. — Я в здании школы, например пришла на встречу.</li></ul></div>
+    <div class="panel"><h3>In bed vs on the bed</h3><ul class="list"><li>He was <b>in bed</b>. — Он лежал в кровати, отдыхал или спал.</li><li>The phone was <b>on the bed</b>. — Телефон лежал на кровати.</li></ul></div>
+    <div class="panel"><h3>At home vs in the house</h3><ul class="list"><li>I was <b>at home</b>. — Я был дома.</li><li>I was <b>in the house</b>. — Я находился внутри дома.</li></ul></div>
+    <div class="panel"><h3>Coffee vs a coffee</h3><ul class="list"><li><b>Coffee</b> was hot. — Кофе (вообще) был горячий.</li><li>It was <b>a coffee</b>, not a tea. — Это была чашка кофе.</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" data-id="s20-task1" data-title="Task 1: Choose the article">
+  <p class="kicker">Practice · Task 1</p>
+  <h1 class="title">Choose the correct article</h1>
+  <p class="lead">Type <b>a</b>, <b>an</b>, <b>the</b> or <b>–</b> (no article), then tap Answer.</p>
+  <ol class="cp" id="art"></ol>
+  <div class="toolbar"><button class="btn" data-act="art-all">Reveal All</button><button class="btn" data-act="art-hide">Hide Answers</button><button class="btn" data-act="art-reset">Reset Exercise</button></div>
+  <div class="tp"><button class="tp-toggle" aria-expanded="false" aria-label="Teacher's prompts"><svg><use href="#i-chev"/></svg></button><p class="tp-body" hidden>Students type a / an / the, or – (dash) for no article, then tap Answer.</p></div>
+</section>
+
+<section class="slide" data-id="s20-task3" data-title="Task 3: Correct the mistakes">
+  <p class="kicker">Practice · Task 3</p>
+  <h1 class="title">Correct the mistakes</h1>
+  <p class="lead">Each sentence has an article mistake. Say the correct sentence.</p>
+  <ol class="list" style="gap:12px"><li>He was an teacher.</li><li>We were at a home yesterday.</li><li>She was at the work at 9 o’clock.</li><li>It was the interesting film. <span style="color:var(--ink-soft)">(first mention of the film)</span></li><li>We were at hotel near the airport.</li><li>He was at the school because he was a student there.</li><li>She was in a bed all day.</li><li>Yesterday was a wonderful day. Weather was great.</li></ol>
+  <div style="margin-top:14px"><button class="btn gold" id="keyBtn3" aria-expanded="false" aria-controls="keyCard3" data-act="key3">Teacher’s answer key</button><div class="secret-card" id="keyCard3" hidden style="margin-top:10px"><h4>Task 3 · Answer key</h4><ol><li>He was a teacher.</li><li>We were at home yesterday.</li><li>She was at work at 9 o’clock.</li><li>It was an interesting film.</li><li>We were at a hotel near the airport.</li><li>He was at school because he was a student there.</li><li>She was in bed all day.</li><li>Yesterday was a wonderful day. The weather was great.</li></ol></div></div>
+</section>
+
+<section class="slide" data-id="s20-task4" data-title="Task 4: Speaking">
+  <p class="kicker">Practice · Task 4</p>
+  <h1 class="title">Tell me about yesterday</h1>
+  <p class="lead">Tell me about your yesterday using these phrases. Use <b>was / were</b>.</p>
+  <div class="ichips ig" style="gap:12px;font-size:var(--fs-option);margin-top:8px"><span style="padding:8px 18px;font-weight:600">at home</span><span style="padding:8px 18px;font-weight:600">at work / at school</span><span style="padding:8px 18px;font-weight:600">at a café</span><span style="padding:8px 18px;font-weight:600">at the supermarket</span><span style="padding:8px 18px;font-weight:600">in the morning</span><span style="padding:8px 18px;font-weight:600">in the afternoon</span><span style="padding:8px 18px;font-weight:600">in the evening</span><span style="padding:8px 18px;font-weight:600">by car / by bus</span><span style="padding:8px 18px;font-weight:600">have breakfast</span><span style="padding:8px 18px;font-weight:600">watch a film</span><span style="padding:8px 18px;font-weight:600">listen to music</span></div>
+  <p class="sent" style="margin-top:16px"><b>Challenge:</b> use at least 5 different articles and explain why you chose them.</p>
+  <div style="margin-top:14px"><button class="btn gold" id="keyBtn4" aria-expanded="false" aria-controls="keyCard4" data-act="key4">Teacher’s note</button><div class="secret-card" id="keyCard4" hidden style="margin-top:10px"><h4>Methodological recommendation</h4><p style="margin:0">Don’t explain every exception at once. First secure the three main choices: A/AN, THE, ZERO. Then practise fixed phrases and meaning differences separately. For speaking, the most useful thing is to say automatically: at home, at a café, at the café, go to bed, have breakfast, by bus.</p></div></div>
 </section>
 
 <!-- ===== 14. Detective: Round 2 ===== -->
@@ -768,7 +954,8 @@ const WQ = [
   ["“We were at a café in the evening.” ", "Where were you in the evening?", ""],
   ["“The best part was the evening with my friends.” ", "What was the best part of your day?", ""]
 ];
-const IG1 = ["Where was he in the morning?","Where was he in the afternoon?","Where was he in the evening?","Were his friends with him?","Was he happy?","Was he tired?"];
+const ART = [["My brother was at ","—"," university."],["It was ","a"," café near our house."],["","The"," café was very cosy."],["She was ","an"," engineer."],["He was at ","—"," home yesterday."],["It was ","an"," interesting film."],["","The"," film was about Kazakhstan."],["We were at ","the"," airport."],["My dad was at ","—"," work."],["There was ","an"," old man in the park."],["","The"," weather was cold yesterday."],["I was in ","—"," bed at 10 o’clock."],["She had ","a"," headache."],["They were at ","—"," school."],["We were there for ","an"," hour."]];
+const IG1 = ["Birthplace", "Birth year", "Family", "Grandfather", "Education", "First literary work", "Profession", "Most famous book", "Awards", "Year of death"];
 const IG2 = ["Where was he/she in the morning?","Where was he/she in the afternoon?","Where was he/she in the evening?","Were his/her friends there?","Was he/she happy?","Was he/she tired?"];
 const CHARS = "Anna Sandra Vera Maria Tom Peter Frank Andy Laura Elsa Anita Susan David Steven Jim Mark Lily Clara Rosa Helen John Nick Simon Paul Jane Kate Angela Diana Bill Ben Lucas Oliver".split(" ");
 
@@ -921,9 +1108,9 @@ function setFc(i,on){ const b = cardsEl.children[i], v = VOCAB[i]; b.setAttribut
 function hideFc(){ cardsEl.querySelectorAll(".fc").forEach((b,i)=>{ b.setAttribute("aria-pressed","false"); b.setAttribute("aria-label", `Card ${i+1}: guess the word`); }); }
 
 /* ========== Numbered exercises: type the answer, then tap Answer to check (live: synced) ========== */
-const LISTS = {spot:SPOT, p1:P1, p2:P2, wq:WQ};
-const INLINE = {p1:true};
-const TYPE_LISTS = {p1:true}; /* answers typed out letter by letter */
+const LISTS = {spot:SPOT, p1:P1, p2:P2, wq:WQ, art:ART};
+const INLINE = {p1:true, art:true};
+const TYPE_LISTS = {p1:true, art:true}; /* answers typed out letter by letter */
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const norm = t => String(t||"").toLowerCase().replace(/[’‘]/g,"'").replace(/[.?!]+$/,"").replace(/\s+/g," ").trim();
 Object.entries(LISTS).forEach(([id,items])=>{
@@ -947,7 +1134,7 @@ function setRow(id,i,open){
   rv.setAttribute("aria-expanded", String(open));
   inp.classList.remove("ok","bad");
   if(!open){ key.textContent = ""; return; }
-  if(inp.value.trim()) inp.classList.add(norm(inp.value) === norm(ans) ? "ok" : "bad");
+  if(inp.value.trim()) inp.classList.add((norm(inp.value) === norm(ans) || (id==="art" && ans==="—" && /^[-–—x0]$/i.test(inp.value.trim()))) ? "ok" : "bad");
   if(!TYPE_LISTS[id] || reduceMotion){ key.textContent = INLINE[id] ? "→ "+ans : ans; return; }
   let n = 0; key.textContent = "";
   rv._ty = setInterval(()=>{ n++; key.textContent = "→ " + ans.slice(0,n); if(n >= ans.length) clearInterval(rv._ty); }, 110);
@@ -957,19 +1144,6 @@ function setAll(id, open){ LISTS[id].forEach((_,i)=>setRow(id,i,open)); }
 function resetList(id){ LISTS[id].forEach((_,i)=>{ setRow(id,i,false); rowEls(id,i).inp.value = ""; }); }
 /* editing an answer clears its old check mark */
 document.addEventListener("input", e=>{ const t = e.target; if(t.classList && t.classList.contains("ans-in")) t.classList.remove("ok","bad"); });
-
-/* ========== Guess Who ========== */
-const gwEl = document.getElementById("gw"); let secretIdx = -1;
-CHARS.forEach((n,i)=>{
-  const b = document.createElement("button"); b.className = "t"; b.dataset.i = i; b.setAttribute("aria-pressed","false"); b.setAttribute("aria-label", `${n}: tap to cross out`);
-  b.innerHTML = `<img src="assets/images/characters/char-${String(i+1).padStart(2,"0")}.webp" alt="Cartoon portrait named ${n}" loading="lazy">`;
-  b.onclick = ()=>setOut(b, !b.classList.contains("out"));
-  gwEl.appendChild(b);
-});
-const gwCard = document.getElementById("gwCard"), gwPeek = document.getElementById("gwPeek"); /* teacher only (null for the student) */
-function gwHideSecret(){ if(!gwCard) return; gwCard.innerHTML = secretIdx<0 ? "<span>?</span>" : "<span>🔒</span>"; gwPeek.textContent = "Peek"; gwPeek.setAttribute("aria-pressed","false"); }
-function setOut(t,out){ const n = CHARS[+t.dataset.i]; t.classList.toggle("out", out); t.setAttribute("aria-pressed", String(out)); t.setAttribute("aria-label", `${n}: ${out?"crossed out":"tap to cross out"}`); }
-function resetGw(){ secretIdx = -1; gwEl.querySelectorAll(".t").forEach(t=>setOut(t,false)); if(gwPeek) gwPeek.disabled = true; gwHideSecret(); }
 
 /* ========== Information gap tables ========== */
 function buildIg(id, rows, key){
@@ -985,9 +1159,9 @@ function buildIg(id, rows, key){
 function renderIg(){ buildIg("ig1", IG1, "ig1"); buildIg("ig2", IG2, "ig2"); }
 function resetIg(key, n){ for(let i=1;i<=n;i++) delete state.inputs[`${key}-${i}`]; save(); renderIg(); }
 function hideSecrets(){
-  [["secretBtn","secretCard"],["storyBtn","story"]].forEach(([b,c])=>{ const be = document.getElementById(b), ce = document.getElementById(c); if(!be||!ce) return; be.setAttribute("aria-expanded","false"); ce.hidden = true; });
+  [["secretBtn","secretCard"],["storyBtn","story"],["keyBtn3","keyCard3"],["keyBtn4","keyCard4"]].forEach(([b,c])=>{ const be = document.getElementById(b), ce = document.getElementById(c); if(!be||!ce) return; be.setAttribute("aria-expanded","false"); ce.hidden = true; });
 }
-function resetAllParts(){ ["spot","p1","p2","wq"].forEach(resetList); hideFc(); resetGw(); renderIg(); hideSecrets(); }
+function resetAllParts(){ ["spot","p1","p2","wq","art"].forEach(resetList); hideFc(); renderIg(); hideSecrets(); }
 function toggleReveal(btnId, boxId){
   const b = document.getElementById(btnId), c = document.getElementById(boxId); const open = c.hidden;
   c.hidden = !open; b.setAttribute("aria-expanded", String(open));
@@ -1009,10 +1183,10 @@ document.addEventListener("click", e=>{
     case "p1-all": setAll("p1",true); break; case "p1-hide": setAll("p1",false); break; case "p1-reset": resetList("p1"); break;
     case "p2-all": setAll("p2",true); break; case "p2-hide": setAll("p2",false); break; case "p2-reset": resetList("p2"); break;
     case "wq-all": setAll("wq",true); break; case "wq-hide": setAll("wq",false); break; case "wq-reset": resetList("wq"); break;
-    case "gw-secret": secretIdx = Math.floor(Math.random()*CHARS.length); gwPeek.disabled = false; gwHideSecret(); gwCard.setAttribute("aria-label","Secret character chosen, hidden"); toast("Secret character chosen. Tap Peek to see (teacher only)."); break;
-    case "gw-peek": if(secretIdx<0) break; if(gwPeek.getAttribute("aria-pressed")==="true"){ gwHideSecret(); } else { gwCard.innerHTML = `<img src="assets/images/characters/char-${String(secretIdx+1).padStart(2,"0")}.webp" alt="Secret character: ${CHARS[secretIdx]}">`; gwPeek.textContent = "Hide"; gwPeek.setAttribute("aria-pressed","true"); } break;
-    case "gw-reset": resetGw(); break;
-    case "d1-reset": resetIg("ig1",6); break;
+    case "art-all": setAll("art",true); break; case "art-hide": setAll("art",false); break; case "art-reset": resetList("art"); break;
+    case "key3": toggleReveal("keyBtn3","keyCard3"); break;
+    case "key4": toggleReveal("keyBtn4","keyCard4"); break;
+    case "d1-reset": resetIg("ig1",IG1.length); break;
     case "d2-reset": resetIg("ig2",6); break;
     case "secret1": toggleReveal("secretBtn","secretCard"); break;
     case "story": toggleReveal("storyBtn","story"); break;
@@ -1028,13 +1202,11 @@ document.addEventListener("click", e=>{
 const LIVE_PARTS = [
   {id:"fc", get:()=>[...cardsEl.children].map(b=>b.getAttribute("aria-pressed")==="true"?1:0),
        set:a=>{ if(Array.isArray(a)) a.forEach((v,i)=>{ if(cardsEl.children[i] && (cardsEl.children[i].getAttribute("aria-pressed")==="true") !== !!v) setFc(i,!!v); }); }},
-  ...["spot","p1","p2","wq"].map(id=>({id, 
+  ...["spot","p1","p2","wq","art"].map(id=>({id, 
     get:()=>LISTS[id].map((_,i)=>[isOpen(id,i)?1:0, rowEls(id,i).inp.value]),
     set:a=>{ if(!Array.isArray(a)) return; a.forEach((r,i)=>{ if(!LISTS[id][i] || !Array.isArray(r)) return; const e = rowEls(id,i), v = String(r[1]).slice(0,200);
         if(document.activeElement !== e.inp && e.inp.value !== v) e.inp.value = v;
         if(isOpen(id,i) !== !!r[0]) setRow(id,i,!!r[0]); }); }})),
-  {id:"gw", get:()=>[...gwEl.querySelectorAll(".t")].map(t=>t.classList.contains("out")?1:0),
-       set:a=>{ if(Array.isArray(a)) gwEl.querySelectorAll(".t").forEach((t,i)=>{ if(t.classList.contains("out") !== !!a[i]) setOut(t,!!a[i]); }); }},
   {id:"ig1", get:()=>IG1.map((_,i)=>document.getElementById(`ig1-${i+1}`).value),
        set:a=>{ if(Array.isArray(a)) IG1.forEach((_,i)=>{ const e = document.getElementById(`ig1-${i+1}`); const v = String(a[i]||"").slice(0,200); if(document.activeElement !== e && e.value !== v) e.value = v; }); }},
   {id:"story", get:()=>document.getElementById("story").hidden?0:1,
@@ -1044,7 +1216,6 @@ const LIVE_PARTS = [
 /* ========== Init ========== */
 load();
 renderIg();
-resetGw();
 go(Math.min(state.slide||0, slides.length-1));
 </script>
 <script>/* Bundled Supabase JS 2.89.0

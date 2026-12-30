@@ -313,6 +313,14 @@ ol.cp.q li .key{display:block;margin:2px 0 0;font-style:normal}
   </div>
 </section>
 
+<!-- ===== 1b. Review: Prepositions Game ===== -->
+<section class="slide" data-id="s01b-review" data-title="Review: Prepositions Game">
+  <p class="kicker">Review</p>
+  <h1 class="title">Review: in / on / at</h1>
+  <p class="lead">Roll the dice. Say each time expression with the correct preposition.</p>
+  <iframe src="../prepositions-game/index.html" title="Prepositions Game" style="width:100%;height:calc(100vh - 230px);min-height:480px;border:2px solid var(--line);border-radius:14px;background:#fff" loading="lazy"></iframe>
+</section>
+
 <!-- ===== 2. Warm-up: Yesterday in 3 words ===== -->
 <section class="slide" data-id="s02-warmup" data-title="Yesterday in 3 words">
   <p class="kicker">Warm-up</p>
@@ -475,16 +483,6 @@ ol.cp.q li .key{display:block;margin:2px 0 0;font-style:normal}
       <p class="cap-q">Were the lights beautiful? Were you there?</p>
     </figure>
   </div>
-</section>
-
-<!-- ===== 12. Game: Guess Who (E-game) ===== -->
-<section class="slide" data-id="s12-guesswho" data-title="Game: Guess Who?" data-ex="gw">
-  <p class="kicker">Game</p>
-  <h1 class="title">Guess Who? Was he / was she …?</h1>
-  <div class="gw-bar">
-    <button class="btn" data-act="gw-reset">Reset Board</button>
-  </div>
-  <div class="gw" id="gw" role="group" aria-label="Character board. Tap a face to cross it out."></div>
 </section>
 
 <!-- ===== 13. Detective game: Round 1 ===== -->
@@ -883,19 +881,6 @@ function resetList(id){ LISTS[id].forEach((_,i)=>{ setRow(id,i,false); rowEls(id
 /* editing an answer clears its old check mark */
 document.addEventListener("input", e=>{ const t = e.target; if(t.classList && t.classList.contains("ans-in")) t.classList.remove("ok","bad"); });
 
-/* ========== Guess Who ========== */
-const gwEl = document.getElementById("gw"); let secretIdx = -1;
-CHARS.forEach((n,i)=>{
-  const b = document.createElement("button"); b.className = "t"; b.dataset.i = i; b.setAttribute("aria-pressed","false"); b.setAttribute("aria-label", `${n}: tap to cross out`);
-  b.innerHTML = `<img src="assets/images/characters/char-${String(i+1).padStart(2,"0")}.webp" alt="Cartoon portrait named ${n}" loading="lazy">`;
-  b.onclick = ()=>setOut(b, !b.classList.contains("out"));
-  gwEl.appendChild(b);
-});
-const gwCard = document.getElementById("gwCard"), gwPeek = document.getElementById("gwPeek"); /* teacher only (null for the student) */
-function gwHideSecret(){ if(!gwCard) return; gwCard.innerHTML = secretIdx<0 ? "<span>?</span>" : "<span>🔒</span>"; gwPeek.textContent = "Peek"; gwPeek.setAttribute("aria-pressed","false"); }
-function setOut(t,out){ const n = CHARS[+t.dataset.i]; t.classList.toggle("out", out); t.setAttribute("aria-pressed", String(out)); t.setAttribute("aria-label", `${n}: ${out?"crossed out":"tap to cross out"}`); }
-function resetGw(){ secretIdx = -1; gwEl.querySelectorAll(".t").forEach(t=>setOut(t,false)); if(gwPeek) gwPeek.disabled = true; gwHideSecret(); }
-
 /* ========== Information gap tables ========== */
 function buildIg(id, rows, key){
   const tb = document.querySelector(`#${id} tbody`); if(!tb) return; tb.innerHTML = "";
@@ -912,7 +897,7 @@ function resetIg(key, n){ for(let i=1;i<=n;i++) delete state.inputs[`${key}-${i}
 function hideSecrets(){
   [["secretBtn","secretCard"],["storyBtn","story"]].forEach(([b,c])=>{ const be = document.getElementById(b), ce = document.getElementById(c); if(!be||!ce) return; be.setAttribute("aria-expanded","false"); ce.hidden = true; });
 }
-function resetAllParts(){ ["spot","p1","p2","wq"].forEach(resetList); hideFc(); resetGw(); renderIg(); hideSecrets(); }
+function resetAllParts(){ ["spot","p1","p2","wq"].forEach(resetList); hideFc(); renderIg(); hideSecrets(); }
 function toggleReveal(btnId, boxId){
   const b = document.getElementById(btnId), c = document.getElementById(boxId); const open = c.hidden;
   c.hidden = !open; b.setAttribute("aria-expanded", String(open));
@@ -934,9 +919,6 @@ document.addEventListener("click", e=>{
     case "p1-all": setAll("p1",true); break; case "p1-hide": setAll("p1",false); break; case "p1-reset": resetList("p1"); break;
     case "p2-all": setAll("p2",true); break; case "p2-hide": setAll("p2",false); break; case "p2-reset": resetList("p2"); break;
     case "wq-all": setAll("wq",true); break; case "wq-hide": setAll("wq",false); break; case "wq-reset": resetList("wq"); break;
-    case "gw-secret": secretIdx = Math.floor(Math.random()*CHARS.length); gwPeek.disabled = false; gwHideSecret(); gwCard.setAttribute("aria-label","Secret character chosen, hidden"); toast("Secret character chosen. Tap Peek to see (teacher only)."); break;
-    case "gw-peek": if(secretIdx<0) break; if(gwPeek.getAttribute("aria-pressed")==="true"){ gwHideSecret(); } else { gwCard.innerHTML = `<img src="assets/images/characters/char-${String(secretIdx+1).padStart(2,"0")}.webp" alt="Secret character: ${CHARS[secretIdx]}">`; gwPeek.textContent = "Hide"; gwPeek.setAttribute("aria-pressed","true"); } break;
-    case "gw-reset": resetGw(); break;
     case "d1-reset": resetIg("ig1",6); break;
     case "d2-reset": resetIg("ig2",6); break;
     case "secret1": toggleReveal("secretBtn","secretCard"); break;
@@ -958,8 +940,6 @@ const LIVE_PARTS = [
     set:a=>{ if(!Array.isArray(a)) return; a.forEach((r,i)=>{ if(!LISTS[id][i] || !Array.isArray(r)) return; const e = rowEls(id,i), v = String(r[1]).slice(0,200);
         if(document.activeElement !== e.inp && e.inp.value !== v) e.inp.value = v;
         if(isOpen(id,i) !== !!r[0]) setRow(id,i,!!r[0]); }); }})),
-  {id:"gw", get:()=>[...gwEl.querySelectorAll(".t")].map(t=>t.classList.contains("out")?1:0),
-       set:a=>{ if(Array.isArray(a)) gwEl.querySelectorAll(".t").forEach((t,i)=>{ if(t.classList.contains("out") !== !!a[i]) setOut(t,!!a[i]); }); }},
   {id:"ig1", get:()=>IG1.map((_,i)=>document.getElementById(`ig1-${i+1}`).value),
        set:a=>{ if(Array.isArray(a)) IG1.forEach((_,i)=>{ const e = document.getElementById(`ig1-${i+1}`); const v = String(a[i]||"").slice(0,200); if(document.activeElement !== e && e.value !== v) e.value = v; }); }},
   {id:"story", get:()=>document.getElementById("story").hidden?0:1,
@@ -969,7 +949,6 @@ const LIVE_PARTS = [
 /* ========== Init ========== */
 load();
 renderIg();
-resetGw();
 go(Math.min(state.slide||0, slides.length-1));
 </script>
 <script>/* Bundled Supabase JS 2.89.0
